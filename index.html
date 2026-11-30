@@ -138,6 +138,19 @@ tr:last-child td{border-bottom:0}
 .badge.inforce{background:var(--ok-bg);color:var(--ok)}
 .badge.proposal{background:var(--gold-soft);color:#7a5a08}
 @media (prefers-color-scheme: dark){.badge.proposal{color:var(--gold)}}
+.badge.repealed{background:#8c1d18;color:#fff}
+.badge.notenacted{background:#8c1d18;color:#fff}
+.badge.spent{background:#5d6a60;color:#fff}
+.badge.replaced{background:#f5d9a8;color:#6b4400;border:1px solid #b98a1d}
+@media (prefers-color-scheme: dark){.badge.replaced{background:#4a3510;color:#ffd98a}}
+.status-note{border-radius:9px;padding:9px 11px;margin:8px 0;font-size:.88rem;color:var(--ink)}
+.status-note.repealed{background:var(--danger-bg);border:1.5px solid var(--danger)}
+.status-note.replaced{background:var(--gold-soft);border:1.5px solid var(--gold)}
+.card.is-repealed{border:2px solid var(--danger)}
+.card.is-replaced{border:2px solid var(--gold)}
+#updateLog{margin:6px 0 0 18px;padding:0;color:var(--muted);font-size:.9rem}
+html[dir="rtl"] #updateLog{margin:6px 18px 0 0}
+#updateLog li{margin:4px 0}
 .stack{display:grid;gap:12px}
 @media(min-width:820px){.stack.two{grid-template-columns:1fr 1fr}}
 .note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -169,6 +182,8 @@ html[dir="rtl"] .hl-locks ol{margin:0 20px 6px 0}
 .hl-locks li{margin:6px 0;font-size:.96rem}
 .hl-locks li strong{background:#ffd968;color:#14211a;padding:0 4px;border-radius:3px}
 .hl-status{border:2px dashed var(--danger);background:var(--danger-bg);border-radius:12px;padding:13px 16px;margin:12px 0;font-size:.95rem}
+.unverif{border:2px dashed var(--gold);background:var(--gold-soft);border-radius:12px;padding:13px 16px;margin:12px 0;font-size:.95rem}
+.prop-table td:first-child{font-weight:700}
 .hl-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
 .hl-actions button,.hl-actions a{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;text-decoration:none;font-size:.92rem;min-height:2.5rem;display:inline-flex;align-items:center}
 .hl-actions a.alt{background:var(--surface);color:var(--green);border:2px solid var(--green)}
@@ -215,43 +230,6 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
 .right-card h3{font-size:1.02rem}
 .right-card .artno{font-size:.78rem;font-weight:800;color:var(--green2);letter-spacing:.03em}
-/* ===== SINDH IS ONE — main point ===== */
-.hero-unity{margin:0 0 16px;background:#7a1410;background:linear-gradient(135deg,#7a1410 0%,#8c1d18 55%,#5c0f0c 100%);border:2px solid #ffd968;border-radius:14px;padding:14px 16px;color:#fff}
-.hero-unity .hu-kicker{font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffd968;margin:0 0 4px}
-.hero-unity .hu-title{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.45rem,4.5vw,2.15rem);line-height:1.08;margin:0}
-.hero-unity .hu-title em{color:#ffd968;font-style:normal}
-.hero-unity p{margin:7px 0 0;color:#ffe9e6;font-size:.98rem;max-width:52rem}
-.hero-unity .hu-slogans{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
-.hero-unity .hu-slogans span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.86rem}
-.hero-unity a.hu-link{display:inline-block;margin-top:11px;background:#ffd968;color:#14211a;text-decoration:none;font-weight:800;border-radius:9px;padding:9px 15px}
-.unity{border:3px solid #8c1d18;background:var(--surface);border-radius:18px;padding:22px 20px 10px;box-shadow:var(--shadow);margin:4px 0 14px;overflow:hidden}
-.unity .u-kicker{display:inline-block;background:#8c1d18;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 13px;margin-bottom:10px}
-.unity h2{font-size:clamp(1.7rem,4.6vw,2.6rem);margin:0 0 6px;line-height:1.05}
-.unity h2 em{color:#8c1d18;font-style:normal}
-@media (prefers-color-scheme: dark){.unity h2 em{color:#ff9d94}}
-.unity .u-lede{font-size:1.05rem;max-width:58rem;margin:0 0 8px}
-.unity .u-lede strong{background:#ffd968;color:#14211a;padding:0 4px;border-radius:3px}
-.u-slogans{display:grid;gap:8px;margin:14px 0}
-@media(min-width:760px){.u-slogans{grid-template-columns:1fr 1fr 1fr}}
-.u-slogan{border-radius:12px;padding:12px 14px;text-align:center;font-weight:800}
-.u-slogan.en{background:#8c1d18;color:#fff;font-family:"Source Serif 4",serif;font-size:1.12rem}
-.u-slogan.ur{background:var(--gold-soft);border:2px solid var(--gold);font-family:"Noto Nastaliq Urdu",serif;line-height:2;font-size:1.05rem}
-.u-slogan.sd{background:var(--green-soft);border:2px solid var(--green2);font-family:"Noto Naskh Arabic",serif;line-height:1.9;font-size:1.08rem}
-.u-grid{display:grid;gap:12px;margin:14px 0}
-@media(min-width:820px){.u-grid{grid-template-columns:1fr 1fr 1fr}}
-.u-card{border:2px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
-.u-card .u-no{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#8c1d18;color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:7px}
-.u-card h3{margin:0 0 6px;font-size:1.07rem}
-.u-card p{margin:4px 0;font-size:.93rem;color:var(--muted)}
-.u-card p strong{color:var(--ink)}
-.u-quote{border-radius:12px;background:var(--surface2);padding:15px 17px;margin:12px 0;font-size:1rem}
-.u-quote strong{color:#8c1d18}
-@media (prefers-color-scheme: dark){.u-quote strong{color:#ff9d94}}
-.u-facts{display:grid;gap:10px;margin:12px 0}
-@media(min-width:760px){.u-facts{grid-template-columns:repeat(4,1fr)}}
-.u-fact{text-align:center;border:1px dashed var(--line);border-radius:12px;padding:11px 8px}
-.u-fact b{display:block;font-family:"Source Serif 4",serif;font-size:1.3rem;color:var(--green)}
-.u-fact span{font-size:.83rem;color:var(--muted)}
 /* mobile polish */
 @media(max-width:640px){
   .hero{padding:24px 0 22px}
@@ -290,11 +268,11 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
 
 <div class="statusbar" role="status" aria-live="polite">
   <div class="wrap">
-    <span class="pill"><span class="dot" id="checkDot"></span><span id="checkState" data-i18n="autoCheck">Snapshot check runs on every visit — no cross-origin fetch</span></span>
+    <span class="pill"><span class="dot" id="checkDot"></span><span id="checkState" data-i18n="autoCheck">Auto-update: server check runs on every visit</span></span>
     <span><span data-i18n="constVersionLabel">Constitution version:</span> <b id="constVersion" dir="ltr" style="unicode-bidi:isolate">As amended up to the 27th Amendment — in force 13 Nov 2025</b></span>
     <span><span data-i18n="lastCheckedLabel">Last checked:</span> <bdi class="ltr-date"><b id="lastChecked">checking now…</b></bdi></span>
     <span class="verify-links"><span data-i18n="verifyLabel">Verify live:</span> <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code ↗</a> · <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">NA Acts ↗</a></span>
-    <button id="checkNow" type="button" data-i18n="checkNow">↻ Check snapshot now</button>
+    <button id="checkNow" type="button" data-i18n="checkNow">↻ Check for updates now</button>
   </div>
 </div>
 <div id="updateBanner" role="alert"><div class="wrap" id="updateBannerText"></div></div>
@@ -307,17 +285,6 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
       <button type="button" data-lang="sd" class="lang-btn" lang="sd">سنڌي (Sindhi)</button>
     </div>
     <h1 data-i18n="heroTitle">Pakistan Law Search</h1>
-    <div class="hero-unity" role="note" aria-label="Main point: Sindh is one">
-      <p class="hu-kicker">★ The main point of this website</p>
-      <p class="hu-title">Sindh is <em>One</em>. Karachi is <em>Sindh</em>.<br>Sindh will stay <em>united</em> — no new province in Sindh.</p>
-      <p>Karachi cannot be separated from Sindh, and Sindh cannot be cut into pieces. One land, one history, one culture, one people — from Karachi's coast to Kashmore, from Thar to the Indus. Below is the full case, in history, in law, and in the Constitution itself.</p>
-      <div class="hu-slogans" aria-label="Unity slogans">
-        <span>Sindh is One — Sindh will remain One</span>
-        <span lang="ur" dir="rtl">سندھ ایک ہے — کراچی سندھ کا ہے</span>
-        <span lang="sd" dir="rtl">سنڌ هڪ آهي — ڪراچي سنڌ آهي</span>
-      </div>
-      <a class="hu-link" href="#sindh-unity">Read why Sindh must stay one ↓</a>
-    </div>
     <p class="lede" data-i18n-html="heroLede">Search the Constitution of the Islamic Republic of Pakistan and <strong>all of Pakistan's laws</strong> by keyword — article number, right, offence, or topic. The complete catalogue below covers federal laws plus Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir. Constitution articles open the official Constitution PDF on the Pakistan Code — the authoritative source — and each law card opens that law's own full text (a free reading edition, available for most laws).</p>
     <form class="searchbox" id="searchForm">
       <input id="q" type="search" placeholder="Try: arrest, bail, inheritance, Article 25, defamation, rent…" data-i18n-ph="searchPh" aria-label="Search laws and Constitution by keyword" autocomplete="off">
@@ -330,7 +297,6 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
       <button type="button" data-q="inheritance" data-i18n="chipInherit">Inheritance</button>
       <button type="button" data-q="cybercrime" data-i18n="chipCyber">Cybercrime / PECA</button>
       <button type="button" data-q="Federal Constitutional Court" data-i18n="chipFCC">Federal Constitutional Court</button>
-      <button type="button" data-q="Sindh is one Karachi">❤️ Sindh is One — Karachi is Sindh</button>
       <button type="button" data-q="new province" data-i18n="chipProvince">★ New province?</button>
     </div>
     <div class="stats">
@@ -353,81 +319,13 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks"><span id="menuIcon" aria-hidden="true">☰</span><span class="mt-label" data-i18n="menuLabel">Sections</span></button>
     <span class="nav-current" aria-hidden="true">Pakistan Law Search</span>
     <div class="nav-links" id="navLinks">
-    <a href="#sindh-unity" data-i18n="navSindh">❤️ Sindh is One</a><a href="#province" data-i18n="navProvince">★ New province?</a><a href="#situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#rights" data-i18n="navRights">🛡️ My rights</a><a href="#guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#glossary" data-i18n="navGloss">📖 Legal words</a><a href="#help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#faq" data-i18n="navFaq">❓ Common questions</a><a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 Updates &amp; verification</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
+    <a href="#province" data-i18n="navProvince">★ New province?</a><a href="#situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#rights" data-i18n="navRights">🛡️ My rights</a><a href="#guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#glossary" data-i18n="navGloss">📖 Legal words</a><a href="#help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#faq" data-i18n="navFaq">❓ Common questions</a><a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 Updates &amp; verification</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
 
-  <!-- MAIN POINT — SINDH IS ONE: Karachi is Sindh, no separation, no new province in Sindh -->
-  <section id="sindh-unity" aria-label="Main point: Sindh is one and united">
-    <div class="unity">
-      <span class="u-kicker">★ The main point of this website</span>
-      <h2>Sindh is <em>One</em> — Karachi is Sindh,<br>and Sindh will stay <em>united</em></h2>
-      <p class="u-lede">Do not separate Karachi from Sindh. Do not cut Sindh into pieces. <strong>There should be no new province in Sindh</strong> — not because of any one party or slogan, but because of history, geography, culture, economy, and the Constitution itself. Sindh is one land and one people, and it will remain one. Here is why, point by point:</p>
-
-      <div class="u-slogans">
-        <div class="u-slogan en">SINDH IS ONE — IT WILL REMAIN ONE</div>
-        <div class="u-slogan ur" lang="ur" dir="rtl">سندھ ایک ہے، کراچی سندھ کا ہے — سندھ تقسیم نہیں ہوگا</div>
-        <div class="u-slogan sd" lang="sd" dir="rtl">سنڌ هڪ آهي، ڪراچي سنڌ آهي — سنڌ ورهائبي نه</div>
-      </div>
-
-      <div class="u-grid">
-        <div class="u-card">
-          <span class="u-no">1</span>
-          <h3>One land, one history — 5,000 years old</h3>
-          <p>Sindh is one of the oldest living civilisations on earth — <strong>Mohenjo-daro and the Indus Valley</strong> are Sindh's soil. From the Arabian Sea coast at Karachi to Kashmore in the north, one river — the <strong>Indus</strong> — has watered one land and made one people for thousands of years. You cannot draw a line through a civilisation.</p>
-        </div>
-        <div class="u-card">
-          <span class="u-no">2</span>
-          <h3>Karachi was born of Sindh — it IS Sindh</h3>
-          <p>Karachi grew on Sindh's coast as <strong>Sindh's own port</strong> — from the fishing settlement of Kolachi to the capital of Sindh. Karachi is <strong>Sindh's capital and its largest city</strong>. Separating Karachi from Sindh is like separating the heart from the body: the city loses its land, and the land loses its sea. Karachi is not separate from Sindh — <strong>Karachi is Sindh</strong>.</p>
-        </div>
-        <div class="u-card">
-          <span class="u-no">3</span>
-          <h3>One culture, one language, one soul</h3>
-          <p>The <strong>Sindhi language</strong>, the poetry of <strong>Shah Abdul Latif Bhittai</strong>, Sachal Sarmast and the Sufi tradition of tolerance bind Karachi to Hyderabad, Sukkur, Larkana, Mirpurkhas and Thar in one culture. Ajrak and Sindhi topi are worn with pride in Karachi as in every town of Sindh. The Constitution itself, in <strong>Article 28</strong>, protects this language, script and culture — of one Sindh.</p>
-        </div>
-        <div class="u-card">
-          <span class="u-no">4</span>
-          <h3>One economy — Karachi and Sindh need each other</h3>
-          <p>Karachi's port, trade and industry run on the <strong>labour, cotton, wheat, rice and goods of all Sindh</strong> — and the farmer, trader and worker of interior Sindh reach the world through Karachi. Divide them and both are harmed: new borders, new bureaucracy, and new fights over <strong>water, revenue and the NFC share</strong>. Unity is Sindh's economic strength; division is loss for everyone who lives here.</p>
-        </div>
-        <div class="u-card">
-          <span class="u-no">5</span>
-          <h3>The Constitution protects one Sindh</h3>
-          <p><strong>Article 1</strong> names Sindh as <strong>one province</strong> of Pakistan. And <strong>Article 239(4)</strong> gives Sindh a veto over its own map: no bill changing Sindh's limits can even go to the President unless the <strong>Sindh Assembly itself passes it by two-thirds</strong>. On top of that, <strong>Article 33</strong> orders the State to discourage provincial prejudices. The Constitution was written to keep provinces whole — not to cut them up.</p>
-        </div>
-        <div class="u-card">
-          <span class="u-no">6</span>
-          <h3>All of Sindh's people are one people</h3>
-          <p>Everyone who lives in Sindh belongs to Sindh — Sindhi-speaking, Urdu-speaking, Baloch, Pashtun, Punjabi, Saraiki, Gujarati and all others who have made this land their home. <strong>Article 25</strong>: all citizens are equal. Sindh's problems — water, jobs, city services, governance — are real, but their answer is <strong>better government for one Sindh</strong>, not cutting the land. Division divides people; unity protects everyone.</p>
-        </div>
-      </div>
-
-      <div class="u-facts" aria-label="Facts about Sindh">
-        <div class="u-fact"><b>1</b><span>province — Sindh, whole and undivided in Article 1</span></div>
-        <div class="u-fact"><b>Karachi</b><span>capital of Sindh — its port, heart and largest city</span></div>
-        <div class="u-fact"><b>2/3</b><span>of the Sindh Assembly must agree before Sindh's map can change — Art. 239(4)</span></div>
-        <div class="u-fact"><b>0</b><span>new provinces in Sindh — none created, none in force, none needed</span></div>
-      </div>
-
-      <div class="u-quote">
-        <strong>The answer to bad governance is good governance — not division.</strong> If Karachi's streets, water and transport need fixing, fix them as Sindh's capital, with Sindh's resources and Sindh's people together. A city is not healed by cutting it off from its own land, and a province is not strengthened by tearing it apart. <strong>Sindh was one, Sindh is one, and Sindh will remain one — united.</strong>
-      </div>
-
-      <p class="urdu" lang="ur" dir="rtl"><strong>مرکزی نکتہ:</strong> سندھ ایک ہے اور ایک ہی رہے گا۔ کراچی کو سندھ سے الگ نہ کرو — کراچی سندھ کا دارالحکومت، اس کی بندرگاہ اور اس کا دل ہے۔ سندھ میں کوئی نیا صوبہ نہیں بننا چاہیے: یہ ایک زمین، ایک تاریخ، ایک ثقافت اور ایک عوام ہے۔ آئین بھی یہی کہتا ہے — آرٹیکل 1 میں سندھ ایک صوبہ ہے، اور آرٹیکل 239(4) کے تحت سندھ اسمبلی کی دو تہائی اکثریت کے بغیر سندھ کی حد بدل ہی نہیں سکتی۔ مسائل کا حل سندھ کو کاٹنا نہیں، ایک سندھ کی بہتر حکومت ہے۔</p>
-      <p class="sindhi" lang="sd" dir="rtl"><strong>مرڪزي نڪتو:</strong> سنڌ هڪ آهي ۽ هڪ ئي رهندي. ڪراچي کي سنڌ کان الڳ نه ڪريو — ڪراچي سنڌ جي گادي، ان جو بندر ۽ ان جو دل آهي. سنڌ ۾ ڪو نئون صوبو نه ٺهڻ گهرجي: هي هڪ زمين، هڪ تاريخ، هڪ ثقافت ۽ هڪ قوم آهي. آئين به اهو ئي چوي ٿو — آرٽيڪل 1 ۾ سنڌ هڪ صوبو آهي، ۽ آرٽيڪل 239(4) موجب سنڌ اسيمبلي جي ٻه ڀاڱي ٽي اڪثريت کان سواءِ سنڌ جي حد بدلجي ئي نٿي سگهي. مسئلن جو حل سنڌ کي ڪٽڻ ناهي، هڪ سنڌ جي بهتر حڪومت آهي.</p>
-
-      <div class="hl-actions">
-        <a href="#province">The law behind it — Article 239 &amp; the three locks ↓</a>
-        <button type="button" onclick="goSearch('Article 1')">Search Article 1 — Sindh, one province</button>
-        <button type="button" onclick="goSearch('Sindh')">Search everything about Sindh</button>
-      </div>
-      <p class="small" style="margin:0 0 12px">This section states this website's position, in simple words, with the constitutional facts it rests on. General information only — not legal advice. The official Gazette / Pakistan Code text prevails (see Disclaimer).</p>
-    </div>
-  </section>
 
   <!-- DISCLAIMER — prominent, before any results -->
   <div class="disclaimer" id="disclaimer">
@@ -442,9 +340,9 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
   <!-- HIGHLIGHTED TOPIC — New province: demand, creation & a province's defence -->
   <section id="province" aria-label="Highlighted topic: new provinces">
     <div class="spotlight">
-      <span class="hl-kicker">★ Highlighted topic — the law behind Sindh's unity</span>
-      <h2>No new province in Sindh — the law that keeps Sindh <em>one</em></h2>
-      <p class="hl-lede">This is the legal backbone of the point above: <strong>Karachi cannot be separated from Sindh by a demand, a march, or a headline.</strong> Anyone may <em>demand</em> a new province — that is politics, and every citizen has that right equally. But <strong>no demand or referendum by itself can create one</strong> — only a constitutional amendment can, and the Constitution puts <strong>three locks</strong> on it. The third lock belongs to Sindh itself — which is why <strong>Sindh is not defenceless over its own land, its own capital, and its own boundaries</strong>.</p>
+      <span class="hl-kicker">★ Highlighted topic — what the Constitution says</span>
+      <h2>Creating a new province — what the Constitution requires</h2>
+      <p class="hl-lede">This section states <strong>only what the Constitution itself says</strong> — the text, not any slogan or opinion. Anyone may <em>demand</em> a new province: that is politics, and every citizen has that right equally. But <strong>no demand or referendum by itself can create one</strong> — only a constitutional amendment can, and the Constitution puts <strong>three locks</strong> on it. The third lock is Article 239(4): the affected province’s own Assembly must agree by two-thirds before its boundaries can change. That is the defence the Constitution itself gives every province — Sindh, Punjab, Khyber Pakhtunkhwa and Balochistan alike.</p>
 
       <div class="hl-grid">
         <div class="hl-card hl-yes">
@@ -460,10 +358,10 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
           <p>There is no form, petition or court order that creates a province on a citizen's demand.</p>
         </div>
         <div class="hl-card hl-shield">
-          <span class="verdict">🛡️ Sindh CAN defend its land</span>
+          <span class="verdict">🛡️ Article 239(4) — the province’s own vote</span>
           <h3>Article 239(4) — the province's own veto</h3>
           <p>A bill that would alter a province's limits <strong>“shall not be presented to the President for assent unless it has been passed by the Provincial Assembly of that Province by the votes of not less than two-thirds of its total membership.”</strong></p>
-          <p>So Sindh cannot be split — and <strong>Karachi cannot be separated from Sindh</strong> — unless the <strong>Sindh Assembly itself</strong> agrees by two-thirds. The same shield protects Punjab, KP and Balochistan. Property itself is also protected by <strong>Articles 23 &amp; 24</strong> — no one can be deprived of property except under a law that provides compensation.</p>
+          <p>So a province’s limits cannot be changed — for Sindh or for any other province — unless that province’s <strong>own Assembly</strong> agrees by two-thirds. The same rule applies to Punjab, Khyber Pakhtunkhwa and Balochistan. Property itself is also protected by <strong>Articles 23 &amp; 24</strong> — no one can be deprived of property except under a law that provides compensation.</p>
         </div>
       </div>
 
@@ -480,6 +378,31 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
       <div class="hl-status" role="note">
         <strong>⚠️ Status today — read this before believing any headline:</strong> The talk of a <strong>“28th Amendment”</strong> (4 provinces → up to 12, reported Nov 2026) is a <strong>PROPOSAL ONLY — NOT in force</strong>. No bill has been tabled, nothing has been passed, nothing is in the Gazette. That is exactly why you will <strong>not</strong> find it in the official Constitution PDF — that PDF is up to the <strong>27th Amendment</strong>, and Article 1 in it still lists four provinces. This site will only call it an amendment when it is passed and gazetted.
       </div>
+      <h3 style="margin:18px 0 6px">If the 28th Amendment is approved, what could change?</h3>
+      <div class="hl-status" role="note" style="margin-top:6px">
+        <strong>⚠️ BIG WARNING — read this first:</strong> There is <strong>NO 28th Amendment yet</strong>. No bill has been tabled in Parliament, and there is <strong>no official draft</strong>. Everything in the table below is a <strong>REPORTED proposal</strong> — things newspapers and commentators say are being discussed — <strong>not law, and not an approved government text</strong>. Nothing here changes any right or boundary unless and until an amendment is actually passed under Article 239 and published in the Gazette.
+      </div>
+      <div class="table-scroll">
+      <table class="prop-table" aria-label="Reported 28th Amendment proposals — what could change if approved">
+        <thead><tr><th>Article</th><th>What is reported to change (proposal only)</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Article 1 + Article 239</td><td><strong>The main reported proposal</strong> (The News, 8 November 2026): the 4 provinces would become <strong>12</strong> — Punjab 4, Khyber Pakhtunkhwa 3, Balochistan 3, Sindh 2 — and the reported package would <strong>remove the provincial assembly's consent under Article 239(4)</strong>, giving Parliament alone the power to create provinces.</td><td><span class="badge proposal">Reported proposal — NOT in force</span></td></tr>
+          <tr><td>Article 51(5)</td><td>Delimitation of constituencies would be <strong>delinked from the census</strong> — seats could be redrawn without waiting for a fresh census.</td><td><span class="badge proposal">Reported</span></td></tr>
+          <tr><td>Article 106(2)</td><td>Voting age reported to rise from <strong>18 to 25</strong>.</td><td><span class="badge proposal">Reported</span></td></tr>
+          <tr><td>Article 140A</td><td><strong>Provincial Finance Commissions</strong> would become mandatory, so local governments receive a guaranteed share of provincial funds.</td><td><span class="badge proposal">Reported</span></td></tr>
+          <tr><td>Article 160(3A)</td><td>The NFC rule that the provinces' share cannot fall below <strong>57.5%</strong> would be made <strong>flexible</strong> — the provincial floor could be reduced in a future NFC Award.</td><td><span class="badge proposal">Reported</span></td></tr>
+          <tr><td>Fourth Schedule</td><td><strong>Curriculum, population welfare, and mines &amp; minerals</strong> would move back to the federal side — partly reversing the 18th Amendment's devolution to the provinces.</td><td><span class="badge proposal">Reported</span></td></tr>
+          <tr><td>Articles 155–157</td><td>The federation would gain power to <strong>build dams without full provincial consensus</strong> — water and electricity disputes would no longer need every affected province to agree.</td><td><span class="badge proposal">Reported</span></td></tr>
+          <tr><td>Articles 213–221</td><td>Changes to the <strong>Election Commission's composition and tenure</strong> are reported — the specifics are <strong>unconfirmed</strong>.</td><td><span class="badge proposal">Reported — specifics unconfirmed</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="unverif" role="note">
+        <strong>🚫 UNVERIFIED — circulating drafts, NOT confirmed:</strong> Two other "drafts" are circulating on social media and in commentary: <strong>(1)</strong> a <strong>20-province presidential-system</strong> draft — the Senate as the sole legislature, the National Assembly abolished, and Sindh split into Karachi, Hyderabad, Mirpurkhas, Sukkur and Larkana units; and <strong>(2)</strong> a <strong>32-province model</strong>. <strong>Their authenticity is NOT confirmed by any official source.</strong> They are <strong>not</strong> presented here as the government's plan, and no official body has adopted them. Treat them as unverified claims until — and unless — a real bill is tabled in Parliament.
+      </div>
+      <p class="urdu" lang="ur" dir="rtl"><strong>28ویں ترمیم — اگر منظور ہو تو کیا بدل سکتا ہے؟</strong> بڑی تنبیہ: ابھی کوئی 28ویں ترمیم موجود نہیں — نہ کوئی بل پیش ہوا ہے، نہ کوئی سرکاری مسودہ ہے۔ اوپر کی فہرست صرف اخباری رپورٹوں میں آنے والی تجاویز ہیں (دی نیوز، 8 نومبر 2026): 4 صوبوں کی جگہ 12 صوبے، آرٹیکل 239(4) کی صوبائی منظوری ختم کرنا، مردم شماری سے حلقہ بندی الگ کرنا، ووٹ کی عمر 18 سے 25، لازمی صوبائی فنانس کمیشن، NFC میں صوبوں کا 57.5 فیصد حصہ لچکدار کرنا، نصاب/آبادی/معدنیات وفاق کو واپس، اور ڈیموں پر وفاقی اختیار۔ سوشل میڈیا پر گھومنے والے 20 صوبوں (صدارتی نظام) اور 32 صوبوں والے مسودے <strong>غیر مصدقہ</strong> ہیں — کسی سرکاری ذریعے نے ان کی تصدیق نہیں کی، یہ حکومت کا منصوبہ نہیں ہیں۔</p>
+      <p class="sindhi" lang="sd" dir="rtl"><strong>28هين ترميم — جيڪڏهن منظور ٿئي ته ڇا بدلجي سگهي ٿو؟</strong> وڏي تنبيه: اڃا ڪا 28هين ترميم موجود ناهي — نه ڪو بل پيش ٿيو آهي، نه ڪو سرڪاري مسودو آهي. مٿي واري فهرست رڳو اخباري رپورٽن ۾ آيل تجويزون آهن (دي نيوز، 8 نومبر 2026): 4 صوبن جي جاءِ تي 12 صوبا، آرٽيڪل 239(4) جي صوبائي منظوري ختم ڪرڻ، آدمشماري کان حلقه بندي الڳ ڪرڻ، ووٽ جي عمر 18 کان 25، لازمي صوبائي فنانس ڪميشن، NFC ۾ صوبن جو 57.5 سيڪڙو حصو لچڪدار ڪرڻ، نصاب/آبادي/معدنيات وفاق ڏانهن واپس، ۽ ڊيمن تي وفاقي اختيار. سوشل ميڊيا تي گهمندڙ 20 صوبن (صدارتي نظام) ۽ 32 صوبن وارا مسودا <strong>غير تصديق ٿيل</strong> آهن — ڪنهن سرڪاري ذريعي انهن جي تصديق ناهي ڪئي، اهي حڪومت جو منصوبو ناهن.</p>
+
 
       <p class="urdu" lang="ur" dir="rtl"><strong>آسان خلاصہ:</strong> نیا صوبہ مانگنا ہر شہری کا حق ہے — مہاجر ہوں یا مقامی، حق سب کا برابر ہے (آرٹیکل 25، 16، 17، 19)۔ لیکن صوبہ مانگنے سے نہیں بنتا؛ اس کے لیے آئینی ترمیم چاہیے: قومی اسمبلی کے دو تہائی، سینیٹ کے دو تہائی، اور اگر کسی صوبے کی حد بدلے تو اسی صوبائی اسمبلی کے دو تہائی ووٹ بھی (آرٹیکل 239(4)) — اس کے بغیر بل صدر کے پاس جا ہی نہیں سکتا۔ اسی لیے سندھ اپنی سرحد اور زمین کا دفاع کر سکتا ہے۔ مجوزہ 28ویں ترمیم ابھی صرف تجویز ہے، قانون نہیں بنی۔</p>
       <p class="sindhi" lang="sd" dir="rtl"><strong>آسان خلاصو:</strong> نئون صوبو گهرڻ هر شهري جو حق آهي — مهاجر هجي يا مقامي، حق سڀني جو برابر آهي (آرٽيڪل 25، 16، 17، 19). پر صوبو گهرڻ سان نٿو ٺهي؛ ان لاءِ آئيني ترميم گهرجي: قومي اسيمبلي جا ٻه ڀاڱي ٽي، سينيٽ جا ٻه ڀاڱي ٽي، ۽ جيڪڏهن ڪنهن صوبي جي حد بدلي ته انهيءَ صوبائي اسيمبلي جا ٻه ڀاڱي ٽي ووٽ به (آرٽيڪل 239(4)) — ان کان سواءِ بل صدر وٽ وڃي ئي نٿو سگهي. انهيءَ ڪري سنڌ پنهنجي حد ۽ زمين جو دفاع ڪري سگهي ٿي. تجويز ڪيل 28هين ترميم اڃا رڳو تجويز آهي، قانون ناهي بڻي.</p>
@@ -577,7 +500,21 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
       <label style="font-weight:700;font-size:.9rem"><span data-i18n="labelJur">Federation / province:</span>
         <select id="lawJur" aria-label="Filter laws by federation or province" style="margin-left:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></select>
       </label>
+      <label style="font-weight:700;font-size:.9rem"><span data-i18n="labelStatus">Status:</span>
+        <select id="lawStatus" aria-label="Filter laws by status — repealed, replaced or in force" style="margin-left:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)">
+          <option value="all">All statuses</option>
+          <option value="repealed">⛔ Repealed — khatam / mansookh</option>
+          <option value="replaced">⚠️ Replaced in provinces</option>
+          <option value="inforce">In force (no warning label)</option>
+        </select>
+      </label>
       <span class="small" id="lawShowing" aria-live="polite"></span>
+    </div>
+    <div class="note" id="statusLegend" style="margin-bottom:12px">
+      <h3>⛔ Status labels — laws that have ended / بدل چکے قوانین</h3>
+      <p>Some old laws in this catalogue are no longer the law to rely on, so they now carry a label on their card: <span class="badge repealed">⛔ REPEALED — KHATAM / MANSOOKH</span> means the law has been repealed — it is <strong>no longer in force</strong>. <span class="badge replaced">⚠️ REPLACED IN PROVINCES</span> means one or more provinces have replaced it with their own newer law (named on the card); the old law may still apply in Islamabad (ICT) or where no provincial law has replaced it. A law with <strong>no warning label</strong> is in force as far as this snapshot (30 Nov 2026) shows. <span id="statusCounts"></span> Use the <strong>Status</strong> filter above to see only repealed or replaced laws — and always verify on Pakistan Code before relying on any law.</p>
+      <p class="urdu" lang="ur" dir="rtl"><strong>حیثیت کے لیبل:</strong> اس فہرست کے کچھ پرانے قوانین اب قابلِ عمل نہیں رہے، اس لیے ان کے کارڈ پر لیبل لگا دیا گیا ہے: <strong>منسوخ / ختم</strong> کا مطلب ہے قانون ختم ہو چکا ہے اور اب نافذ نہیں۔ <strong>صوبوں میں تبدیل</strong> کا مطلب ہے کہ کسی صوبے نے اس کی جگہ اپنا نیا قانون بنا لیا ہے (کارڈ پر نام لکھا ہے)؛ پرانا قانون اسلام آباد یا وہاں اب بھی چل سکتا ہے جہاں صوبائی قانون نے اسے تبدیل نہیں کیا۔ جس قانون پر کوئی انتباہی لیبل نہیں، وہ اس اسنیپ شاٹ (30 نومبر 2026) کے مطابق نافذ ہے۔</p>
+      <p class="sindhi" lang="sd" dir="rtl"><strong>حيثيت جا ليبل:</strong> هن فهرست جا ڪجهه پراڻا قانون هاڻي قابلِ عمل ناهن رهيا، تنهن ڪري انهن جي ڪارڊ تي ليبل لڳايو ويو آهي: <strong>منسوخ / ختم</strong> جو مطلب آهي قانون ختم ٿي چڪو آهي ۽ هاڻي لاڳو ناهي. <strong>صوبن ۾ تبديل</strong> جو مطلب آهي ته ڪنهن صوبي ان جي جاءِ تي پنهنجو نئون قانون ٺاهيو آهي (ڪارڊ تي نالو لکيل آهي). جنهن قانون تي ڪو ڊيڄاريندڙ ليبل ناهي، اهو هن سنيپ شاٽ (30 نومبر 2026) موجب لاڳو آهي.</p>
     </div>
     <div class="grid" id="lawGrid"></div>
     <div style="text-align:center;margin-top:14px">
@@ -587,7 +524,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
 
   <section id="amendments">
     <h2 class="sec" data-i18n="secAmend">Updates &amp; Amendments</h2>
-    <p class="sub" data-i18n-html="amendSub">Every constitutional amendment in order, with its date and what it changed. This page carries a dated snapshot (30 Nov 2026, up to the 27th Amendment) and makes <strong>no cross-origin fetch</strong> to government sites — so there are no CORS errors. To check live whether a newer amendment exists, use the <strong>Verify ↗</strong> links in the top bar: they open Pakistan Code and the National Assembly Acts list directly (opening a page is never blocked by CORS; only in-page fetching was, and this page no longer attempts it).</p>
+    <p class="sub" data-i18n-html="amendSub">Every constitutional amendment in order, with its date and what it changed. This page carries a dated snapshot (30 Nov 2026, up to the 27th Amendment) and the browser makes <strong>no cross-origin fetch</strong> to government sites — this page’s own server checks them server-side instead (see “How auto-update &amp; verification work” below), so there are no CORS errors. To check live yourself, use the <strong>Verify ↗</strong> links in the top bar: they open Pakistan Code and the National Assembly Acts list directly.</p>
     <div class="table-scroll">
     <table aria-label="Constitutional amendments in order">
       <thead><tr><th data-i18n="thAmend">Amendment</th><th data-i18n="thDate">Date in force</th><th data-i18n="thWhat">What it changed</th><th data-i18n="thStatus">Status</th></tr></thead>
@@ -601,14 +538,16 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
   </section>
 
   <section id="autoupdate">
-    <h2 class="sec" data-i18n="secAuto">How updates &amp; verification work</h2>
+    <h2 class="sec" data-i18n="secAuto">How auto-update &amp; verification work</h2>
     <div class="stack two">
-      <div class="note"><h3>Snapshot check — no CORS errors</h3><ul>
-        <li><strong>Every visit:</strong> when this page opens, it validates its own built-in snapshot locally and stamps the “Last checked” time in the top bar (Pakistan time). It makes <strong>no fetch/XHR request to any other website</strong>, so the browser never raises a CORS error for this page.</li>
-        <li><strong>Daily refresh:</strong> while the page remains open the timestamp refreshes every 24 hours, and again when you return to the tab after an hour away. Use “Check snapshot now” any time — it is instant and offline-safe.</li>
-        <li><strong>Live verification (one tap):</strong> the top-bar <strong>Verify ↗</strong> links open <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code</a> and the <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">National Assembly Acts list</a> in a new tab. Opening a page by link is normal navigation — browsers do not apply CORS to it.</li>
-        <li><strong>New amendments:</strong> an amendment is only marked “in force” here when it has been passed and published in the Gazette / on Pakistan Code, and the page snapshot is rebuilt. Proposals (like the reported 28th) stay labelled as proposals.</li></ul></div>
-      <div class="note"><h3>Why the old live fetch was removed</h3><p>The previous version tried to <em>read</em> pakistancode.gov.pk and na.gov.pk from inside this page with <code>fetch()</code>. Those government servers do not send an <code>Access-Control-Allow-Origin</code> header, so every browser blocked the response — that was the CORS error in the console, and the “browser blocked reading its text (CORS)” message in the top bar. A static page cannot change another site’s CORS headers, and routing citizens’ visits through a third-party proxy would be unreliable and a privacy risk — so the fetch was removed instead of disguised. The built-in text remains a dated snapshot (30 Nov 2026, up to the 27th Amendment). <strong>The official Pakistan Code text always prevails</strong> — see the Disclaimer.</p></div>
+      <div class="note"><h3>Real auto-update — the server checks, not your browser</h3><ul>
+        <li><strong>Every visit:</strong> this page calls its <strong>own server endpoint</strong> <code>/api/check-update</code> — the same website, so there is <strong>no CORS problem</strong>. The server (a Vercel function), not your browser, reads <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code</a> and the <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">National Assembly Acts list</a>, and looks for any amendment or Act newer than this page's snapshot (27th Amendment, 30 Nov 2026).</li>
+        <li><strong>Result in the top bar:</strong> “Up to date ✓” means the server has just checked the official sources and found nothing newer. “⚠ Update available” means the server found a newer amendment or law — the red banner at the top then shows what was found, and the check is written to the update log (right).</li>
+        <li><strong>Daily, even when nobody visits:</strong> a scheduled job (GitHub Actions — <code>daily-law-check</code>) runs the same server-side check every day and raises an alert when something new appears, so the page data can be rebuilt with the new law included.</li>
+        <li><strong>While this page stays open:</strong> the check repeats every 24 hours, and again when you return to the tab after an hour away. The “Check for updates now” button in the top bar runs it at any time.</li>
+        <li><strong>If the server endpoint cannot be reached</strong> — for example in an offline copy of this page — the top bar says so honestly and falls back to the built-in snapshot. It never pretends a server check happened when one did not.</li></ul></div>
+      <div class="note"><h3>Update log</h3><p>Every check made during this visit is recorded here, newest first:</p><ul id="updateLog" data-empty="1"><li>No check has run yet in this visit.</li></ul>
+      <h3 style="margin-top:14px">Why the browser does not fetch the government sites itself</h3><p>pakistancode.gov.pk and na.gov.pk send no <code>Access-Control-Allow-Origin</code> header, so a fetch from inside this page is blocked by the browser — that was the old CORS error. The fix is <strong>not</strong> a third-party proxy: this site's own server fetches those sites server-side, where CORS does not apply, and returns only the result. <strong>The official Pakistan Code text always prevails</strong> — see the Disclaimer.</p></div>
     </div>
   </section>
 </main>
@@ -1490,24 +1429,24 @@ var AMENDMENTS = [
 var currentLang = "en";
 var I18N = {
 en:{
- autoCheck:"Snapshot check runs on every visit — no cross-origin fetch", constVersionLabel:"Constitution version:", lastCheckedLabel:"Last checked:", checkNow:"↻ Check snapshot now", verifyLabel:"Verify live:",
+ autoCheck:"Auto-update: server check runs on every visit", constVersionLabel:"Constitution version:", lastCheckedLabel:"Last checked:", checkNow:"↻ Check for updates now", verifyLabel:"Verify live:",
  heroTitle:"Pakistan Law Search",
  heroLede:"Search the Constitution of the Islamic Republic of Pakistan and <strong>all of Pakistan\u2019s laws</strong> by keyword — article number, right, offence, or topic. The complete catalogue below covers federal laws plus Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir. Constitution articles open the official Constitution PDF on the Pakistan Code — the authoritative source — and each law card opens that law\u2019s own full text (a free reading edition, available for most laws).",
  searchPh:"Try: arrest, bail, inheritance, Article 25, defamation, rent…", searchBtn:"Search",
  chipRights:"Fundamental rights", chipBail:"Bail", chip10A:"Article 10A — fair trial", chipInherit:"Inheritance", chipCyber:"Cybercrime / PECA", chipFCC:"Federal Constitutional Court", chipProvince:"★ New province?",
  statArticles:"constitutional articles indexed", statLaws:"laws indexed — federal + all provinces & territories", statAmendB:"Up to 27th", statAmend:"Amendment — Constitution as amended", statSources:"Sources:",
- navProvince:"★ New province?", navSindh:"❤️ Sindh is One", menuLabel:"Sections", navSearch:"🔍 Search results", navConst:"📜 Constitution (complete)", navLaws:"⚖️ All Laws A–Z", navAmend:"🗂️ Updates & Amendments", navAuto:"🔄 Updates & verification", navDisc:"⚠️ Disclaimer",
+ navProvince:"★ New province?", menuLabel:"Sections", navSearch:"🔍 Search results", navConst:"📜 Constitution (complete)", navLaws:"⚖️ All Laws A–Z", navAmend:"🗂️ Updates & Amendments", navAuto:"🔄 Updates & verification", navDisc:"⚠️ Disclaimer",
  discTitle:"⚠️ Disclaimer — Please read before using this site",
  discP1:"<strong>This website is for general information and education only. It is NOT legal advice.</strong> Do not rely on it for court proceedings, business, or personal legal decisions. Laws change, and summaries here can contain errors or become outdated. <strong>Always consult a qualified lawyer (advocate) enrolled with a Bar Council for advice about your own case.</strong>",
  discP2:"<strong>The official text prevails:</strong> if there is any difference between anything on this site and the official text, the text published in the <strong>Gazette of Pakistan</strong> and on the official <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">Pakistan Code (pakistancode.gov.pk)</a> is the correct and authoritative version.",
  discP3:"The site owners are <strong>not responsible</strong> for any errors, omissions, or outdated text on this site, or for any loss or action taken in reliance on this information.",
  discShort:"⚠️ Disclaimer",
- secSearch:"Search results", secConst:"The Constitution of Pakistan — complete", secLaws:"All laws A–Z — complete catalogue", secAmend:"Updates & Amendments", secAuto:"How updates & verification work",
+ secSearch:"Search results", secConst:"The Constitution of Pakistan — complete", secLaws:"All laws A–Z — complete catalogue", secAmend:"Updates & Amendments", secAuto:"How auto-update & verification work",
  constSub:"The Constitution of the Islamic Republic of Pakistan, 1973 — all 14 Parts, Articles 1–280, the Preamble and the Schedules, as amended up to the <strong>27th Amendment (13 November 2025)</strong>. Key articles are shown in full plain text; every article carries a plain-language gist and a link to the official text. For court use, always read the official edition: <a href=\"https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf\" target=\"_blank\" rel=\"noopener\"><strong>Official Constitution PDF — Pakistan Code (up to 27th Amendment)</strong></a> · <a href=\"https://na.gov.pk/en/acts-tenure.php/content.php?id=176\" target=\"_blank\" rel=\"noopener\">Acts of Parliament — National Assembly</a>.",
  lawsSub:"Every law in the consolidated catalogue is now indexed here and searchable from the search bar above: <strong><span id=\"lawCount\">511</span> laws</strong> — <span id=\"lawBreakdown\">federal laws plus the laws of Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir</span>, from the Pakistan Penal Code 1860 to the newest Acts of 2026. On each card, <strong>“Open full text of this law”</strong> opens that law itself — a free full-text reading edition, available for most laws in the catalogue. Each card also links to the <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">Pakistan Code</a>, the official site, for verification; the official text there prevails.",
- amendSub:"Every constitutional amendment in order, with its date and what it changed. This page carries a dated snapshot (30 Nov 2026, up to the 27th Amendment) and makes no cross-origin fetch to government sites — so there are no CORS errors. To check live whether a newer amendment exists, use the Verify links in the top bar: they open Pakistan Code and the National Assembly Acts list directly (opening a page is never blocked by CORS; only in-page fetching was, and this page no longer attempts it).",
+ amendSub:"Every constitutional amendment in order, with its date and what it changed. This page carries a dated snapshot (30 Nov 2026, up to the 27th Amendment) and the browser makes no cross-origin fetch to government sites — this page\u2019s own server checks them server-side instead (see How auto-update & verification work), so there are no CORS errors. To check live yourself, use the Verify links in the top bar.",
  filterAll:"All", filterArticle:"Constitution articles", filterLaw:"Laws", filterAmend:"Amendments",
- schedTitle:"Schedules & Annex", labelSubject:"Subject:", labelJur:"Federation / province:", showMore:"Show more laws",
+ schedTitle:"Schedules & Annex", labelSubject:"Subject:", labelJur:"Federation / province:", labelStatus:"Status:", showMore:"Show more laws",
  thAmend:"Amendment", thDate:"Date in force", thWhat:"What it changed", thStatus:"Status", latestTitle:"Latest laws detected (National Assembly, 2026)", watchTitle:"Amendment watch: the proposed 28th",
  resultDefault:"Showing the most-used rights, articles and laws. Type a keyword above — every article, law and amendment on this page is searched.",
  tagConst:"Constitution", tagLaw:"Law", tagAmend:"Amendment", openFull:"📖 Open full text of this law ↗", verifyCode:"Verify on Pakistan Code ↗", verifyFull:"Verify on Pakistan Code (official site) ↗", officialSearch:"Official text — search this title on Pakistan Code ↗", officialConst:"Official text — Constitution PDF (Pakistan Code) ↗", naActs:"NA Acts ↗",
@@ -1525,24 +1464,24 @@ en:{
  plainLabel:"In simple words:", firstSteps:"First steps people usually take:", relatedLaws:"Related law — tap to search:", readArticle:"Read this article", sitAll:"All problems", sitPolice:"Police & court", sitFamily:"Family", sitMoney:"Money & work", sitProperty:"Home & property", sitOnline:"Online & phone", guideNote:"General information only — offices, fees and timelines differ by city and case. Confirm before you rely on it.", noGloss:"No word matches. Try a shorter spelling — e.g. “bail”, “writ”, “decree”."
 },
 ur:{
- autoCheck:"ہر وزٹ پر اسنیپ شاٹ چیک ہوتا ہے — کوئی کراس اوریجن فیچ نہیں", constVersionLabel:"آئین کا ورژن:", lastCheckedLabel:"آخری چیک:", checkNow:"↻ اسنیپ شاٹ ابھی چیک کریں", verifyLabel:"لائیو تصدیق:",
+ autoCheck:"آٹو اپڈیٹ: ہر وزٹ پر سرور چیک ہوتا ہے", constVersionLabel:"آئین کا ورژن:", lastCheckedLabel:"آخری چیک:", checkNow:"↻ اپڈیٹس ابھی چیک کریں", verifyLabel:"لائیو تصدیق:",
  heroTitle:"پاکستان کے قوانین کی تلاش",
  heroLede:"اسلامی جمہوریہ پاکستان کے آئین اور <strong>پاکستان کے تمام قوانین</strong> کو کلیدی لفظ سے تلاش کریں — آرٹیکل نمبر، حق، جرم یا موضوع۔ نیچے مکمل فہرست میں وفاقی قوانین کے ساتھ پنجاب، سندھ، خیبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان اور آزاد جموں و کشمیر کے قوانین شامل ہیں۔ آئین کے آرٹیکلز پاکستان کوڈ پر موجود سرکاری آئین PDF کھولتے ہیں — جو مستند ماخذ ہے — اور ہر قانون کا کارڈ اس قانون کا مکمل متن کھولتا ہے (مفت مطالعاتی ایڈیشن، بیشتر قوانین کے لیے دستیاب)۔",
  searchPh:"مثال: گرفتاری، ضمانت، وراثت، آرٹیکل 25، ہتک عزت، کرایہ…", searchBtn:"تلاش کریں",
  chipRights:"بنیادی حقوق", chipBail:"ضمانت", chip10A:"آرٹیکل 10A — منصفانہ ٹرائل", chipInherit:"وراثت", chipCyber:"سائبر کرائم / PECA", chipFCC:"وفاقی آئینی عدالت", chipProvince:"★ نیا صوبہ؟", navProvince:"★ نیا صوبہ؟",
  statArticles:"آئینی آرٹیکلز انڈیکس شدہ", statLaws:"قوانین انڈیکس شدہ — وفاق + تمام صوبے و علاقے", statAmendB:"27ویں تک", statAmend:"ترمیم — آئین بمع ترمیم", statSources:"ماخذ:",
- navSindh:"❤️ سندھ ایک ہے", menuLabel:"حصے", navSearch:"🔍 تلاش کے نتائج", navConst:"📜 آئین (مکمل)", navLaws:"⚖️ تمام قوانین A–Z", navAmend:"🗂️ اپڈیٹس و ترامیم", navAuto:"🔄 اپڈیٹس و تصدیق", navDisc:"⚠️ دستبرداری",
+ menuLabel:"حصے", navSearch:"🔍 تلاش کے نتائج", navConst:"📜 آئین (مکمل)", navLaws:"⚖️ تمام قوانین A–Z", navAmend:"🗂️ اپڈیٹس و ترامیم", navAuto:"🔄 اپڈیٹس و تصدیق", navDisc:"⚠️ دستبرداری",
  discTitle:"⚠️ دستبرداری — اس سائٹ کو استعمال کرنے سے پہلے ضرور پڑھیں",
  discP1:"<strong>یہ ویب سائٹ صرف عمومی معلومات اور تعلیم کے لیے ہے۔ یہ قانونی مشورہ نہیں ہے۔</strong> عدالت، کاروبار یا ذاتی قانونی فیصلوں کے لیے اس پر انحصار نہ کریں۔ قوانین بدلتے رہتے ہیں اور یہاں دیے گئے خلاصوں میں غلطی ہو سکتی ہے یا وہ پرانے ہو سکتے ہیں۔ <strong>اپنے معاملے کے لیے ہمیشہ کسی مستند وکیل (ایڈووکیٹ) سے مشورہ کریں جو بار کونسل میں اندراج شدہ ہو۔</strong>",
  discP2:"<strong>سرکاری متن ہی حتمی ہے:</strong> اگر اس سائٹ اور سرکاری متن میں کوئی فرق ہو تو <strong>گزٹ آف پاکستان</strong> اور سرکاری <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاکستان کوڈ (pakistancode.gov.pk)</a> پر شائع شدہ متن ہی درست اور مستند ہوگا۔",
  discP3:"ویب سائٹ کے مالکان اس سائٹ پر کسی غلطی، کمی، پرانے متن، یا اس معلومات پر عمل کرنے سے ہونے والے کسی نقصان کے <strong>ذمہ دار نہیں</strong> ہیں۔",
  discShort:"⚠️ دستبرداری",
- secSearch:"تلاش کے نتائج", secConst:"آئینِ پاکستان — مکمل", secLaws:"تمام قوانین A–Z — مکمل فہرست", secAmend:"اپڈیٹس و ترامیم", secAuto:"اپڈیٹس اور تصدیق کیسے کام کرتی ہے",
+ secSearch:"تلاش کے نتائج", secConst:"آئینِ پاکستان — مکمل", secLaws:"تمام قوانین A–Z — مکمل فہرست", secAmend:"اپڈیٹس و ترامیم", secAuto:"آٹو اپڈیٹ اور تصدیق کیسے کام کرتی ہے",
  constSub:"اسلامی جمہوریہ پاکستان کا آئین، 1973 — تمام 14 حصے، آرٹیکلز 1–280، دیباچہ اور شیڈولز، <strong>27ویں ترمیم (13 نومبر 2025)</strong> تک بمع ترمیم۔ اہم آرٹیکلز مکمل سادہ متن میں دیے گئے ہیں؛ ہر آرٹیکل کے ساتھ آسان خلاصہ اور سرکاری متن کا لنک ہے۔ عدالتی استعمال کے لیے ہمیشہ سرکاری ایڈیشن پڑھیں: <a href=\"https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf\" target=\"_blank\" rel=\"noopener\"><strong>سرکاری آئین PDF — پاکستان کوڈ (27ویں ترمیم تک)</strong></a> · <a href=\"https://na.gov.pk/en/acts-tenure.php/content.php?id=176\" target=\"_blank\" rel=\"noopener\">ایکٹس آف پارلیمنٹ — قومی اسمبلی</a>۔ نوٹ: قوانین اور آرٹیکلز کے عنوانات و متن سرکاری انگریزی میں ہی رہتے ہیں۔",
  lawsSub:"مجموعی فہرست کا ہر قانون یہاں انڈیکس شدہ ہے اور اوپر والے تلاش خانے سے قابلِ تلاش ہے: <strong><span id=\"lawCount\">511</span> قوانین</strong> — <span id=\"lawBreakdown\">وفاقی قوانین اور پنجاب، سندھ، خیبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان اور آزاد جموں و کشمیر کے قوانین</span>، تعزیراتِ پاکستان 1860 سے 2026 کے تازہ ترین ایکٹس تک۔ ہر کارڈ پر <strong>“اس قانون کا مکمل متن کھولیں”</strong> اسی قانون کو کھولتا ہے۔ ہر کارڈ پر تصدیق کے لیے <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاکستان کوڈ</a> کا لنک بھی ہے؛ سرکاری متن ہی حتمی ہے۔",
  amendSub:"ہر آئینی ترمیم ترتیب وار، اس کی تاریخ اور اس سے ہونے والی تبدیلی کے ساتھ۔ یہ صفحہ ایک مورخہ اسنیپ شاٹ (30 نومبر 2026، 27ویں ترمیم تک) رکھتا ہے اور سرکاری سائٹس کو کوئی کراس اوریجن فیچ نہیں کرتا — اس لیے کوئی CORS ایرر نہیں آتا۔ لائیو چیک کے لیے اوپر والی پٹی کے تصدیقی لنکس استعمال کریں: وہ پاکستان کوڈ اور قومی اسمبلی کی ایکٹس فہرست براہِ راست کھولتے ہیں (لنک سے صفحہ کھولنا CORS سے کبھی بلاک نہیں ہوتا؛ صرف صفحے کے اندر سے فیچ بلاک ہوتا تھا، اور یہ صفحہ اب وہ کوشش نہیں کرتا)۔",
  filterAll:"سب", filterArticle:"آئین کے آرٹیکلز", filterLaw:"قوانین", filterAmend:"ترامیم",
- schedTitle:"شیڈولز و ضمیمہ", labelSubject:"موضوع:", labelJur:"وفاق / صوبہ:", showMore:"مزید قوانین دکھائیں",
+ schedTitle:"شیڈولز و ضمیمہ", labelSubject:"موضوع:", labelJur:"وفاق / صوبہ:", labelStatus:"حیثیت:", showMore:"مزید قوانین دکھائیں",
  thAmend:"ترمیم", thDate:"نافذ ہونے کی تاریخ", thWhat:"کیا تبدیلی آئی", thStatus:"حیثیت", latestTitle:"تازہ ترین قوانین (قومی اسمبلی، 2026)", watchTitle:"ترمیم پر نظر: مجوزہ 28ویں ترمیم",
  resultDefault:"سب سے زیادہ استعمال ہونے والے حقوق، آرٹیکلز اور قوانین دکھائے جا رہے ہیں۔ اوپر کوئی لفظ لکھیں — اس صفحے کا ہر آرٹیکل، قانون اور ترمیم تلاش ہوگی۔",
  tagConst:"آئین", tagLaw:"قانون", tagAmend:"ترمیم", openFull:"📖 اس قانون کا مکمل متن کھولیں ↗", verifyCode:"پاکستان کوڈ پر تصدیق کریں ↗", verifyFull:"پاکستان کوڈ (سرکاری سائٹ) پر تصدیق کریں ↗", officialSearch:"سرکاری متن — پاکستان کوڈ پر یہ عنوان تلاش کریں ↗", officialConst:"سرکاری متن — آئین PDF (پاکستان کوڈ) ↗", naActs:"قومی اسمبلی ایکٹس ↗",
@@ -1560,24 +1499,24 @@ ur:{
  plainLabel:"آسان الفاظ میں:", firstSteps:"پہلے اقدامات جو لوگ عام طور پر کرتے ہیں:", relatedLaws:"متعلقہ قانون — تلاش کے لیے ٹیپ کریں:", readArticle:"یہ آرٹیکل پڑھیں", sitAll:"تمام مسائل", sitPolice:"پولیس و عدالت", sitFamily:"خاندان", sitMoney:"پیسہ و روزگار", sitProperty:"گھر و جائیداد", sitOnline:"آن لائن و فون", guideNote:"یہ صرف عمومی معلومات ہے — دفاتر، فیس اور مدت شہر اور کیس کے حساب سے مختلف ہوتی ہے۔ عمل سے پہلے تصدیق کر لیں۔", noGloss:"کوئی لفظ نہیں ملا۔ مختصر ہجے آزمائیں — مثلاً “bail”، “writ”، “decree”۔"
 },
 sd:{
- autoCheck:"هر وزٽ تي سنيپ شاٽ چيڪ ٿيندو آهي — ڪو ڪراس اوريجن فيچ ناهي", constVersionLabel:"آئين جو ورزن:", lastCheckedLabel:"آخري چيڪ:", checkNow:"↻ سنيپ شاٽ هاڻي چيڪ ڪريو", verifyLabel:"لائيو تصديق:",
+ autoCheck:"آٽو اپڊيٽ: هر وزٽ تي سرور چيڪ ٿيندو آهي", constVersionLabel:"آئين جو ورزن:", lastCheckedLabel:"آخري چيڪ:", checkNow:"↻ اپڊيٽس هاڻي چيڪ ڪريو", verifyLabel:"لائيو تصديق:",
  heroTitle:"پاڪستان جي قانونن جي ڳولا",
  heroLede:"اسلامي جمهوريه پاڪستان جي آئين ۽ <strong>پاڪستان جي سڀني قانونن</strong> کي لفظ سان ڳوليو — آرٽيڪل نمبر، حق، ڏوهه يا موضوع. هيٺ ڏنل مڪمل فهرست ۾ وفاقي قانونن سان گڏ پنجاب، سنڌ، خيبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان ۽ آزاد ڄمون ۽ ڪشمير جا قانون شامل آهن. آئين جا آرٽيڪل پاڪستان ڪوڊ تي موجود سرڪاري آئين PDF کوليندا آهن — جيڪو مستند ذريعو آهي — ۽ هر قانون جو ڪارڊ ان قانون جو مڪمل متن کوليندو آهي (مفت پڙهڻ وارو ايڊيشن، اڪثر قانونن لاءِ موجود).",
  searchPh:"مثال: گرفتاري، ضمانت، وراثت، آرٽيڪل 25، بدنامي، مسواڙ…", searchBtn:"ڳوليو",
  chipRights:"بنيادي حق", chipBail:"ضمانت", chip10A:"آرٽيڪل 10A — منصفاڻو ٽرائل", chipInherit:"وراثت", chipCyber:"سائبر ڪرائم / PECA", chipFCC:"وفاقي آئيني عدالت", chipProvince:"★ نئون صوبو؟", navProvince:"★ نئون صوبو؟",
  statArticles:"آئيني آرٽيڪل انڊيڪس ٿيل", statLaws:"قانون انڊيڪس ٿيل — وفاق + سڀ صوبا ۽ علائقا", statAmendB:"27هين تائين", statAmend:"ترميم — آئين ترميم سميت", statSources:"ذريعا:",
- navSindh:"❤️ سنڌ هڪ آهي", menuLabel:"حصا", navSearch:"🔍 ڳولا جا نتيجا", navConst:"📜 آئين (مڪمل)", navLaws:"⚖️ سڀ قانون A–Z", navAmend:"🗂️ اپڊيٽس ۽ ترميمون", navAuto:"🔄 اپڊيٽس ۽ تصديق", navDisc:"⚠️ دستبرداري",
+ menuLabel:"حصا", navSearch:"🔍 ڳولا جا نتيجا", navConst:"📜 آئين (مڪمل)", navLaws:"⚖️ سڀ قانون A–Z", navAmend:"🗂️ اپڊيٽس ۽ ترميمون", navAuto:"🔄 اپڊيٽس ۽ تصديق", navDisc:"⚠️ دستبرداري",
  discTitle:"⚠️ دستبرداري — هي سائيٽ استعمال ڪرڻ کان اڳ ضرور پڙهو",
  discP1:"<strong>هي ويب سائيٽ رڳو عام معلومات ۽ تعليم لاءِ آهي. هي قانوني صلاح ناهي.</strong> عدالت، ڪاروبار يا ذاتي قانوني فيصلن لاءِ ان تي ڀروسو نه ڪريو. قانون بدلجندا رهندا آهن ۽ هتي ڏنل خلاصن ۾ غلطي ٿي سگهي ٿي يا اهي پراڻا ٿي سگهن ٿا. <strong>پنهنجي معاملي لاءِ هميشه ڪنهن مستند وڪيل (ايڊووڪيٽ) کان صلاح وٙٺو جيڪو بار ڪائونسل ۾ داخل هجي.</strong>",
  discP2:"<strong>سرڪاري متن ئي حتمي آهي:</strong> جيڪڏهن هن سائيٽ ۽ سرڪاري متن ۾ ڪو فرق هجي ته <strong>گزٽ آف پاڪستان</strong> ۽ سرڪاري <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاڪستان ڪوڊ (pakistancode.gov.pk)</a> تي شايع ٿيل متن ئي درست ۽ مستند هوندو.",
  discP3:"ويب سائيٽ جا مالڪ هن سائيٽ تي ڪنهن غلطي، گهٽتائي، پراڻي متن، يا هن معلومات تي عمل ڪرڻ سان ٿيندڙ ڪنهن نقصان جا <strong>ذميوار ناهن</strong>.",
  discShort:"⚠️ دستبرداري",
- secSearch:"ڳولا جا نتيجا", secConst:"پاڪستان جو آئين — مڪمل", secLaws:"سڀ قانون A–Z — مڪمل فهرست", secAmend:"اپڊيٽس ۽ ترميمون", secAuto:"اپڊيٽس ۽ تصديق ڪيئن ڪم ڪري ٿي",
+ secSearch:"ڳولا جا نتيجا", secConst:"پاڪستان جو آئين — مڪمل", secLaws:"سڀ قانون A–Z — مڪمل فهرست", secAmend:"اپڊيٽس ۽ ترميمون", secAuto:"آٽو اپڊيٽ ۽ تصديق ڪيئن ڪم ڪري ٿي",
  constSub:"اسلامي جمهوريه پاڪستان جو آئين، 1973 — سڀ 14 حصا، آرٽيڪل 1–280، ديباجو ۽ شيڊول، <strong>27هين ترميم (13 نومبر 2025)</strong> تائين ترميم سميت. اهم آرٽيڪل مڪمل سادي متن ۾ ڏنل آهن؛ هر آرٽيڪل سان آسان خلاصو ۽ سرڪاري متن جي لنڪ آهي. عدالتي استعمال لاءِ هميشه سرڪاري ايڊيشن پڙهو: <a href=\"https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf\" target=\"_blank\" rel=\"noopener\"><strong>سرڪاري آئين PDF — پاڪستان ڪوڊ (27هين ترميم تائين)</strong></a> · <a href=\"https://na.gov.pk/en/acts-tenure.php/content.php?id=176\" target=\"_blank\" rel=\"noopener\">ايڪٽس آف پارليامينٽ — قومي اسيمبلي</a>. نوٽ: قانونن ۽ آرٽيڪلن جا عنوان ۽ متن سرڪاري انگريزي ۾ ئي رهندا آهن.",
  lawsSub:"گڏيل فهرست جو هر قانون هتي انڊيڪس ٿيل آهي ۽ مٿي واري ڳولا خاني مان ڳولي سگهجي ٿو: <strong><span id=\"lawCount\">511</span> قانون</strong> — <span id=\"lawBreakdown\">وفاقي قانون ۽ پنجاب، سنڌ، خيبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان ۽ آزاد ڄمون ۽ ڪشمير جا قانون</span>، تعزيرات پاڪستان 1860 کان 2026 جي تازي ايڪٽن تائين. هر ڪارڊ تي <strong>“هن قانون جو مڪمل متن کوليو”</strong> اهو ئي قانون کوليندو آهي. هر ڪارڊ تي تصديق لاءِ <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاڪستان ڪوڊ</a> جي لنڪ به آهي؛ سرڪاري متن ئي حتمي آهي.",
  amendSub:"هر آئيني ترميم ترتيب وار، ان جي تاريخ ۽ ان سان آيل تبديلي سان گڏ. هي صفحو هڪ تاريخ وارو سنيپ شاٽ (30 نومبر 2026، 27هين ترميم تائين) رکي ٿو ۽ سرڪاري سائيٽن ڏانهن ڪو ڪراس اوريجن فيچ نٿو ڪري — ان ڪري ڪو CORS ايرر نٿو اچي. لائيو چيڪ لاءِ مٿي واري پٽي جا تصديقي لنڪ استعمال ڪريو: اهي پاڪستان ڪوڊ ۽ قومي اسيمبلي جي ايڪٽن جي فهرست سڌو کوليندا آهن (لنڪ سان صفحو کولڻ CORS سان ڪڏهن به بلاڪ نٿو ٿئي؛ رڳو صفحي اندر مان فيچ بلاڪ ٿيندو هو، ۽ هي صفحو هاڻي اها ڪوشش نٿو ڪري).",
  filterAll:"سڀ", filterArticle:"آئين جا آرٽيڪل", filterLaw:"قانون", filterAmend:"ترميمون",
- schedTitle:"شيڊول ۽ ضميمو", labelSubject:"موضوع:", labelJur:"وفاق / صوبو:", showMore:"وڌيڪ قانون ڏيکاريو",
+ schedTitle:"شيڊول ۽ ضميمو", labelSubject:"موضوع:", labelJur:"وفاق / صوبو:", labelStatus:"حيثيت:", showMore:"وڌيڪ قانون ڏيکاريو",
  thAmend:"ترميم", thDate:"لاڳو ٿيڻ جي تاريخ", thWhat:"ڪهڙي تبديلي آئي", thStatus:"حيثيت", latestTitle:"تازا قانون (قومي اسيمبلي، 2026)", watchTitle:"ترميم تي نظر: تجويز ڪيل 28هين ترميم",
  resultDefault:"سڀ کان وڌيڪ استعمال ٿيندڙ حق، آرٽيڪل ۽ قانون ڏيکاريا پيا وڃن. مٿي ڪو لفظ لکو — هن صفحي جو هر آرٽيڪل، قانون ۽ ترميم ڳولبي.",
  tagConst:"آئين", tagLaw:"قانون", tagAmend:"ترميم", openFull:"📖 هن قانون جو مڪمل متن کوليو ↗", verifyCode:"پاڪستان ڪوڊ تي تصديق ڪريو ↗", verifyFull:"پاڪستان ڪوڊ (سرڪاري سائيٽ) تي تصديق ڪريو ↗", officialSearch:"سرڪاري متن — پاڪستان ڪوڊ تي هي عنوان ڳوليو ↗", officialConst:"سرڪاري متن — آئين PDF (پاڪستان ڪوڊ) ↗", naActs:"قومي اسيمبلي ايڪٽس ↗",
@@ -1627,12 +1566,45 @@ document.querySelectorAll(".lang-btn").forEach(function(b){ b.addEventListener("
 /* ============ RENDER + SEARCH ============ */
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function hi(text,q){ if(!q) return esc(text); var t=esc(text), k=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); try{ return t.replace(new RegExp("("+k+")","ig"),"<mark>$1</mark>"); }catch(e){ return t; } }
+/* ============ LAW STATUS — repealed / replaced labels ============
+   Grounded entries only: (1) Punjab ADR Act 2019 — repealed 6 Oct 2026 by the
+   Punjab ADR Ordinance 2026, s.49 (also stated in this catalogue's own title);
+   (2) old federal labour / personal laws that provinces replaced with their own
+   Acts after the 18th Amendment — e.g. Sindh Payment of Wages Act 2015, s.29
+   expressly repeals the 1936 Act in Sindh; the replacing Acts are themselves
+   in this catalogue. Jurisdiction-specific survivals ("as applicable in ICT"
+   / "as amended in Punjab") are never labelled. */
+var LAW_STATUS=[
+["Punjab Alternate Dispute Resolution Act, 2019",{s:"repealed",note:"Repealed on 6 October 2026 by the Punjab Alternative Dispute Resolution Ordinance, 2026 (section 49). It is no longer in force in Punjab; actions already taken under it are saved."}],
+["Factories Act, 1934 & provincial labour laws",{s:"replaced",note:"Replaced in Sindh by the Sindh Factories Act, 2015, in Khyber Pakhtunkhwa by the KP Factories Act, 2013 and in Balochistan by the Balochistan Factories Act, 2021 (all in this catalogue). The 1934 Act now mainly applies in ICT and as amended in Punjab."}],
+["Payment of Wages Act, 1936",{s:"replaced",note:"Repealed in Sindh by the Sindh Payment of Wages Act, 2015 (section 29); Khyber Pakhtunkhwa has its own Payment of Wages Act, 2013. The 1936 Act still applies in ICT and where no provincial Act has replaced it."}],
+["Workmen",{s:"replaced",note:"The Workmen's Compensation Act, 1923 has been replaced in Sindh (Workers' Compensation Act, 2015), Khyber Pakhtunkhwa (2013) and Balochistan (2022) by provincial Workers' Compensation Acts listed in this catalogue.",yr:"1923"}],
+["Minimum Wages Ordinance, 1961",{s:"replaced",note:"Replaced in the provinces by their own minimum-wages laws — Sindh (2015), Khyber Pakhtunkhwa (2013), Balochistan (2021) and Punjab (2019). It still applies in ICT — see the ICT entry in this catalogue."}],
+["Child Marriage Restraint Act, 1929",{s:"replaced",note:"Replaced in Sindh by the Sindh Child Marriages Restraint Act, 2013, in ICT by the ICT Child Marriage Restraint Act, 2025, and by newer provincial Acts in Punjab (2026) and Balochistan (2025) — all listed in this catalogue."}],
+["Trusts Act, 1882",{s:"replaced",note:"For private trusts, replaced in Sindh, Punjab, Khyber Pakhtunkhwa, Balochistan and ICT by the 2020 provincial Trust Acts and the ICT Trust Act, 2020 listed in this catalogue."}],
+["Employment of Children Act, 1991",{s:"replaced",note:"After the 18th Amendment the provinces enacted their own child-employment laws — e.g. the Sindh Prohibition of Employment of Children Act, 2017 and the Gilgit-Baltistan Prohibition of Employment of Children Act, 2019 in this catalogue."}],
+["Bonded Labour System (Abolition) Act, 1992",{s:"replaced",note:"Sindh has its own Bonded Labour System (Abolition) Act, 2015 (in this catalogue). The 1992 federal Act continues to apply where no provincial Act has replaced it."}]
+];
+function lawStatusOf(l){
+  var title=l[0];
+  if(title.indexOf("as applicable in")>-1 || title.indexOf("as amended in")>-1) return null;
+  for(var i=0;i<LAW_STATUS.length;i++){ var e=LAW_STATUS[i]; if(title.indexOf(e[0])>-1 && (!e[1].yr || title.indexOf(e[1].yr)>-1)) return e[1]; }
+  return null;
+}
+function statusBadge(st){
+  if(!st) return "";
+  return st.s==="repealed" ? '<span class="badge repealed">⛔ Repealed — khatam / mansookh</span>' : '<span class="badge replaced">⚠️ Replaced in provinces</span>';
+}
+function statusNote(st){
+  if(!st) return "";
+  return '<div class="status-note '+st.s+'"><strong>'+(st.s==="repealed" ? "⛔ This law has been repealed — it is no longer in force. " : "⚠️ Replaced in one or more provinces. ")+'</strong>'+esc(st.note)+'</div>';
+}
 var INDEX=[];
 PARTS.forEach(function(p){ p[2].forEach(function(a){ INDEX.push({type:"article", title:"Article "+a[0]+" — "+a[1], body:(a[2]||"")+" "+(a[3]||""), part:p[0], keys:(a[0]+" "+a[1]).toLowerCase()}); }); });
-LAWS.forEach(function(l){ INDEX.push({type:"law", title:l[0], body:l[4], part:l[1]+" · "+l[2]+" · "+(l[5]||"Federal"), keys:(l[0]+" "+l[3]+" "+(l[5]||"")).toLowerCase(), url:l[6]||""}); });
+LAWS.forEach(function(l){ var st=lawStatusOf(l); INDEX.push({type:"law", title:l[0], body:l[4]+(st ? (" STATUS: "+(st.s==="repealed" ? "REPEALED — no longer in force. " : "REPLACED in one or more provinces. ")+st.note) : ""), part:l[1]+" · "+l[2]+" · "+(l[5]||"Federal"), keys:(l[0]+" "+l[3]+" "+(l[5]||"")+(st ? " repealed mansookh khatam replaced status purana qanoon" : "")).toLowerCase(), url:l[6]||"", status:st}); });
 AMENDMENTS.forEach(function(m){ INDEX.push({type:"amendment", title:"Constitution ("+m[0]+" Amendment) — "+m[1], body:m[2], part:"Amendment log", keys:("amendment "+m[0]+" "+m[2]).toLowerCase()}); });
-INDEX.push({type:"article", spot:true, spotUnity:true, title:"❤️ MAIN POINT: Sindh is One — Karachi is Sindh, Sindh will stay united, no new province in Sindh", body:"Sindh is one land, one history, one culture and one people — from Karachi's coast to Kashmore. Karachi is Sindh's capital, port and largest city and cannot be separated from Sindh. Article 1 names Sindh as one province; Article 239(4) means Sindh's limits cannot change unless the Sindh Assembly itself votes two-thirds for it; Article 33 discourages provincial prejudices; Article 28 protects Sindhi language and culture; Article 25 makes all citizens equal. Sindh's problems need better governance for one united Sindh, not division and not a new province in Sindh.", part:"Main point — Sindh is One", keys:"sindh sindhi karachi separate separation divide division split united unity one sindh new province muhajir capital port indus mohenjo-daro ajrak latif province veto 239 article 1"});
 INDEX.push({type:"article", spot:true, title:"★ Highlighted: New province — who can demand it, who can make it, and how a province defends its boundaries", body:"Any citizen can demand a new province — immigrants included, with the same equal rights as every other citizen (Articles 25, 16, 17, 19). But a demand alone cannot create one: Article 1 lists only four provinces (Balochistan, Khyber Pakhtunkhwa, Punjab, Sindh), and creating a new one needs a constitutional amendment under Article 239 — two-thirds of the National Assembly, two-thirds of the Senate, AND, under Article 239(4), two-thirds of the affected Provincial Assembly itself. Without that provincial vote the bill cannot even go to the President — that is Sindh's (and every province's) veto and its defence of its land and boundaries. A referendum under Article 48(6) cannot replace those votes. The proposed 28th Amendment is a proposal only, NOT in force.", part:"Highlighted topic — new province", keys:"new province provinces immigrant immigrants muhajir demand sindh sindhi defend land boundary boundaries veto referendum create province 239(4) article 239 article 1 article 48"});
+INDEX.push({type:"article", spot:true, title:"★ 28th Amendment — if approved, what could change? (REPORTED proposals only — there is NO 28th Amendment yet)", body:"WARNING: there is no 28th Amendment yet — no bill tabled, no official draft. Reported proposals only (The News, 8 Nov 2026): Article 1 + 239 — 4 provinces become 12 (Punjab 4, KP 3, Balochistan 3, Sindh 2) and the reported package would remove the provincial assembly's consent under Article 239(4); Article 51(5) — delimitation delinked from census; Article 106(2) — voting age 18 to 25 reported; Article 140A — mandatory Provincial Finance Commissions; Article 160(3A) — NFC 57.5% provincial floor made flexible; Fourth Schedule — curriculum, population welfare, mines and minerals back to federal, partly reversing the 18th Amendment; Articles 155-157 — federal power to build dams without full provincial consensus; Articles 213-221 — ECP composition and tenure changes reported, specifics unconfirmed. Separately, UNVERIFIED circulating drafts — a 20-province presidential-system draft (Senate sole legislature, National Assembly abolished, Sindh split into Karachi, Hyderabad, Mirpurkhas, Sukkur, Larkana) and a 32-province model — are NOT confirmed by any official source and are NOT the government plan.", part:"Highlighted topic — 28th Amendment (reported proposals)", keys:"28th amendment 28vi tarmeem athaisvi kya change hoga what could change if approved 12 provinces delimitation census voting age 25 nfc 57.5 provincial finance commission dams ecp election commission fourth schedule 18th amendment reverse unverified draft 20 provinces presidential system 32 provinces"});
 document.getElementById("statLaws").textContent = LAWS.length;
 var filter="all", query="";
 function render(){
@@ -1642,23 +1614,21 @@ function render(){
     if(!q) return it.type!=="amendment";
     return (it.title.toLowerCase().indexOf(q)>-1 || it.body.toLowerCase().indexOf(q)>-1 || it.keys.indexOf(q)>-1 || it.part.toLowerCase().indexOf(q)>-1);
   });
-  if(q && /province|immigrant|sindh|karachi|referendum|separat|divide|division|split|unit/.test(q)){ hits.sort(function(a,b){ return ((b.spotUnity?2:b.spot?1:0))-((a.spotUnity?2:a.spot?1:0)); }); }
+  if(q && /province|immigrant|sindh|karachi|referendum|separat|divide|division|split|unit/.test(q)){ hits.sort(function(a,b){ return ((b.spot?1:0))-((a.spot?1:0)); }); }
   if(!q) hits=hits.slice(0,9);
   document.getElementById("resultMeta").textContent = q ? (hits.length+" result(s) for \u201C"+query+"\u201D — official text on Pakistan Code prevails (see Disclaimer).") : t("resultDefault");
   if(!hits.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">No match on this page for that keyword. Try a shorter word (e.g. \u201Crent\u201D, \u201Cbail\u201D, \u201Ccustody\u201D) — or search the full official database of 995+ laws on <a href="'+CODE+'" target="_blank" rel="noopener">pakistancode.gov.pk</a>.</div>'; return; }
   box.innerHTML=hits.slice(0,60).map(function(it){
     var tag = it.type==="article" ? '<span class="tag">'+t("tagConst")+'</span>' : it.type==="law" ? '<span class="tag law">'+t("tagLaw")+'</span>' : '<span class="tag law">'+t("tagAmend")+'</span>';
     var offLink;
-    if(it.spotUnity){
-      offLink = '<a href="#sindh-unity">❤️ Read the main point: Sindh is One ↓</a>';
-    } else if(it.spot){
+    if(it.spot){
       offLink = '<a href="#province">★ Read the highlighted explainer on this page ↓</a>';
     } else if(it.type==="law"){
       offLink = it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+t("openFull")+'</a> · <a href="'+CODE+'" target="_blank" rel="noopener">'+t("verifyCode")+'</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">'+t("officialSearch")+'</a>';
     } else {
       offLink = '<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a>';
     }
-    return '<article class="card">'+tag+'<h3>'+hi(it.title,query.trim())+'</h3><p><strong>'+esc(it.part)+'</strong></p><p>'+hi(it.body,query.trim())+'</p><p class="links">'+offLink+' · <a href="'+NA_ACTS+'" target="_blank" rel="noopener">NA Acts ↗</a></p></article>';
+    return '<article class="card">'+tag+(it.status?statusBadge(it.status):'')+'<h3>'+hi(it.title,query.trim())+'</h3><p><strong>'+esc(it.part)+'</strong></p><p>'+hi(it.body,query.trim())+'</p>'+(it.status?statusNote(it.status):'')+'<p class="links">'+offLink+' · <a href="'+NA_ACTS+'" target="_blank" rel="noopener">NA Acts ↗</a></p></article>';
   }).join("");
 }
 /* Constitution parts */
@@ -1667,14 +1637,15 @@ document.getElementById("parts").innerHTML = PARTS.map(function(p,i){
   var arts=p[2].map(function(a){
     var isHl = (a[0]==="1"||a[0]==="48"||a[0]==="239");
     var badge = isHl ? '<span class="hl-badge">★ Highlighted — new province topic</span>' : '';
-    return '<div class="art'+(isHl?" hl-art":"")+'"><h4><span class="no">Article '+esc(a[0])+'.</span> '+esc(a[1])+badge+'</h4><p>'+esc(a[2]||"")+'</p>'+(a[3]?'<p class="full">'+esc(a[3])+'</p>':'')+(isHl?'<p><a href="#province">★ See the highlighted explainer: new province — demand, creation &amp; a province\u2019s defence ↑</a></p>':'')+'<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a></div>';
+    var omitBadge = /omitted|\(spent/i.test(a[1]) ? '<span class="hl-badge" style="background:#8c1d18;color:#fff">✖ Omitted / Spent — khatam</span>' : '';
+    return '<div class="art'+(isHl?" hl-art":"")+'"><h4><span class="no">Article '+esc(a[0])+'.</span> '+esc(a[1])+badge+omitBadge+'</h4><p>'+esc(a[2]||"")+'</p>'+(a[3]?'<p class="full">'+esc(a[3])+'</p>':'')+(isHl?'<p><a href="#province">★ See the highlighted explainer: new province — demand, creation &amp; a province\u2019s defence ↑</a></p>':'')+'<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a></div>';
   }).join("");
   return '<details class="part"'+(i<2?" open":"")+'><summary>'+esc(p[0])+'<small>'+esc(p[1])+t("expandHint")+'</small></summary><div class="arts">'+arts+'</div></details>';
 }).join("");
 }
 renderParts();
 /* Laws grid — full catalogue with subject + jurisdiction filters and paging */
-var lawShown = 60, lawCat = "all", lawJur = "all";
+var lawShown = 60, lawCat = "all", lawJur = "all", lawStatusF = "all";
 (function(){
   var cats = {}, jurs = {};
   LAWS.forEach(function(l){ cats[l[1]] = 1; jurs[l[5]||"Federal"] = 1; });
@@ -1687,18 +1658,23 @@ var lawShown = 60, lawCat = "all", lawJur = "all";
   document.getElementById("lawBreakdown").textContent = Object.keys(byJur).sort().map(function(j){ return byJur[j]+" "+j; }).join(" · ");
   catSel.addEventListener("change", function(){ lawCat = catSel.value; lawShown = 60; renderLaws(); });
   jurSel.addEventListener("change", function(){ lawJur = jurSel.value; lawShown = 60; renderLaws(); });
+  var stSel = document.getElementById("lawStatus");
+  if(stSel) stSel.addEventListener("change", function(){ lawStatusF = stSel.value; lawShown = 60; renderLaws(); });
+  (function(){ var nr=0, nx=0; LAWS.forEach(function(l){ var st=lawStatusOf(l); if(st){ if(st.s==="repealed") nr++; else nx++; } }); var sc=document.getElementById("statusCounts"); if(sc) sc.textContent="In this catalogue, "+nr+" law is labelled fully repealed and "+nx+" laws are labelled replaced in one or more provinces."; })();
   document.getElementById("lawMore").addEventListener("click", function(){ lawShown += 120; renderLaws(); });
 })();
 function renderLaws(){
   var list = LAWS.filter(function(l){
     if(lawCat !== "all" && l[1] !== lawCat) return false;
     if(lawJur !== "all" && (l[5]||"Federal") !== lawJur) return false;
+    if(lawStatusF !== "all"){ var stf = lawStatusOf(l); if(lawStatusF === "inforce" && stf) return false; if(lawStatusF !== "inforce" && !(stf && stf.s === lawStatusF)) return false; }
     return true;
   });
   var show = list.slice(0, lawShown);
   document.getElementById("lawGrid").innerHTML = show.map(function(l){
+    var st = lawStatusOf(l);
     var lawLinks = l[6] ? '<a href="'+esc(l[6])+'" target="_blank" rel="noopener">'+t("openFull")+'</a><br><a href="'+CODE+'" target="_blank" rel="noopener">'+t("verifyFull")+'</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">'+t("officialSearch")+'</a>';
-    return '<article class="card"><span class="tag law">'+esc(l[1])+' · '+esc(l[2])+'</span><h3>'+esc(l[0])+'</h3><p><strong>'+esc(l[5]||"Federal")+'</strong></p><p>'+esc(l[4])+'</p><p class="links">'+lawLinks+'</p></article>';
+    return '<article class="card'+(st ? ' is-'+st.s : '')+'"><span class="tag law">'+esc(l[1])+' · '+esc(l[2])+'</span>'+(st ? statusBadge(st) : '')+'<h3>'+esc(l[0])+'</h3><p><strong>'+esc(l[5]||"Federal")+'</strong></p><p>'+esc(l[4])+'</p>'+statusNote(st)+'<p class="links">'+lawLinks+'</p></article>';
   }).join("") || '<div class="empty" style="grid-column:1/-1">'+t("noLaws")+'</div>';
   document.getElementById("lawShowing").textContent = (currentLang==="en" ? "Showing "+show.length+" of "+list.length+" laws" : show.length+" / "+list.length+" — "+t("filterLaw"));
   document.getElementById("lawMore").style.display = list.length > lawShown ? "" : "none";
@@ -1707,7 +1683,7 @@ renderLaws();
 /* Amendments table */
 function renderAmendments(){
   document.getElementById("amendBody").innerHTML = AMENDMENTS.map(function(m){
-    var b = m[3].indexOf("Proposal")===0 ? '<span class="badge proposal">'+esc(m[3])+'</span>' : m[3].indexOf("Not")===0||m[3].indexOf("Spent")===0 ? '<span class="badge proposal">'+esc(m[3])+'</span>' : '<span class="badge inforce">'+esc(m[3])+'</span>';
+    var b = m[3].indexOf("Proposal")===0 ? '<span class="badge proposal">'+esc(m[3])+'</span>' : m[3].indexOf("Not")===0 ? '<span class="badge notenacted">⛔ '+esc(m[3])+' — kabhi qanoon nahi bana</span>' : m[3].indexOf("Spent")===0 ? '<span class="badge spent">⌛ '+esc(m[3])+' — muddat khatam</span>' : '<span class="badge inforce">'+esc(m[3])+'</span>';
     var hlCls = m[0]==="28th" ? ' class="hl-row"' : '';
     var hlNote = m[0]==="28th" ? ' <a href="#province">★ Highlighted explainer ↑</a>' : '';
     return '<tr'+hlCls+'><td><strong>'+esc(m[0])+' Amendment</strong></td><td>'+esc(m[1])+'</td><td>'+esc(m[2])+' <a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a>'+hlNote+'</td><td>'+b+'</td></tr>';
@@ -1722,41 +1698,73 @@ document.querySelectorAll(".chips button").forEach(function(b){ b.addEventListen
 document.querySelectorAll("#typeFilters button").forEach(function(b){ b.addEventListener("click",function(){ document.querySelectorAll("#typeFilters button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); filter=b.getAttribute("data-f"); render(); }); });
 render();
 
-/* ============ UPDATE CHECK — CORS-FREE (no cross-origin fetch) ============
-   FIX: pakistancode.gov.pk and na.gov.pk do NOT send Access-Control-Allow-Origin,
-   so any fetch()/XHR from this page to them is blocked by the browser (CORS error
-   in console, opaque/no-cors fallback, text unreadable). That fetch has been
-   REMOVED entirely. This page now makes ZERO cross-origin data requests:
-   - the check below is a local snapshot validation only (no network call), and
-   - live verification is done by OPENING the official pages with normal links
-     (top-bar “Verify” links) — page navigation is not subject to CORS.
-   Result: no CORS errors, no failed requests, and no false “blocked” message. */
-var KNOWN_LATEST = 27; /* 27th Amendment, in force 13 Nov 2025 — verified at build, 30 Nov 2026 */
+/* ============ AUTO-UPDATE — server-side check via this site's own API ============
+   The browser calls ONLY this site's own endpoint, "api/check-update" (same
+   origin — so no CORS issue, and NO third-party proxy). That Vercel serverless
+   function fetches pakistancode.gov.pk and na.gov.pk SERVER-SIDE (CORS does not
+   apply between servers), compares what it finds with this page's snapshot
+   (27th Amendment, 30 Nov 2026) and returns JSON: {updateAvailable, newItems...}.
+   A daily GitHub Actions job (daily-law-check) runs the same check on a schedule.
+   If the endpoint is unreachable (e.g. an offline copy of this page), the page
+   says so honestly and falls back to validating its built-in snapshot — it never
+   pretends a server check happened when one did not. */
+var KNOWN_LATEST = 27; /* 27th Amendment, in force 13 Nov 2025 — snapshot 30 Nov 2026 */
 var SNAPSHOT_DATE = "30 Nov 2026";
 var lastRun = 0, checking=false;
 function pktNow(){ try{ return new Date().toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" PKT"; }catch(e){ return new Date().toLocaleString(); } }
+function logUpdate(msg){
+  var ul=document.getElementById("updateLog"); if(!ul) return;
+  if(ul.getAttribute("data-empty")){ ul.innerHTML=""; ul.removeAttribute("data-empty"); }
+  var li=document.createElement("li"); li.textContent=pktNow()+" — "+msg; ul.insertBefore(li, ul.firstChild);
+}
 function runCheck(manual){
   if(checking) return; checking=true; lastRun=Date.now();
   var dot=document.getElementById("checkDot"), state=document.getElementById("checkState");
-  dot.className="dot busy"; state.textContent="Checking this page’s built-in snapshot…";
+  dot.className="dot busy"; state.textContent="Checking for updates — this site's server is verifying the official sources…";
   document.getElementById("lastChecked").textContent=pktNow();
-  /* Local-only validation: confirm the built-in index is intact. No fetch, no CORS. */
-  setTimeout(function(){
-    checking=false;
-    document.getElementById("lastChecked").textContent=pktNow();
+  function done(){ checking=false; document.getElementById("lastChecked").textContent=pktNow(); }
+  function fallback(reason){
     var ok = (typeof AMENDMENTS!=="undefined" && AMENDMENTS.length>0 && typeof INDEX!=="undefined" && INDEX.length>0);
     if(ok){
-      dot.className="dot";
-      state.textContent="Up to date — built-in text covers up to the "+KNOWN_LATEST+"th Amendment (snapshot "+SNAPSHOT_DATE+"). Tap Verify ↗ to open the official source.";
+      dot.className="dot busy";
+      state.textContent="Server auto-update not reachable from this copy ("+reason+") — showing the built-in snapshot: up to the "+KNOWN_LATEST+"th Amendment ("+SNAPSHOT_DATE+"). On the live site the server check runs on every visit; tap Verify ↗ to open the official source.";
+      logUpdate("Server check unreachable ("+reason+"); fell back to the built-in snapshot (up to the "+KNOWN_LATEST+"th Amendment).");
     } else {
       dot.className="dot fail";
       state.textContent="Built-in index did not load fully — reload the page. Snapshot: up to "+KNOWN_LATEST+"th Amendment ("+SNAPSHOT_DATE+").";
+      logUpdate("Built-in index failed to load.");
     }
-  }, manual ? 350 : 150);
+    done();
+  }
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+  fetch("api/check-update", {headers:{"Accept":"application/json"}, signal: ctrl ? ctrl.signal : undefined}).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d || typeof d.updateAvailable==="undefined") throw new Error("unexpected response");
+    if(d.updateAvailable){
+      dot.className="dot fail";
+      var found = (d.newItems && d.newItems.length) ? d.newItems.join("; ") : ("newer material (latest amendment found: "+(d.latestAmendmentFound||"?")+")");
+      state.textContent="⚠ Update available — the server found on the official sources: "+found+". This page's snapshot is up to the "+KNOWN_LATEST+"th Amendment ("+SNAPSHOT_DATE+"); see the banner at the top.";
+      var bn=document.getElementById("updateBanner"), bt=document.getElementById("updateBannerText");
+      if(bn && bt){ bt.innerHTML="<strong>⚠ Update available:</strong> the server check of Pakistan Code / National Assembly found material newer than this page's snapshot ("+SNAPSHOT_DATE+"): "+esc(found)+". <a href=\""+CODE+"\" target=\"_blank\" rel=\"noopener\">Verify on Pakistan Code ↗</a> — the official text prevails."; bn.style.display="block"; }
+      logUpdate("UPDATE AVAILABLE — server reported: "+found);
+    } else {
+      dot.className="dot";
+      state.textContent="Up to date ✓ — the server checked Pakistan Code & the NA Acts list just now: nothing newer than the "+KNOWN_LATEST+"th Amendment (snapshot "+SNAPSHOT_DATE+").";
+      logUpdate("Server check: up to date — no amendment or Act newer than the "+KNOWN_LATEST+"th Amendment found on the official sources.");
+    }
+    done();
+  }).catch(function(e){
+    if(timer) clearTimeout(timer);
+    fallback(e && e.name==="AbortError" ? "timeout" : "endpoint not available");
+  });
 }
 document.getElementById("checkNow").addEventListener("click",function(){ runCheck(true); });
-runCheck(false); /* on every visit — local only, no network request */
-setInterval(function(){ runCheck(false); }, 24*60*60*1000); /* daily timestamp refresh while open */
+runCheck(false); /* on every visit — server check via own API */
+setInterval(function(){ runCheck(false); }, 24*60*60*1000); /* daily while the page stays open */
 document.addEventListener("visibilitychange",function(){ if(!document.hidden && Date.now()-lastRun>60*60*1000) runCheck(false); });
 </script>
 
