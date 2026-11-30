@@ -8,7 +8,7 @@
 <title>Pakistan Law Search — Constitution & Laws of Pakistan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,800&family=Public+Sans:wght@400;500;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,800&family=Public+Sans:wght@400;500;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f2f5f2; --surface:#ffffff; --surface2:#e9efe9; --ink:#14211a; --muted:#4c5d53;
@@ -70,6 +70,22 @@ h2.sec{font-size:1.55rem;margin:0 0 4px}
 .disclaimer h2{margin:0 0 6px;color:var(--danger);font-size:1.25rem}
 .disclaimer p{margin:6px 0;font-size:.95rem}
 .urdu{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;text-align:right;line-height:2.1;font-size:1rem}
+.sindhi{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;line-height:1.95;font-size:1.02rem}
+.lang-switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lang-switch span{font-size:.82rem;opacity:.9;font-weight:700}
+.lang-switch button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:800;font-size:.88rem;min-height:2.25rem}
+.lang-switch button.on{background:#ffd968;color:#14211a;border-color:#ffd968}
+.hero-lang{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.hero-lang button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:800}
+.hero-lang button.on{background:#ffd968;color:#14211a;border-color:#ffd968}
+html[lang="ur"] body,html[lang="sd"] body{font-family:"Noto Naskh Arabic","Public Sans",system-ui,sans-serif}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}
+html[lang="sd"] h1,html[lang="sd"] h2,html[lang="sd"] h3{font-family:"Noto Naskh Arabic",serif;line-height:1.6}
+html[dir="rtl"] .searchbox input{text-align:right}
+html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
+.card h3,.art h4{direction:ltr;text-align:left}
+html[dir="rtl"] .card h3,html[dir="rtl"] .art h4{direction:ltr;text-align:left}
+.translated-note{direction:inherit}
 /* cards & results */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
@@ -122,42 +138,47 @@ footer .disclaimer{margin:0 0 14px}
 
 <div class="statusbar" role="status" aria-live="polite">
   <div class="wrap">
-    <span class="pill"><span class="dot" id="checkDot"></span><span id="checkState">Auto-update check runs on every visit</span></span>
-    <span>Constitution version: <b id="constVersion">As amended up to the 27th Amendment — in force 13 Nov 2025</b></span>
-    <span>Last checked: <b id="lastChecked">checking now…</b></span>
-    <button id="checkNow" type="button">↻ Check for updates now</button>
+    <span class="pill"><span class="dot" id="checkDot"></span><span id="checkState" data-i18n="autoCheck">Auto-update check runs on every visit</span></span>
+    <span><span data-i18n="constVersionLabel">Constitution version:</span> <b id="constVersion">As amended up to the 27th Amendment — in force 13 Nov 2025</b></span>
+    <span><span data-i18n="lastCheckedLabel">Last checked:</span> <b id="lastChecked">checking now…</b></span>
+    <button id="checkNow" type="button" data-i18n="checkNow">↻ Check for updates now</button>
   </div>
 </div>
 <div id="updateBanner" role="alert"><div class="wrap" id="updateBannerText"></div></div>
 
 <header class="hero">
   <div class="wrap">
-    <h1>Pakistan Law Search</h1>
-    <p class="lede">Search the Constitution of the Islamic Republic of Pakistan and <strong>all of Pakistan's laws</strong> by keyword — article number, right, offence, or topic. The complete catalogue below covers federal laws plus Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir. Constitution articles open the official Constitution PDF on the Pakistan Code — the authoritative source — and each law card opens that law's own full text (a free reading edition, available for most laws).</p>
+    <div class="hero-lang" role="group" aria-label="Language / ٻولي / زبان">
+      <button type="button" data-lang="en" class="lang-btn on">English</button>
+      <button type="button" data-lang="ur" class="lang-btn" lang="ur">اردو</button>
+      <button type="button" data-lang="sd" class="lang-btn" lang="sd">سنڌي (Sindhi)</button>
+    </div>
+    <h1 data-i18n="heroTitle">Pakistan Law Search</h1>
+    <p class="lede" data-i18n-html="heroLede">Search the Constitution of the Islamic Republic of Pakistan and <strong>all of Pakistan's laws</strong> by keyword — article number, right, offence, or topic. The complete catalogue below covers federal laws plus Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir. Constitution articles open the official Constitution PDF on the Pakistan Code — the authoritative source — and each law card opens that law's own full text (a free reading edition, available for most laws).</p>
     <form class="searchbox" id="searchForm">
-      <input id="q" type="search" placeholder="Try: arrest, bail, inheritance, Article 25, defamation, rent…" aria-label="Search laws and Constitution by keyword" autocomplete="off">
-      <button type="submit">Search</button>
+      <input id="q" type="search" placeholder="Try: arrest, bail, inheritance, Article 25, defamation, rent…" data-i18n-ph="searchPh" aria-label="Search laws and Constitution by keyword" autocomplete="off">
+      <button type="submit" data-i18n="searchBtn">Search</button>
     </form>
     <div class="chips" aria-label="Popular searches">
-      <button type="button" data-q="fundamental rights">Fundamental rights</button>
-      <button type="button" data-q="bail">Bail</button>
-      <button type="button" data-q="Article 10A">Article 10A — fair trial</button>
-      <button type="button" data-q="inheritance">Inheritance</button>
-      <button type="button" data-q="cybercrime">Cybercrime / PECA</button>
-      <button type="button" data-q="Federal Constitutional Court">Federal Constitutional Court</button>
+      <button type="button" data-q="fundamental rights" data-i18n="chipRights">Fundamental rights</button>
+      <button type="button" data-q="bail" data-i18n="chipBail">Bail</button>
+      <button type="button" data-q="Article 10A" data-i18n="chip10A">Article 10A — fair trial</button>
+      <button type="button" data-q="inheritance" data-i18n="chipInherit">Inheritance</button>
+      <button type="button" data-q="cybercrime" data-i18n="chipCyber">Cybercrime / PECA</button>
+      <button type="button" data-q="Federal Constitutional Court" data-i18n="chipFCC">Federal Constitutional Court</button>
     </div>
     <div class="stats">
-      <span><b id="statArticles">280</b> constitutional articles indexed</span>
-      <span><b id="statLaws">0</b> laws indexed — federal + all provinces &amp; territories</span>
-      <span><b>Up to 27th</b> Amendment — Constitution as amended</span>
-      <span>Sources: <b>pakistancode.gov.pk</b> · <b>na.gov.pk</b></span>
+      <span><b id="statArticles">280</b> <span data-i18n="statArticles">constitutional articles indexed</span></span>
+      <span><b id="statLaws">0</b> <span data-i18n="statLaws">laws indexed — federal + all provinces &amp; territories</span></span>
+      <span><b data-i18n="statAmendB">Up to 27th</b> <span data-i18n="statAmend">Amendment — Constitution as amended</span></span>
+      <span><span data-i18n="statSources">Sources:</span> <b>pakistancode.gov.pk</b> · <b>na.gov.pk</b></span>
     </div>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#search">🔍 Search results</a><a href="#constitution">📜 Constitution (complete)</a><a href="#laws">⚖️ All Laws A–Z</a><a href="#amendments">🗂️ Updates &amp; Amendments</a><a href="#autoupdate">🔄 How auto-update works</a><a href="#disclaimer">⚠️ Disclaimer</a>
+    <a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 How auto-update works</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
   </div>
 </nav>
 
@@ -165,70 +186,71 @@ footer .disclaimer{margin:0 0 14px}
 
   <!-- DISCLAIMER — prominent, before any results -->
   <div class="disclaimer" id="disclaimer">
-    <h2>⚠️ Disclaimer — Please read before using this site</h2>
-    <p><strong>This website is for general information and education only. It is NOT legal advice.</strong> Do not rely on it for court proceedings, business, or personal legal decisions. Laws change, and summaries here can contain errors or become outdated. <strong>Always consult a qualified lawyer (advocate) enrolled with a Bar Council for advice about your own case.</strong></p>
-    <p><strong>The official text prevails:</strong> if there is any difference between anything on this site and the official text, the text published in the <strong>Gazette of Pakistan</strong> and on the official <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code (pakistancode.gov.pk)</a> is the correct and authoritative version.</p>
-    <p>The site owners are <strong>not responsible</strong> for any errors, omissions, or outdated text on this site, or for any loss or action taken in reliance on this information.</p>
+    <h2 data-i18n="discTitle">⚠️ Disclaimer — Please read before using this site</h2>
+    <p data-i18n-html="discP1"><strong>This website is for general information and education only. It is NOT legal advice.</strong> Do not rely on it for court proceedings, business, or personal legal decisions. Laws change, and summaries here can contain errors or become outdated. <strong>Always consult a qualified lawyer (advocate) enrolled with a Bar Council for advice about your own case.</strong></p>
+    <p data-i18n-html="discP2"><strong>The official text prevails:</strong> if there is any difference between anything on this site and the official text, the text published in the <strong>Gazette of Pakistan</strong> and on the official <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code (pakistancode.gov.pk)</a> is the correct and authoritative version.</p>
+    <p data-i18n-html="discP3">The site owners are <strong>not responsible</strong> for any errors, omissions, or outdated text on this site, or for any loss or action taken in reliance on this information.</p>
     <p class="urdu" lang="ur" dir="rtl"><strong>دستبرداری:</strong> یہ ویب سائٹ صرف عمومی معلومات اور تعلیم کے لیے ہے، یہ قانونی مشورہ نہیں ہے۔ عدالت، کاروبار یا ذاتی قانونی فیصلوں کے لیے اس پر انحصار نہ کریں۔ اپنے معاملے کے لیے ہمیشہ کسی مستند وکیل سے مشورہ کریں۔ اگر اس ویب سائٹ اور سرکاری متن میں کوئی فرق ہو تو گزٹ آف پاکستان اور پاکستان کوڈ (pakistancode.gov.pk) پر شائع شدہ سرکاری متن ہی درست اور مستند ہوگا۔ ویب سائٹ کے مالکان اس معلومات میں کسی غلطی، کمی، پرانے متن، یا اس پر عمل کرنے سے ہونے والے کسی نقصان کے ذمہ دار نہیں ہیں۔</p>
+    <p class="sindhi" lang="sd" dir="rtl"><strong>دستبرداري:</strong> هي ويب سائيٽ رڳو عام معلومات ۽ تعليم لاءِ آهي، هي قانوني صلاح ناهي. عدالت، ڪاروبار يا ذاتي قانوني فيصلن لاءِ ان تي ڀروسو نه ڪريو. پنهنجي معاملي لاءِ هميشه ڪنهن مستند وڪيل (ايڊووڪيٽ) کان صلاح وٺو، جيڪو بار ڪائونسل ۾ داخل هجي. جيڪڏهن هن ويب سائيٽ ۽ سرڪاري متن ۾ ڪو فرق هجي ته گزٽ آف پاڪستان ۽ پاڪستان ڪوڊ (pakistancode.gov.pk) تي شايع ٿيل سرڪاري متن ئي درست ۽ مستند هوندو. ويب سائيٽ جا مالڪ هن معلومات ۾ ڪنهن غلطي، گهٽتائي، پراڻي متن، يا ان تي عمل ڪرڻ سان ٿيندڙ ڪنهن نقصان جا ذميوار ناهن.</p>
   </div>
 
   <section id="search">
-    <h2 class="sec">Search results</h2>
+    <h2 class="sec" data-i18n="secSearch">Search results</h2>
     <p class="sub" id="resultMeta">Showing the most-used rights, articles and laws. Type a keyword above — every article, law and amendment on this page is searched, including text added by the auto-update check.</p>
     <div class="filters" id="typeFilters">
-      <button type="button" data-f="all" class="on">All</button>
-      <button type="button" data-f="article">Constitution articles</button>
-      <button type="button" data-f="law">Laws</button>
-      <button type="button" data-f="amendment">Amendments</button>
+      <button type="button" data-f="all" class="on" data-i18n="filterAll">All</button>
+      <button type="button" data-f="article" data-i18n="filterArticle">Constitution articles</button>
+      <button type="button" data-f="law" data-i18n="filterLaw">Laws</button>
+      <button type="button" data-f="amendment" data-i18n="filterAmend">Amendments</button>
     </div>
     <div class="grid" id="results"></div>
   </section>
 
   <section id="constitution">
-    <h2 class="sec">The Constitution of Pakistan — complete</h2>
-    <p class="sub">The Constitution of the Islamic Republic of Pakistan, 1973 — all 14 Parts, Articles 1–280, the Preamble and the Schedules, as amended up to the <strong>27th Amendment (13 November 2025)</strong>. Key articles are shown in full plain text; every article carries a plain-language gist and a link to the official text. For court use, always read the official edition: <a href="https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf" target="_blank" rel="noopener"><strong>Official Constitution PDF — Pakistan Code (up to 27th Amendment)</strong></a> · <a href="https://www.sindhlaws.gov.pk/setup/NewsDocuments/NID-000362.pdf" target="_blank" rel="noopener">Ministry of Law &amp; Justice, 13th Edition (up to 26th Amendment, PDF)</a> · <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">Acts of Parliament — National Assembly</a>.</p>
+    <h2 class="sec" data-i18n="secConst">The Constitution of Pakistan — complete</h2>
+    <p class="sub" data-i18n-html="constSub">The Constitution of the Islamic Republic of Pakistan, 1973 — all 14 Parts, Articles 1–280, the Preamble and the Schedules, as amended up to the <strong>27th Amendment (13 November 2025)</strong>. Key articles are shown in full plain text; every article carries a plain-language gist and a link to the official text. For court use, always read the official edition: <a href="https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf" target="_blank" rel="noopener"><strong>Official Constitution PDF — Pakistan Code (up to 27th Amendment)</strong></a> · <a href="https://www.sindhlaws.gov.pk/setup/NewsDocuments/NID-000362.pdf" target="_blank" rel="noopener">Ministry of Law &amp; Justice, 13th Edition (up to 26th Amendment, PDF)</a> · <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">Acts of Parliament — National Assembly</a>.</p>
     <div id="parts"></div>
     <div class="note">
-      <h3>Schedules &amp; Annex</h3>
+      <h3 data-i18n="schedTitle">Schedules &amp; Annex</h3>
       <p>First Schedule — laws exempted from fundamental-rights challenge (Art. 8). Second Schedule — election &amp; oath-related matters. Third Schedule — oaths of office. Fourth Schedule — Federal &amp; Concurrent Legislative Lists. Fifth Schedule — remuneration of judges. Sixth &amp; Seventh Schedules — laws protected from alteration/repeal without Presidential assent (as amended over time). Annex — the Objectives Resolution (Art. 2A). Full schedule text: official edition linked above.</p>
     </div>
   </section>
 
   <section id="laws">
-    <h2 class="sec">All laws A–Z — complete catalogue</h2>
-    <p class="sub">Every law in the consolidated catalogue is now indexed here and searchable from the search bar above: <strong><span id="lawCount">511</span> laws</strong> — <span id="lawBreakdown">federal laws plus the laws of Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir</span>, from the Pakistan Penal Code 1860 to the newest Acts of 2026. On each card, <strong>“Open full text of this law”</strong> opens that law itself — a free full-text reading edition, available for most laws in the catalogue. Each card also links to the <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code</a>, the official site, for verification; the official text there prevails. Use the filters to browse by subject or by federation / province. The Pakistan Code database also holds older, repealed and spent instruments and subordinate rules (995+ records in total) — for those, its own catalogue search is the official route.</p>
+    <h2 class="sec" data-i18n="secLaws">All laws A–Z — complete catalogue</h2>
+    <p class="sub" data-i18n-html="lawsSub">Every law in the consolidated catalogue is now indexed here and searchable from the search bar above: <strong><span id="lawCount">511</span> laws</strong> — <span id="lawBreakdown">federal laws plus the laws of Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir</span>, from the Pakistan Penal Code 1860 to the newest Acts of 2026. On each card, <strong>“Open full text of this law”</strong> opens that law itself — a free full-text reading edition, available for most laws in the catalogue. Each card also links to the <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code</a>, the official site, for verification; the official text there prevails. Use the filters to browse by subject or by federation / province. The Pakistan Code database also holds older, repealed and spent instruments and subordinate rules (995+ records in total) — for those, its own catalogue search is the official route.</p>
     <div class="filters" style="align-items:center">
-      <label style="font-weight:700;font-size:.9rem">Subject:
+      <label style="font-weight:700;font-size:.9rem"><span data-i18n="labelSubject">Subject:</span>
         <select id="lawCat" aria-label="Filter laws by subject" style="margin-left:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></select>
       </label>
-      <label style="font-weight:700;font-size:.9rem">Federation / province:
+      <label style="font-weight:700;font-size:.9rem"><span data-i18n="labelJur">Federation / province:</span>
         <select id="lawJur" aria-label="Filter laws by federation or province" style="margin-left:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></select>
       </label>
       <span class="small" id="lawShowing" aria-live="polite"></span>
     </div>
     <div class="grid" id="lawGrid"></div>
     <div style="text-align:center;margin-top:14px">
-      <button type="button" id="lawMore" style="background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-weight:800;cursor:pointer">Show more laws</button>
+      <button type="button" id="lawMore" style="background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-weight:800;cursor:pointer" data-i18n="showMore">Show more laws</button>
     </div>
   </section>
 
   <section id="amendments">
-    <h2 class="sec">Updates &amp; Amendments</h2>
-    <p class="sub">Every constitutional amendment in order, with its date and what it changed. The auto-update check (top bar) compares this list against pakistancode.gov.pk and the National Assembly Acts list on every visit and every 24 hours while the page stays open — if a newer amendment is detected, a red banner appears at the top, this log gains the new entry, the affected Articles are flagged, and the search index is rebuilt to include it.</p>
+    <h2 class="sec" data-i18n="secAmend">Updates &amp; Amendments</h2>
+    <p class="sub" data-i18n-html="amendSub">Every constitutional amendment in order, with its date and what it changed. The auto-update check (top bar) compares this list against pakistancode.gov.pk and the National Assembly Acts list on every visit and every 24 hours while the page stays open — if a newer amendment is detected, a red banner appears at the top, this log gains the new entry, the affected Articles are flagged, and the search index is rebuilt to include it.</p>
     <div style="overflow-x:auto">
     <table aria-label="Constitutional amendments in order">
-      <thead><tr><th>Amendment</th><th>Date in force</th><th>What it changed</th><th>Status</th></tr></thead>
+      <thead><tr><th data-i18n="thAmend">Amendment</th><th data-i18n="thDate">Date in force</th><th data-i18n="thWhat">What it changed</th><th data-i18n="thStatus">Status</th></tr></thead>
       <tbody id="amendBody"></tbody>
     </table>
     </div>
     <div class="stack two" style="margin-top:12px">
-      <div class="note"><h3>Latest laws detected (National Assembly, 2026)</h3><p id="latestLaws">From the NA Acts list checked at build time (30 Nov 2026): Finance Act 2026 (26 Jun 2026); Code of Criminal Procedure (Amendment) Act 2026 (21 May 2026); Pakistan Citizenship (Amendment) Act 2026 (14 Mar 2026); Defence Forces of Pakistan Act 2026 and National Command Authority (Amendment) Act 2026 (20 Aug 2026); Civil Servants (Amendment) Act 2026 (6 Oct 2026). Full list: <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">na.gov.pk — Acts of Parliament</a>.</p></div>
-      <div class="note"><h3>Amendment watch: the proposed 28th</h3><p>As of November 2026 there is <strong>no 28th Amendment in force</strong> — reporting (8 Nov 2026) describes a <em>proposal</em> about creating new provinces; no bill had been tabled. This site only marks an amendment “in force” when the Act appears in the Gazette / official lists — proposals are labelled as proposals.</p></div>
+      <div class="note"><h3 data-i18n="latestTitle">Latest laws detected (National Assembly, 2026)</h3><p id="latestLaws">From the NA Acts list checked at build time (30 Nov 2026): Finance Act 2026 (26 Jun 2026); Code of Criminal Procedure (Amendment) Act 2026 (21 May 2026); Pakistan Citizenship (Amendment) Act 2026 (14 Mar 2026); Defence Forces of Pakistan Act 2026 and National Command Authority (Amendment) Act 2026 (20 Aug 2026); Civil Servants (Amendment) Act 2026 (6 Oct 2026). Full list: <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">na.gov.pk — Acts of Parliament</a>.</p></div>
+      <div class="note"><h3 data-i18n="watchTitle">Amendment watch: the proposed 28th</h3><p>As of November 2026 there is <strong>no 28th Amendment in force</strong> — reporting (8 Nov 2026) describes a <em>proposal</em> about creating new provinces; no bill had been tabled. This site only marks an amendment “in force” when the Act appears in the Gazette / official lists — proposals are labelled as proposals.</p></div>
     </div>
   </section>
 
   <section id="autoupdate">
-    <h2 class="sec">How the auto-update system works</h2>
+    <h2 class="sec" data-i18n="secAuto">How the auto-update system works</h2>
     <div class="stack two">
       <div class="note"><h3>On every visit + daily</h3><ul>
         <li><strong>Every visit:</strong> when this page opens, it runs a check against the official sources and stamps the “Last checked” time in the top bar (Pakistan time).</li>
@@ -243,9 +265,10 @@ footer .disclaimer{margin:0 0 14px}
 <footer>
   <div class="wrap">
     <div class="disclaimer">
-      <h2>⚠️ Disclaimer</h2>
+      <h2 data-i18n="discShort">⚠️ Disclaimer</h2>
       <p><strong>For general information and education only — NOT legal advice.</strong> Do not rely on this site for court, business or personal legal decisions; always consult a qualified lawyer. If anything here differs from the official text, the <strong>Gazette of Pakistan</strong> and <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">pakistancode.gov.pk</a> prevail. The site owners are not responsible for errors, omissions, outdated text, or actions taken from this information.</p>
       <p class="urdu" lang="ur" dir="rtl">یہ ویب سائٹ صرف عمومی معلومات اور تعلیم کے لیے ہے، یہ قانونی مشورہ نہیں ہے۔ عدالت، کاروبار یا ذاتی قانونی فیصلوں کے لیے اس پر انحصار نہ کریں؛ ہمیشہ مستند وکیل سے مشورہ کریں۔ سرکاری متن سے فرق کی صورت میں گزٹ آف پاکستان اور pakistancode.gov.pk کا متن ہی مستند ہوگا۔ مالکان کسی غلطی، کمی، پرانے متن یا اس معلومات پر عمل کے ذمہ دار نہیں ہیں۔</p>
+      <p class="sindhi" lang="sd" dir="rtl">هي ويب سائيٽ رڳو عام معلومات ۽ تعليم لاءِ آهي، هي قانوني صلاح ناهي. عدالت، ڪاروبار يا ذاتي قانوني فيصلن لاءِ ان تي ڀروسو نه ڪريو؛ هميشه مستند وڪيل کان صلاح وٙٺو. سرڪاري متن سان فرق جي صورت ۾ گزٽ آف پاڪستان ۽ pakistancode.gov.pk جو متن ئي مستند هوندو. مالڪ ڪنهن غلطي، گهٽتائي، پراڻي متن يا هن معلومات تي عمل جا ذميوار ناهن.</p>
     </div>
     <p class="small">Pakistan Law Search · Constitution &amp; laws snapshot: 30 November 2026 · Constitution as amended up to the 27th Amendment (in force 13 Nov 2025) · Official sources: <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code — Ministry of Law &amp; Justice</a> · <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">National Assembly — Acts of Parliament</a>. This is an independent information site, not a Government of Pakistan website.</p>
   </div>
@@ -1110,6 +1133,111 @@ var AMENDMENTS = [
 ["28th","—","PROPOSAL ONLY (reported Nov 2026): creating new provinces (4 → up to 12) possibly after a referendum. No bill tabled, nothing in force. This site will only list it as an amendment if/when the Act is passed and gazetted.","Proposal — NOT in force"]
 ];
 </script>
+
+<script>
+/* ============ LANGUAGES: English / Urdu / Sindhi ============ */
+var currentLang = "en";
+var I18N = {
+en:{
+ autoCheck:"Auto-update check runs on every visit", constVersionLabel:"Constitution version:", lastCheckedLabel:"Last checked:", checkNow:"↻ Check for updates now",
+ heroTitle:"Pakistan Law Search",
+ heroLede:"Search the Constitution of the Islamic Republic of Pakistan and <strong>all of Pakistan\u2019s laws</strong> by keyword — article number, right, offence, or topic. The complete catalogue below covers federal laws plus Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir. Constitution articles open the official Constitution PDF on the Pakistan Code — the authoritative source — and each law card opens that law\u2019s own full text (a free reading edition, available for most laws).",
+ searchPh:"Try: arrest, bail, inheritance, Article 25, defamation, rent…", searchBtn:"Search",
+ chipRights:"Fundamental rights", chipBail:"Bail", chip10A:"Article 10A — fair trial", chipInherit:"Inheritance", chipCyber:"Cybercrime / PECA", chipFCC:"Federal Constitutional Court",
+ statArticles:"constitutional articles indexed", statLaws:"laws indexed — federal + all provinces & territories", statAmendB:"Up to 27th", statAmend:"Amendment — Constitution as amended", statSources:"Sources:",
+ navSearch:"🔍 Search results", navConst:"📜 Constitution (complete)", navLaws:"⚖️ All Laws A–Z", navAmend:"🗂️ Updates & Amendments", navAuto:"🔄 How auto-update works", navDisc:"⚠️ Disclaimer",
+ discTitle:"⚠️ Disclaimer — Please read before using this site",
+ discP1:"<strong>This website is for general information and education only. It is NOT legal advice.</strong> Do not rely on it for court proceedings, business, or personal legal decisions. Laws change, and summaries here can contain errors or become outdated. <strong>Always consult a qualified lawyer (advocate) enrolled with a Bar Council for advice about your own case.</strong>",
+ discP2:"<strong>The official text prevails:</strong> if there is any difference between anything on this site and the official text, the text published in the <strong>Gazette of Pakistan</strong> and on the official <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">Pakistan Code (pakistancode.gov.pk)</a> is the correct and authoritative version.",
+ discP3:"The site owners are <strong>not responsible</strong> for any errors, omissions, or outdated text on this site, or for any loss or action taken in reliance on this information.",
+ discShort:"⚠️ Disclaimer",
+ secSearch:"Search results", secConst:"The Constitution of Pakistan — complete", secLaws:"All laws A–Z — complete catalogue", secAmend:"Updates & Amendments", secAuto:"How the auto-update system works",
+ constSub:"The Constitution of the Islamic Republic of Pakistan, 1973 — all 14 Parts, Articles 1–280, the Preamble and the Schedules, as amended up to the <strong>27th Amendment (13 November 2025)</strong>. Key articles are shown in full plain text; every article carries a plain-language gist and a link to the official text. For court use, always read the official edition: <a href=\"https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf\" target=\"_blank\" rel=\"noopener\"><strong>Official Constitution PDF — Pakistan Code (up to 27th Amendment)</strong></a> · <a href=\"https://na.gov.pk/en/acts-tenure.php/content.php?id=176\" target=\"_blank\" rel=\"noopener\">Acts of Parliament — National Assembly</a>.",
+ lawsSub:"Every law in the consolidated catalogue is now indexed here and searchable from the search bar above: <strong><span id=\"lawCount\">511</span> laws</strong> — <span id=\"lawBreakdown\">federal laws plus the laws of Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir</span>, from the Pakistan Penal Code 1860 to the newest Acts of 2026. On each card, <strong>“Open full text of this law”</strong> opens that law itself — a free full-text reading edition, available for most laws in the catalogue. Each card also links to the <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">Pakistan Code</a>, the official site, for verification; the official text there prevails.",
+ amendSub:"Every constitutional amendment in order, with its date and what it changed. The auto-update check (top bar) compares this list against pakistancode.gov.pk and the National Assembly Acts list on every visit and every 24 hours while the page stays open — if a newer amendment is detected, a red banner appears at the top, this log gains the new entry, the affected Articles are flagged, and the search index is rebuilt to include it.",
+ filterAll:"All", filterArticle:"Constitution articles", filterLaw:"Laws", filterAmend:"Amendments",
+ schedTitle:"Schedules & Annex", labelSubject:"Subject:", labelJur:"Federation / province:", showMore:"Show more laws",
+ thAmend:"Amendment", thDate:"Date in force", thWhat:"What it changed", thStatus:"Status", latestTitle:"Latest laws detected (National Assembly, 2026)", watchTitle:"Amendment watch: the proposed 28th",
+ resultDefault:"Showing the most-used rights, articles and laws. Type a keyword above — every article, law and amendment on this page is searched, including text added by the auto-update check.",
+ tagConst:"Constitution", tagLaw:"Law", tagAmend:"Amendment", openFull:"📖 Open full text of this law ↗", verifyCode:"Verify on Pakistan Code ↗", verifyFull:"Verify on Pakistan Code (official site) ↗", officialSearch:"Official text — search this title on Pakistan Code ↗", officialConst:"Official text — Constitution PDF (Pakistan Code) ↗", naActs:"NA Acts ↗",
+ allSubjects:"All subjects", allJur:"All — Federation & provinces", noLaws:"No laws match these filters.", expandHint:" — tap to expand / collapse"
+},
+ur:{
+ autoCheck:"ہر وزٹ پر خودکار اپڈیٹ چیک ہوتا ہے", constVersionLabel:"آئین کا ورژن:", lastCheckedLabel:"آخری چیک:", checkNow:"↻ ابھی اپڈیٹ چیک کریں",
+ heroTitle:"پاکستان کے قوانین کی تلاش",
+ heroLede:"اسلامی جمہوریہ پاکستان کے آئین اور <strong>پاکستان کے تمام قوانین</strong> کو کلیدی لفظ سے تلاش کریں — آرٹیکل نمبر، حق، جرم یا موضوع۔ نیچے مکمل فہرست میں وفاقی قوانین کے ساتھ پنجاب، سندھ، خیبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان اور آزاد جموں و کشمیر کے قوانین شامل ہیں۔ آئین کے آرٹیکلز پاکستان کوڈ پر موجود سرکاری آئین PDF کھولتے ہیں — جو مستند ماخذ ہے — اور ہر قانون کا کارڈ اس قانون کا مکمل متن کھولتا ہے (مفت مطالعاتی ایڈیشن، بیشتر قوانین کے لیے دستیاب)۔",
+ searchPh:"مثال: گرفتاری، ضمانت، وراثت، آرٹیکل 25، ہتک عزت، کرایہ…", searchBtn:"تلاش کریں",
+ chipRights:"بنیادی حقوق", chipBail:"ضمانت", chip10A:"آرٹیکل 10A — منصفانہ ٹرائل", chipInherit:"وراثت", chipCyber:"سائبر کرائم / PECA", chipFCC:"وفاقی آئینی عدالت",
+ statArticles:"آئینی آرٹیکلز انڈیکس شدہ", statLaws:"قوانین انڈیکس شدہ — وفاق + تمام صوبے و علاقے", statAmendB:"27ویں تک", statAmend:"ترمیم — آئین بمع ترمیم", statSources:"ماخذ:",
+ navSearch:"🔍 تلاش کے نتائج", navConst:"📜 آئین (مکمل)", navLaws:"⚖️ تمام قوانین A–Z", navAmend:"🗂️ اپڈیٹس و ترامیم", navAuto:"🔄 خودکار اپڈیٹ کیسے کام کرتا ہے", navDisc:"⚠️ دستبرداری",
+ discTitle:"⚠️ دستبرداری — اس سائٹ کو استعمال کرنے سے پہلے ضرور پڑھیں",
+ discP1:"<strong>یہ ویب سائٹ صرف عمومی معلومات اور تعلیم کے لیے ہے۔ یہ قانونی مشورہ نہیں ہے۔</strong> عدالت، کاروبار یا ذاتی قانونی فیصلوں کے لیے اس پر انحصار نہ کریں۔ قوانین بدلتے رہتے ہیں اور یہاں دیے گئے خلاصوں میں غلطی ہو سکتی ہے یا وہ پرانے ہو سکتے ہیں۔ <strong>اپنے معاملے کے لیے ہمیشہ کسی مستند وکیل (ایڈووکیٹ) سے مشورہ کریں جو بار کونسل میں اندراج شدہ ہو۔</strong>",
+ discP2:"<strong>سرکاری متن ہی حتمی ہے:</strong> اگر اس سائٹ اور سرکاری متن میں کوئی فرق ہو تو <strong>گزٹ آف پاکستان</strong> اور سرکاری <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاکستان کوڈ (pakistancode.gov.pk)</a> پر شائع شدہ متن ہی درست اور مستند ہوگا۔",
+ discP3:"ویب سائٹ کے مالکان اس سائٹ پر کسی غلطی، کمی، پرانے متن، یا اس معلومات پر عمل کرنے سے ہونے والے کسی نقصان کے <strong>ذمہ دار نہیں</strong> ہیں۔",
+ discShort:"⚠️ دستبرداری",
+ secSearch:"تلاش کے نتائج", secConst:"آئینِ پاکستان — مکمل", secLaws:"تمام قوانین A–Z — مکمل فہرست", secAmend:"اپڈیٹس و ترامیم", secAuto:"خودکار اپڈیٹ سسٹم کیسے کام کرتا ہے",
+ constSub:"اسلامی جمہوریہ پاکستان کا آئین، 1973 — تمام 14 حصے، آرٹیکلز 1–280، دیباچہ اور شیڈولز، <strong>27ویں ترمیم (13 نومبر 2025)</strong> تک بمع ترمیم۔ اہم آرٹیکلز مکمل سادہ متن میں دیے گئے ہیں؛ ہر آرٹیکل کے ساتھ آسان خلاصہ اور سرکاری متن کا لنک ہے۔ عدالتی استعمال کے لیے ہمیشہ سرکاری ایڈیشن پڑھیں: <a href=\"https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf\" target=\"_blank\" rel=\"noopener\"><strong>سرکاری آئین PDF — پاکستان کوڈ (27ویں ترمیم تک)</strong></a> · <a href=\"https://na.gov.pk/en/acts-tenure.php/content.php?id=176\" target=\"_blank\" rel=\"noopener\">ایکٹس آف پارلیمنٹ — قومی اسمبلی</a>۔ نوٹ: قوانین اور آرٹیکلز کے عنوانات و متن سرکاری انگریزی میں ہی رہتے ہیں۔",
+ lawsSub:"مجموعی فہرست کا ہر قانون یہاں انڈیکس شدہ ہے اور اوپر والے تلاش خانے سے قابلِ تلاش ہے: <strong><span id=\"lawCount\">511</span> قوانین</strong> — <span id=\"lawBreakdown\">وفاقی قوانین اور پنجاب، سندھ، خیبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان اور آزاد جموں و کشمیر کے قوانین</span>، تعزیراتِ پاکستان 1860 سے 2026 کے تازہ ترین ایکٹس تک۔ ہر کارڈ پر <strong>“اس قانون کا مکمل متن کھولیں”</strong> اسی قانون کو کھولتا ہے۔ ہر کارڈ پر تصدیق کے لیے <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاکستان کوڈ</a> کا لنک بھی ہے؛ سرکاری متن ہی حتمی ہے۔",
+ amendSub:"ہر آئینی ترمیم ترتیب وار، اس کی تاریخ اور اس سے ہونے والی تبدیلی کے ساتھ۔ خودکار اپڈیٹ چیک (اوپر والی پٹی) ہر وزٹ پر اور صفحہ کھلا رہنے پر ہر 24 گھنٹے بعد اس فہرست کا pakistancode.gov.pk اور قومی اسمبلی کی ایکٹس فہرست سے موازنہ کرتا ہے — نئی ترمیم ملنے پر اوپر سرخ بینر آتا ہے، یہ لاگ اپڈیٹ ہوتا ہے اور تلاش انڈیکس دوبارہ بنتا ہے۔",
+ filterAll:"سب", filterArticle:"آئین کے آرٹیکلز", filterLaw:"قوانین", filterAmend:"ترامیم",
+ schedTitle:"شیڈولز و ضمیمہ", labelSubject:"موضوع:", labelJur:"وفاق / صوبہ:", showMore:"مزید قوانین دکھائیں",
+ thAmend:"ترمیم", thDate:"نافذ ہونے کی تاریخ", thWhat:"کیا تبدیلی آئی", thStatus:"حیثیت", latestTitle:"تازہ ترین قوانین (قومی اسمبلی، 2026)", watchTitle:"ترمیم پر نظر: مجوزہ 28ویں ترمیم",
+ resultDefault:"سب سے زیادہ استعمال ہونے والے حقوق، آرٹیکلز اور قوانین دکھائے جا رہے ہیں۔ اوپر کوئی لفظ لکھیں — اس صفحے کا ہر آرٹیکل، قانون اور ترمیم تلاش ہوگی۔",
+ tagConst:"آئین", tagLaw:"قانون", tagAmend:"ترمیم", openFull:"📖 اس قانون کا مکمل متن کھولیں ↗", verifyCode:"پاکستان کوڈ پر تصدیق کریں ↗", verifyFull:"پاکستان کوڈ (سرکاری سائٹ) پر تصدیق کریں ↗", officialSearch:"سرکاری متن — پاکستان کوڈ پر یہ عنوان تلاش کریں ↗", officialConst:"سرکاری متن — آئین PDF (پاکستان کوڈ) ↗", naActs:"قومی اسمبلی ایکٹس ↗",
+ allSubjects:"تمام موضوعات", allJur:"سب — وفاق و صوبے", noLaws:"ان فلٹرز سے کوئی قانون نہیں ملا۔", expandHint:" — کھولنے / بند کرنے کے لیے ٹیپ کریں"
+},
+sd:{
+ autoCheck:"هر وزٽ تي خودڪار اپڊيٽ چيڪ ٿيندو آهي", constVersionLabel:"آئين جو ورزن:", lastCheckedLabel:"آخري چيڪ:", checkNow:"↻ هاڻي اپڊيٽ چيڪ ڪريو",
+ heroTitle:"پاڪستان جي قانونن جي ڳولا",
+ heroLede:"اسلامي جمهوريه پاڪستان جي آئين ۽ <strong>پاڪستان جي سڀني قانونن</strong> کي لفظ سان ڳوليو — آرٽيڪل نمبر، حق، ڏوهه يا موضوع. هيٺ ڏنل مڪمل فهرست ۾ وفاقي قانونن سان گڏ پنجاب، سنڌ، خيبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان ۽ آزاد ڄمون ۽ ڪشمير جا قانون شامل آهن. آئين جا آرٽيڪل پاڪستان ڪوڊ تي موجود سرڪاري آئين PDF کوليندا آهن — جيڪو مستند ذريعو آهي — ۽ هر قانون جو ڪارڊ ان قانون جو مڪمل متن کوليندو آهي (مفت پڙهڻ وارو ايڊيشن، اڪثر قانونن لاءِ موجود).",
+ searchPh:"مثال: گرفتاري، ضمانت، وراثت، آرٽيڪل 25، بدنامي، مسواڙ…", searchBtn:"ڳوليو",
+ chipRights:"بنيادي حق", chipBail:"ضمانت", chip10A:"آرٽيڪل 10A — منصفاڻو ٽرائل", chipInherit:"وراثت", chipCyber:"سائبر ڪرائم / PECA", chipFCC:"وفاقي آئيني عدالت",
+ statArticles:"آئيني آرٽيڪل انڊيڪس ٿيل", statLaws:"قانون انڊيڪس ٿيل — وفاق + سڀ صوبا ۽ علائقا", statAmendB:"27هين تائين", statAmend:"ترميم — آئين ترميم سميت", statSources:"ذريعا:",
+ navSearch:"🔍 ڳولا جا نتيجا", navConst:"📜 آئين (مڪمل)", navLaws:"⚖️ سڀ قانون A–Z", navAmend:"🗂️ اپڊيٽس ۽ ترميمون", navAuto:"🔄 خودڪار اپڊيٽ ڪيئن ڪم ڪري ٿو", navDisc:"⚠️ دستبرداري",
+ discTitle:"⚠️ دستبرداري — هي سائيٽ استعمال ڪرڻ کان اڳ ضرور پڙهو",
+ discP1:"<strong>هي ويب سائيٽ رڳو عام معلومات ۽ تعليم لاءِ آهي. هي قانوني صلاح ناهي.</strong> عدالت، ڪاروبار يا ذاتي قانوني فيصلن لاءِ ان تي ڀروسو نه ڪريو. قانون بدلجندا رهندا آهن ۽ هتي ڏنل خلاصن ۾ غلطي ٿي سگهي ٿي يا اهي پراڻا ٿي سگهن ٿا. <strong>پنهنجي معاملي لاءِ هميشه ڪنهن مستند وڪيل (ايڊووڪيٽ) کان صلاح وٙٺو جيڪو بار ڪائونسل ۾ داخل هجي.</strong>",
+ discP2:"<strong>سرڪاري متن ئي حتمي آهي:</strong> جيڪڏهن هن سائيٽ ۽ سرڪاري متن ۾ ڪو فرق هجي ته <strong>گزٽ آف پاڪستان</strong> ۽ سرڪاري <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاڪستان ڪوڊ (pakistancode.gov.pk)</a> تي شايع ٿيل متن ئي درست ۽ مستند هوندو.",
+ discP3:"ويب سائيٽ جا مالڪ هن سائيٽ تي ڪنهن غلطي، گهٽتائي، پراڻي متن، يا هن معلومات تي عمل ڪرڻ سان ٿيندڙ ڪنهن نقصان جا <strong>ذميوار ناهن</strong>.",
+ discShort:"⚠️ دستبرداري",
+ secSearch:"ڳولا جا نتيجا", secConst:"پاڪستان جو آئين — مڪمل", secLaws:"سڀ قانون A–Z — مڪمل فهرست", secAmend:"اپڊيٽس ۽ ترميمون", secAuto:"خودڪار اپڊيٽ سسٽم ڪيئن ڪم ڪري ٿو",
+ constSub:"اسلامي جمهوريه پاڪستان جو آئين، 1973 — سڀ 14 حصا، آرٽيڪل 1–280، ديباجو ۽ شيڊول، <strong>27هين ترميم (13 نومبر 2025)</strong> تائين ترميم سميت. اهم آرٽيڪل مڪمل سادي متن ۾ ڏنل آهن؛ هر آرٽيڪل سان آسان خلاصو ۽ سرڪاري متن جي لنڪ آهي. عدالتي استعمال لاءِ هميشه سرڪاري ايڊيشن پڙهو: <a href=\"https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf\" target=\"_blank\" rel=\"noopener\"><strong>سرڪاري آئين PDF — پاڪستان ڪوڊ (27هين ترميم تائين)</strong></a> · <a href=\"https://na.gov.pk/en/acts-tenure.php/content.php?id=176\" target=\"_blank\" rel=\"noopener\">ايڪٽس آف پارليامينٽ — قومي اسيمبلي</a>. نوٽ: قانونن ۽ آرٽيڪلن جا عنوان ۽ متن سرڪاري انگريزي ۾ ئي رهندا آهن.",
+ lawsSub:"گڏيل فهرست جو هر قانون هتي انڊيڪس ٿيل آهي ۽ مٿي واري ڳولا خاني مان ڳولي سگهجي ٿو: <strong><span id=\"lawCount\">511</span> قانون</strong> — <span id=\"lawBreakdown\">وفاقي قانون ۽ پنجاب، سنڌ، خيبر پختونخوا، بلوچستان، اسلام آباد (ICT)، گلگت بلتستان ۽ آزاد ڄمون ۽ ڪشمير جا قانون</span>، تعزيرات پاڪستان 1860 کان 2026 جي تازي ايڪٽن تائين. هر ڪارڊ تي <strong>“هن قانون جو مڪمل متن کوليو”</strong> اهو ئي قانون کوليندو آهي. هر ڪارڊ تي تصديق لاءِ <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاڪستان ڪوڊ</a> جي لنڪ به آهي؛ سرڪاري متن ئي حتمي آهي.",
+ amendSub:"هر آئيني ترميم ترتيب وار، ان جي تاريخ ۽ ان سان آيل تبديلي سان گڏ. خودڪار اپڊيٽ چيڪ (مٿي واري پٽي) هر وزٽ تي ۽ صفحو کليل رهڻ تي هر 24 ڪلاڪن بعد هن فهرست جو pakistancode.gov.pk ۽ قومي اسيمبلي جي ايڪٽن جي فهرست سان ڀيٽ ڪري ٿو — نئين ترميم ملڻ تي مٿي ڳاڙهو بينر ايندو آهي، هي لاگ اپڊيٽ ٿيندو آهي ۽ ڳولا انڊيڪس ٻيهر ٺهندو آهي.",
+ filterAll:"سڀ", filterArticle:"آئين جا آرٽيڪل", filterLaw:"قانون", filterAmend:"ترميمون",
+ schedTitle:"شيڊول ۽ ضميمو", labelSubject:"موضوع:", labelJur:"وفاق / صوبو:", showMore:"وڌيڪ قانون ڏيکاريو",
+ thAmend:"ترميم", thDate:"لاڳو ٿيڻ جي تاريخ", thWhat:"ڪهڙي تبديلي آئي", thStatus:"حيثيت", latestTitle:"تازا قانون (قومي اسيمبلي، 2026)", watchTitle:"ترميم تي نظر: تجويز ڪيل 28هين ترميم",
+ resultDefault:"سڀ کان وڌيڪ استعمال ٿيندڙ حق، آرٽيڪل ۽ قانون ڏيکاريا پيا وڃن. مٿي ڪو لفظ لکو — هن صفحي جو هر آرٽيڪل، قانون ۽ ترميم ڳولبي.",
+ tagConst:"آئين", tagLaw:"قانون", tagAmend:"ترميم", openFull:"📖 هن قانون جو مڪمل متن کوليو ↗", verifyCode:"پاڪستان ڪوڊ تي تصديق ڪريو ↗", verifyFull:"پاڪستان ڪوڊ (سرڪاري سائيٽ) تي تصديق ڪريو ↗", officialSearch:"سرڪاري متن — پاڪستان ڪوڊ تي هي عنوان ڳوليو ↗", officialConst:"سرڪاري متن — آئين PDF (پاڪستان ڪوڊ) ↗", naActs:"قومي اسيمبلي ايڪٽس ↗",
+ allSubjects:"سڀ موضوع", allJur:"سڀ — وفاق ۽ صوبا", noLaws:"انهن فلٽرن سان ڪو قانون نه مليو.", expandHint:" — کولڻ / بند ڪرڻ لاءِ ٽيپ ڪريو"
+}
+};
+function t(k){ return (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k; }
+function setLang(lang){
+  if(!I18N[lang]) lang="en";
+  currentLang=lang;
+  var html=document.documentElement;
+  html.lang = lang==="sd" ? "sd" : lang;
+  html.dir = (lang==="en") ? "ltr" : "rtl";
+  document.querySelectorAll(".lang-btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lang")===lang); });
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(I18N[lang][k]!==undefined) el.textContent=t(k); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ var k=el.getAttribute("data-i18n-html"); if(I18N[lang][k]!==undefined) el.innerHTML=t(k); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+  document.title = lang==="ur" ? "پاکستان قانون تلاش — آئین و قوانین پاکستان" : lang==="sd" ? "پاڪستان قانون ڳولا — پاڪستان جو آئين ۽ قانون" : "Pakistan Law Search — Constitution & Laws of Pakistan";
+  // Rebuild dynamic sections in new language (law counts are re-set inside)
+  try{ if(typeof render==="function") render(); }catch(e){}
+  try{ if(typeof renderParts==="function") renderParts(); }catch(e){}
+  try{ if(typeof renderAmendments==="function") renderAmendments(); }catch(e){}
+  try{ if(typeof renderLaws==="function") renderLaws(); }catch(e){}
+  try{ if(typeof LAWS!=="undefined"){ var byJur2={}; LAWS.forEach(function(l){ var j=l[5]||"Federal"; byJur2[j]=(byJur2[j]||0)+1; }); var bd=document.getElementById("lawBreakdown"); if(bd) bd.textContent=Object.keys(byJur2).sort().map(function(j){ return byJur2[j]+" "+j; }).join(" · "); } }catch(e){}
+  try{ /* re-apply subject/jur options labels */
+    var cs=document.getElementById("lawCat"); if(cs && cs.options.length) cs.options[0].textContent=t("allSubjects");
+    var js=document.getElementById("lawJur"); if(js && js.options.length) js.options[0].textContent=t("allJur");
+    var lc=document.getElementById("lawCount"); if(lc && typeof LAWS!=="undefined") lc.textContent=LAWS.length;
+  }catch(e){}
+}
+document.querySelectorAll(".lang-btn").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); }); });
+</script>
+
 <script>
 /* ============ RENDER + SEARCH ============ */
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -1128,34 +1256,37 @@ function render(){
     return (it.title.toLowerCase().indexOf(q)>-1 || it.body.toLowerCase().indexOf(q)>-1 || it.keys.indexOf(q)>-1 || it.part.toLowerCase().indexOf(q)>-1);
   });
   if(!q) hits=hits.slice(0,9);
-  document.getElementById("resultMeta").textContent = q ? (hits.length+" result(s) for \u201C"+query+"\u201D — official text on Pakistan Code prevails (see Disclaimer).") : "Showing the most-used rights, articles and laws. Type a keyword above — every article, law and amendment on this page is searched.";
+  document.getElementById("resultMeta").textContent = q ? (hits.length+" result(s) for \u201C"+query+"\u201D — official text on Pakistan Code prevails (see Disclaimer).") : t("resultDefault");
   if(!hits.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">No match on this page for that keyword. Try a shorter word (e.g. \u201Crent\u201D, \u201Cbail\u201D, \u201Ccustody\u201D) — or search the full official database of 995+ laws on <a href="'+CODE+'" target="_blank" rel="noopener">pakistancode.gov.pk</a>.</div>'; return; }
   box.innerHTML=hits.slice(0,60).map(function(it){
-    var tag = it.type==="article" ? '<span class="tag">Constitution</span>' : it.type==="law" ? '<span class="tag law">Law</span>' : '<span class="tag law">Amendment</span>';
+    var tag = it.type==="article" ? '<span class="tag">'+t("tagConst")+'</span>' : it.type==="law" ? '<span class="tag law">'+t("tagLaw")+'</span>' : '<span class="tag law">'+t("tagAmend")+'</span>';
     var offLink;
     if(it.type==="law"){
-      offLink = it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">📖 Open full text of this law ↗</a> · <a href="'+CODE+'" target="_blank" rel="noopener">Verify on Pakistan Code ↗</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">Official text — search this title on Pakistan Code ↗</a>';
+      offLink = it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+t("openFull")+'</a> · <a href="'+CODE+'" target="_blank" rel="noopener">'+t("verifyCode")+'</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">'+t("officialSearch")+'</a>';
     } else {
-      offLink = '<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">Official text — Constitution PDF (Pakistan Code) ↗</a>';
+      offLink = '<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a>';
     }
     return '<article class="card">'+tag+'<h3>'+hi(it.title,query.trim())+'</h3><p><strong>'+esc(it.part)+'</strong></p><p>'+hi(it.body,query.trim())+'</p><p class="links">'+offLink+' · <a href="'+NA_ACTS+'" target="_blank" rel="noopener">NA Acts ↗</a></p></article>';
   }).join("");
 }
 /* Constitution parts */
+function renderParts(){
 document.getElementById("parts").innerHTML = PARTS.map(function(p,i){
   var arts=p[2].map(function(a){
-    return '<div class="art"><h4><span class="no">Article '+esc(a[0])+'.</span> '+esc(a[1])+'</h4><p>'+esc(a[2]||"")+'</p>'+(a[3]?'<p class="full">'+esc(a[3])+'</p>':'')+'<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">Official text — Constitution PDF (Pakistan Code) ↗</a></div>';
+    return '<div class="art"><h4><span class="no">Article '+esc(a[0])+'.</span> '+esc(a[1])+'</h4><p>'+esc(a[2]||"")+'</p>'+(a[3]?'<p class="full">'+esc(a[3])+'</p>':'')+'<a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a></div>';
   }).join("");
-  return '<details class="part"'+(i<2?" open":"")+'><summary>'+esc(p[0])+'<small>'+esc(p[1])+' — tap to expand / collapse</small></summary><div class="arts">'+arts+'</div></details>';
+  return '<details class="part"'+(i<2?" open":"")+'><summary>'+esc(p[0])+'<small>'+esc(p[1])+t("expandHint")+'</small></summary><div class="arts">'+arts+'</div></details>';
 }).join("");
+}
+renderParts();
 /* Laws grid — full catalogue with subject + jurisdiction filters and paging */
 var lawShown = 60, lawCat = "all", lawJur = "all";
 (function(){
   var cats = {}, jurs = {};
   LAWS.forEach(function(l){ cats[l[1]] = 1; jurs[l[5]||"Federal"] = 1; });
   var catSel = document.getElementById("lawCat"), jurSel = document.getElementById("lawJur");
-  catSel.innerHTML = '<option value="all">All subjects</option>' + Object.keys(cats).sort().map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
-  jurSel.innerHTML = '<option value="all">All — Federation &amp; provinces</option>' + Object.keys(jurs).sort().map(function(j){ return '<option value="'+esc(j)+'">'+esc(j)+'</option>'; }).join("");
+  catSel.innerHTML = '<option value="all">'+t("allSubjects")+'</option>' + Object.keys(cats).sort().map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
+  jurSel.innerHTML = '<option value="all">'+t("allJur")+'</option>' + Object.keys(jurs).sort().map(function(j){ return '<option value="'+esc(j)+'">'+esc(j)+'</option>'; }).join("");
   var byJur = {};
   LAWS.forEach(function(l){ var j = l[5]||"Federal"; byJur[j] = (byJur[j]||0)+1; });
   document.getElementById("lawCount").textContent = LAWS.length;
@@ -1172,10 +1303,10 @@ function renderLaws(){
   });
   var show = list.slice(0, lawShown);
   document.getElementById("lawGrid").innerHTML = show.map(function(l){
-    var lawLinks = l[6] ? '<a href="'+esc(l[6])+'" target="_blank" rel="noopener">📖 Open full text of this law ↗</a><br><a href="'+CODE+'" target="_blank" rel="noopener">Verify on Pakistan Code (official site) ↗</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">Official text — search this title on Pakistan Code ↗</a>';
+    var lawLinks = l[6] ? '<a href="'+esc(l[6])+'" target="_blank" rel="noopener">'+t("openFull")+'</a><br><a href="'+CODE+'" target="_blank" rel="noopener">'+t("verifyFull")+'</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">'+t("officialSearch")+'</a>';
     return '<article class="card"><span class="tag law">'+esc(l[1])+' · '+esc(l[2])+'</span><h3>'+esc(l[0])+'</h3><p><strong>'+esc(l[5]||"Federal")+'</strong></p><p>'+esc(l[4])+'</p><p class="links">'+lawLinks+'</p></article>';
-  }).join("") || '<div class="empty" style="grid-column:1/-1">No laws match these filters.</div>';
-  document.getElementById("lawShowing").textContent = "Showing "+show.length+" of "+list.length+" laws";
+  }).join("") || '<div class="empty" style="grid-column:1/-1">'+t("noLaws")+'</div>';
+  document.getElementById("lawShowing").textContent = (currentLang==="en" ? "Showing "+show.length+" of "+list.length+" laws" : show.length+" / "+list.length+" — "+t("filterLaw"));
   document.getElementById("lawMore").style.display = list.length > lawShown ? "" : "none";
 }
 renderLaws();
@@ -1183,7 +1314,7 @@ renderLaws();
 function renderAmendments(){
   document.getElementById("amendBody").innerHTML = AMENDMENTS.map(function(m){
     var b = m[3].indexOf("Proposal")===0 ? '<span class="badge proposal">'+esc(m[3])+'</span>' : m[3].indexOf("Not")===0||m[3].indexOf("Spent")===0 ? '<span class="badge proposal">'+esc(m[3])+'</span>' : '<span class="badge inforce">'+esc(m[3])+'</span>';
-    return '<tr><td><strong>'+esc(m[0])+' Amendment</strong></td><td>'+esc(m[1])+'</td><td>'+esc(m[2])+' <a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">Official Constitution PDF ↗</a></td><td>'+b+'</td></tr>';
+    return '<tr><td><strong>'+esc(m[0])+' Amendment</strong></td><td>'+esc(m[1])+'</td><td>'+esc(m[2])+' <a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a></td><td>'+b+'</td></tr>';
   }).join("");
 }
 renderAmendments();
