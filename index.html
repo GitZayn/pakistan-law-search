@@ -262,6 +262,30 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
 /* amendments table: scroll inside its own box, never the whole page */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
 .table-scroll table{min-width:560px}
+/* ===== SEPARATE PAGES — one page visible at a time, each with its own URL (#/laws, #/constitution…) ===== */
+.page{display:none}
+.page.active{display:block;animation:pageIn .18s ease-out}
+@keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.page.active{animation:none}}
+nav.tabs a.on{background:var(--green);color:#fff}
+@media (prefers-color-scheme: dark){nav.tabs a.on{background:var(--green-soft);color:var(--ink)}}
+.page-head{border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.page-crumb{font-size:.82rem;color:var(--muted);margin:0 0 2px}
+.page-crumb a{color:var(--green2)}
+/* home page directory — every separate page, one card each */
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0 6px}
+.dir-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.dir-card:hover{border-color:var(--green2)}
+.dir-card .dir-ico{font-size:1.5rem;display:block;margin-bottom:6px}
+.dir-card h3{margin:0 0 4px;font-size:1.05rem;color:var(--ink)}
+.dir-card p{margin:0;color:var(--muted);font-size:.9rem;font-weight:400}
+.dir-card .dir-go{display:inline-block;margin-top:9px;font-weight:800;color:var(--green2);font-size:.88rem}
+/* previous / next page bar at the foot of every page */
+.page-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:26px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.page-nav a{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--green);color:var(--green);border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:800;font-size:.92rem;min-height:2.6rem}
+.page-nav a.next{background:var(--green);color:#fff;margin-left:auto}
+.page-nav a:hover{opacity:.88}
+@media(max-width:640px){.dir-grid{grid-template-columns:1fr}.page-nav a{flex:1 1 100%;justify-content:center}.page-nav a.next{margin-left:0}}
 </style>
 </head>
 <body>
@@ -319,16 +343,37 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks"><span id="menuIcon" aria-hidden="true">☰</span><span class="mt-label" data-i18n="menuLabel">Sections</span></button>
     <span class="nav-current" aria-hidden="true">Pakistan Law Search</span>
     <div class="nav-links" id="navLinks">
-    <a href="#province" data-i18n="navProvince">★ New province?</a><a href="#situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#rights" data-i18n="navRights">🛡️ My rights</a><a href="#guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#glossary" data-i18n="navGloss">📖 Legal words</a><a href="#help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#faq" data-i18n="navFaq">❓ Common questions</a><a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 Updates &amp; verification</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
+    <a href="#/home">🏠 Home</a><a href="#/province" data-i18n="navProvince">★ New province?</a><a href="#/situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#/rights" data-i18n="navRights">🛡️ My rights</a><a href="#/guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#/glossary" data-i18n="navGloss">📖 Legal words</a><a href="#/help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#/help" data-i18n="navFaq">❓ Common questions</a><a href="#/search" data-i18n="navSearch">🔍 Search results</a><a href="#/constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#/laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#/amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#/amendments" data-i18n="navAuto">🔄 Updates &amp; verification</a><a href="#/disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
 
+  <!-- PAGE: HOME — directory of the separate pages -->
+  <section class="page" data-page="home" id="home" aria-label="Home — all pages">
+    <div class="page-head">
+      <p class="page-crumb">Pakistan Law Search</p>
+      <h2 class="sec">Home — pick a page</h2>
+      <p class="sub">This site is organised as <strong>separate pages</strong>, not one long page. Each topic below has its own page and its own link — open the one you need. Use the search bar above from any page; results open on the Search page.</p>
+    </div>
+    <div class="dir-grid">
+      <a class="dir-card" href="#/province"><span class="dir-ico">★</span><h3>New province?</h3><p>What the Constitution itself requires to create a new province — the three Article 239 locks, the province's own two-thirds vote, and the reported 28th Amendment proposals.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/situations"><span class="dir-ico">🧭</span><h3>Everyday problems</h3><p>Start from your problem — arrest, rent, salary, family, online fraud — in simple words, with the laws behind each situation.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/rights"><span class="dir-ico">🛡️</span><h3>Know your rights</h3><p>Your fundamental rights in the Constitution (Part II), explained in simple words, article by article.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/guides"><span class="dir-ico">📋</span><h3>Step-by-step guides</h3><p>The tasks people ask about most — FIR, succession certificate, and more — broken into simple steps.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/glossary"><span class="dir-ico">📖</span><h3>Legal words</h3><p>Hard court and police words — FIR, bail, summons, decree — in simple English and Urdu.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/help"><span class="dir-ico">📞</span><h3>Help, helplines &amp; questions</h3><p>Emergency numbers, how to find a real lawyer, free legal aid, and common questions answered straight.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/search"><span class="dir-ico">🔍</span><h3>Search results</h3><p>Search every article, law and amendment by keyword — right, offence, topic or article number.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/constitution"><span class="dir-ico">📜</span><h3>Constitution (complete)</h3><p>The Constitution of Pakistan, 1973 — all 14 Parts, Articles 1–280, as amended up to the 27th Amendment.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/laws"><span class="dir-ico">⚖️</span><h3>All Laws A–Z</h3><p>The complete catalogue — 511 laws, federal and provincial — with repealed / replaced status labels and full-text links.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/amendments"><span class="dir-ico">🗂️</span><h3>Updates &amp; Amendments</h3><p>Every constitutional amendment in order, how the auto-update check works, and the update log.</p><span class="dir-go">Open page →</span></a>
+      <a class="dir-card" href="#/disclaimer"><span class="dir-ico">⚠️</span><h3>Disclaimer</h3><p>Please read before using this site: general information only — not legal advice. The official Gazette / Pakistan Code text prevails.</p><span class="dir-go">Open page →</span></a>
+    </div>
+  </section>
 
-  <!-- DISCLAIMER — prominent, before any results -->
-  <div class="disclaimer" id="disclaimer">
+  <!-- DISCLAIMER — prominent, on its own page (linked from Home and the menu) -->
+  <div class="disclaimer page" data-page="disclaimer" id="disclaimer">
     <h2 data-i18n="discTitle">⚠️ Disclaimer — Please read before using this site</h2>
     <p data-i18n-html="discP1"><strong>This website is for general information and education only. It is NOT legal advice.</strong> Do not rely on it for court proceedings, business, or personal legal decisions. Laws change, and summaries here can contain errors or become outdated. <strong>Always consult a qualified lawyer (advocate) enrolled with a Bar Council for advice about your own case.</strong></p>
     <p data-i18n-html="discP2"><strong>The official text prevails:</strong> if there is any difference between anything on this site and the official text, the text published in the <strong>Gazette of Pakistan</strong> and on the official <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code (pakistancode.gov.pk)</a> is the correct and authoritative version.</p>
@@ -338,7 +383,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
   </div>
 
   <!-- HIGHLIGHTED TOPIC — New province: demand, creation & a province's defence -->
-  <section id="province" aria-label="Highlighted topic: new provinces">
+  <section class="page" data-page="province" id="province" aria-label="Highlighted topic: new provinces">
     <div class="spotlight">
       <span class="hl-kicker">★ Highlighted topic — what the Constitution says</span>
       <h2>Creating a new province — what the Constitution requires</h2>
@@ -411,32 +456,32 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
         <button type="button" onclick="goSearch('Article 239')">Search Article 239 — amendment &amp; the province's veto</button>
         <button type="button" onclick="goSearch('Article 1')">Search Article 1 — the four provinces</button>
         <a href="https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf" target="_blank" rel="noopener">Official Constitution PDF ↗</a>
-        <a class="alt" href="#amendments">See the 28th in the Amendments log ↓</a>
+        <a class="alt" href="#/amendments">See the 28th in the Amendments log →</a>
       </div>
       <p class="small" style="margin:0 0 12px">General information only, in simple words — not legal advice. The official Gazette / Pakistan Code text prevails (see Disclaimer).</p>
     </div>
   </section>
 
-  <section id="situations">
+  <section class="page" data-page="situations" id="situations">
     <h2 class="sec" data-i18n="secSit">Everyday problems — what does the law say?</h2>
     <p class="sub" data-i18n="sitSub">Start from your problem, not from the law book. Pick the situation closest to yours: each card explains it in simple words, shows the first steps people usually take, and names the laws and articles behind it — tap a law chip to search it above. This is general information, not advice for your own case (see Disclaimer).</p>
     <div class="sit-filters" id="sitFilters" role="group" aria-label="Filter situations"></div>
     <div class="grid" id="sitGrid"></div>
   </section>
 
-  <section id="rights">
+  <section class="page" data-page="rights" id="rights">
     <h2 class="sec" data-i18n="secRights">Know your rights — in simple words</h2>
     <p class="sub" data-i18n="rightsSub">These are your fundamental rights in the Constitution of Pakistan (Part II). Every citizen has them. Tap any card's button to read the full article.</p>
     <div class="grid" id="rightsGrid"></div>
   </section>
 
-  <section id="guides">
+  <section class="page" data-page="guides" id="guides">
     <h2 class="sec" data-i18n="secGuides">Step-by-step guides</h2>
     <p class="sub" data-i18n="guidesSub">The four tasks ordinary people ask about most — broken into simple steps. Offices and exact fees can differ by city and province, so confirm at the office or with a lawyer before you go.</p>
     <div class="stack" id="guidesStack"></div>
   </section>
 
-  <section id="glossary">
+  <section class="page" data-page="glossary" id="glossary">
     <h2 class="sec" data-i18n="secGloss">Legal words in simple words</h2>
     <p class="sub" data-i18n="glossSub">Court and police paperwork uses hard words. Type any word here — FIR, bail, summons, decree — and read what it actually means, in English and Urdu.</p>
     <div class="gloss-tools">
@@ -445,7 +490,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     <div class="grid" id="glossGrid"></div>
   </section>
 
-  <section id="help">
+  <section class="page" data-page="help" id="help">
     <h2 class="sec" data-i18n="secHelp">Help &amp; helplines</h2>
     <p class="sub" data-i18n="helpSub">In an emergency, call first and read later. These are Pakistan's official, well-known helplines — tap a number to call it.</p>
     <div class="help-grid">
@@ -462,13 +507,13 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="faq">
+  <section class="page" data-page="help" id="faq">
     <h2 class="sec" data-i18n="secFaq">Common questions, straight answers</h2>
     <p class="sub" data-i18n="faqSub">The questions people ask before they ever reach a court — answered in plain language. General information only; your own case may differ.</p>
     <div id="faqList"></div>
   </section>
 
-  <section id="search">
+  <section class="page" data-page="search" id="search">
     <h2 class="sec" data-i18n="secSearch">Search results</h2>
     <p class="sub" id="resultMeta">Showing the most-used rights, articles and laws. Type a keyword above — every article, law and amendment on this page is searched, including text added by the auto-update check.</p>
     <div class="filters" id="typeFilters">
@@ -480,7 +525,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     <div class="grid" id="results"></div>
   </section>
 
-  <section id="constitution">
+  <section class="page" data-page="constitution" id="constitution">
     <h2 class="sec" data-i18n="secConst">The Constitution of Pakistan — complete</h2>
     <p class="sub" data-i18n-html="constSub">The Constitution of the Islamic Republic of Pakistan, 1973 — all 14 Parts, Articles 1–280, the Preamble and the Schedules, as amended up to the <strong>27th Amendment (13 November 2025)</strong>. Key articles are shown in full plain text; every article carries a plain-language gist and a link to the official text. For court use, always read the official edition: <a href="https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf" target="_blank" rel="noopener"><strong>Official Constitution PDF — Pakistan Code (up to 27th Amendment)</strong></a> · <a href="https://www.sindhlaws.gov.pk/setup/NewsDocuments/NID-000362.pdf" target="_blank" rel="noopener">Ministry of Law &amp; Justice, 13th Edition (up to 26th Amendment, PDF)</a> · <a href="https://na.gov.pk/en/acts-tenure.php/content.php?id=176" target="_blank" rel="noopener">Acts of Parliament — National Assembly</a>.</p>
     <div id="parts"></div>
@@ -490,7 +535,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="laws">
+  <section class="page" data-page="laws" id="laws">
     <h2 class="sec" data-i18n="secLaws">All laws A–Z — complete catalogue</h2>
     <p class="sub" data-i18n-html="lawsSub">Every law in the consolidated catalogue is now indexed here and searchable from the search bar above: <strong><span id="lawCount">511</span> laws</strong> — <span id="lawBreakdown">federal laws plus the laws of Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir</span>, from the Pakistan Penal Code 1860 to the newest Acts of 2026. On each card, <strong>“Open full text of this law”</strong> opens that law itself — a free full-text reading edition, available for most laws in the catalogue. Each card also links to the <a href="https://www.pakistancode.gov.pk/" target="_blank" rel="noopener">Pakistan Code</a>, the official site, for verification; the official text there prevails. Use the filters to browse by subject or by federation / province. The Pakistan Code database also holds older, repealed and spent instruments and subordinate rules (995+ records in total) — for those, its own catalogue search is the official route.</p>
     <div class="filters" style="align-items:center">
@@ -522,7 +567,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="amendments">
+  <section class="page" data-page="amendments" id="amendments">
     <h2 class="sec" data-i18n="secAmend">Updates &amp; Amendments</h2>
     <p class="sub" data-i18n-html="amendSub">Every constitutional amendment in order, with its date and what it changed. This page carries a dated snapshot (30 Nov 2026, up to the 27th Amendment) and the browser makes <strong>no cross-origin fetch</strong> to government sites — this page’s own server checks them server-side instead (see “How auto-update &amp; verification work” below), so there are no CORS errors. To check live yourself, use the <strong>Verify ↗</strong> links in the top bar: they open Pakistan Code and the National Assembly Acts list directly.</p>
     <div class="table-scroll">
@@ -537,7 +582,7 @@ section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="autoupdate">
+  <section class="page" data-page="amendments" id="autoupdate">
     <h2 class="sec" data-i18n="secAuto">How auto-update &amp; verification work</h2>
     <div class="stack two">
       <div class="note"><h3>Real auto-update — the server checks, not your browser</h3><ul>
@@ -975,7 +1020,7 @@ var LAWS = [
 ["Companies Act, 2017", "Corporate", "2017", "company secp director incorporation shares", "Incorporation, directors, shares and regulation of companies under SECP.", "Federal", "https://law.legumlawfirm.co/Companies-Act/index.md"],
 ["Companies Profits (Workers' Participation) Act, 1968", "Labour", "1968", "workers participation profit fund bonus", "Workers' share in company profits through a participation fund (federal framework).", "Federal", ""],
 ["Competition Act, 2010", "Corporate", "2010", "competition act 2010 corporate federal pakistan law act ordinance", "Federal law — companies, securities and competition. Act No. XIX of 2010. Full text: reading edition linked below; official text on Pakistan Code prevails.", "Federal", "https://law.legumlawfirm.co/Competition-Act/index.md"],
-["Constitution of the Islamic Republic of Pakistan, 1973", "Constitutional", "1973", "constitution rights parliament president judiciary", "The supreme law — full text in the Constitution section above, up to the 27th Amendment.", "Federal", "https://law.legumlawfirm.co/Constitution/index.md"],
+["Constitution of the Islamic Republic of Pakistan, 1973", "Constitutional", "1973", "constitution rights parliament president judiciary", "The supreme law — full text on the Constitution page, up to the 27th Amendment.", "Federal", "https://law.legumlawfirm.co/Constitution/index.md"],
 ["Constitutional Benches of High Court of Sindh (Practice and Procedure) Act, 2025", "Courts & Procedure", "2026", "constitutional benches of high court of sindh practice and procedure act 2025 courts & procedure sindh pakistan law act ordinance", "Sindh law — courts, evidence and procedure. Sindh Act No. I of 2026. Full text: reading edition linked below; official text on Pakistan Code prevails.", "Sindh", "https://law.legumlawfirm.co/Constitutional-Benches-of-High-Court-of-Sindh-Practice-and-Procedure-Act/index.md"],
 ["Contempt of Court Ordinance, 2003", "Courts & Procedure", "2003", "contempt of court ordinance 2003 courts & procedure federal pakistan law act ordinance", "Federal law — courts, evidence and procedure. Ordinance No. V of 2003. Full text: reading edition linked below; official text on Pakistan Code prevails.", "Federal", "https://law.legumlawfirm.co/Contempt-of-Court-Ordinance/index.md"],
 ["Contract Act, 1872", "Civil & Commercial", "1872", "contract agreement breach offer acceptance consideration", "Foundation of contract law: offer, acceptance, consideration, breach and remedies.", "Federal", "https://law.legumlawfirm.co/Contract-Act/index.md"],
@@ -1622,7 +1667,7 @@ function render(){
     var tag = it.type==="article" ? '<span class="tag">'+t("tagConst")+'</span>' : it.type==="law" ? '<span class="tag law">'+t("tagLaw")+'</span>' : '<span class="tag law">'+t("tagAmend")+'</span>';
     var offLink;
     if(it.spot){
-      offLink = '<a href="#province">★ Read the highlighted explainer on this page ↓</a>';
+      offLink = '<a href="#/province">★ Read the highlighted explainer →</a>';
     } else if(it.type==="law"){
       offLink = it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+t("openFull")+'</a> · <a href="'+CODE+'" target="_blank" rel="noopener">'+t("verifyCode")+'</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">'+t("officialSearch")+'</a>';
     } else {
@@ -1685,16 +1730,16 @@ function renderAmendments(){
   document.getElementById("amendBody").innerHTML = AMENDMENTS.map(function(m){
     var b = m[3].indexOf("Proposal")===0 ? '<span class="badge proposal">'+esc(m[3])+'</span>' : m[3].indexOf("Not")===0 ? '<span class="badge notenacted">⛔ '+esc(m[3])+' — kabhi qanoon nahi bana</span>' : m[3].indexOf("Spent")===0 ? '<span class="badge spent">⌛ '+esc(m[3])+' — muddat khatam</span>' : '<span class="badge inforce">'+esc(m[3])+'</span>';
     var hlCls = m[0]==="28th" ? ' class="hl-row"' : '';
-    var hlNote = m[0]==="28th" ? ' <a href="#province">★ Highlighted explainer ↑</a>' : '';
+    var hlNote = m[0]==="28th" ? ' <a href="#/province">★ Highlighted explainer →</a>' : '';
     return '<tr'+hlCls+'><td><strong>'+esc(m[0])+' Amendment</strong></td><td>'+esc(m[1])+'</td><td>'+esc(m[2])+' <a href="'+CONSTITUTION_PDF+'" target="_blank" rel="noopener">'+t("officialConst")+'</a>'+hlNote+'</td><td>'+b+'</td></tr>';
   }).join("");
 }
 renderAmendments();
 /* Search wiring */
 var qEl=document.getElementById("q");
-document.getElementById("searchForm").addEventListener("submit",function(e){ e.preventDefault(); query=qEl.value; render(); document.getElementById("search").scrollIntoView({behavior:"smooth"}); });
+document.getElementById("searchForm").addEventListener("submit",function(e){ e.preventDefault(); query=qEl.value; render(); if(window.goPage) goPage("search"); });
 qEl.addEventListener("input",function(){ query=qEl.value; render(); });
-document.querySelectorAll(".chips button").forEach(function(b){ b.addEventListener("click",function(){ qEl.value=b.getAttribute("data-q"); query=qEl.value; render(); document.getElementById("search").scrollIntoView({behavior:"smooth"}); }); });
+document.querySelectorAll(".chips button").forEach(function(b){ b.addEventListener("click",function(){ qEl.value=b.getAttribute("data-q"); query=qEl.value; render(); if(window.goPage) goPage("search"); }); });
 document.querySelectorAll("#typeFilters button").forEach(function(b){ b.addEventListener("click",function(){ document.querySelectorAll("#typeFilters button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); filter=b.getAttribute("data-f"); render(); }); });
 render();
 
@@ -1771,7 +1816,7 @@ document.addEventListener("visibilitychange",function(){ if(!document.hidden && 
 <script>
 /* ============ CITIZEN-FRIENDLY FEATURES ============ */
 function pick(o){ if(!o) return ""; return o[currentLang] || o.ur || o.en || ""; }
-function goSearch(q){ var el=document.getElementById("q"); el.value=q; if(typeof query!=="undefined") query=q; if(typeof render==="function") render(); document.getElementById("search").scrollIntoView({behavior:"smooth"}); }
+function goSearch(q){ var el=document.getElementById("q"); el.value=q; if(typeof query!=="undefined") query=q; if(typeof render==="function") render(); if(window.goPage) goPage("search"); }
 
 /* ---------- Everyday situations ---------- */
 var SIT_CATS=[["all","sitAll"],["police","sitPolice"],["family","sitFamily"],["money","sitMoney"],["property","sitProperty"],["online","sitOnline"]];
@@ -2014,6 +2059,41 @@ renderCitizen();
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeMenu(); });
   window.addEventListener("resize",function(){ if(window.innerWidth>760) closeMenu(); });
   closeMenu();
+})();
+</script>
+<script>
+/* ============ SEPARATE PAGES ROUTER — each topic is its own page with its own URL (#/home, #/laws, #/constitution…)
+   Only one page is shown at a time; the browser Back/Forward buttons move between pages. ============ */
+(function(){
+  var ORDER=["home","province","situations","rights","guides","glossary","help","search","constitution","laws","amendments","disclaimer"];
+  var TITLES={home:"Home",province:"New province?",situations:"Everyday problems",rights:"Know your rights",guides:"Step-by-step guides",glossary:"Legal words",help:"Help & helplines",search:"Search results",constitution:"Constitution (complete)",laws:"All Laws A–Z",amendments:"Updates & Amendments",disclaimer:"Disclaimer"};
+  var BASE_TITLE="Pakistan Law Search — Constitution & Laws of Pakistan";
+  function routeFromHash(){
+    var h=(location.hash||"").replace(/^#\/?/,"").split(/[?#]/)[0];
+    if(ORDER.indexOf(h)>-1) return h;
+    return "home";
+  }
+  function showPage(name){
+    if(ORDER.indexOf(name)<0) name="home";
+    document.querySelectorAll(".page").forEach(function(el){ el.classList.toggle("active", el.getAttribute("data-page")===name); });
+    document.querySelectorAll("#navLinks a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("href")==="#/"+name); });
+    var cur=document.querySelector(".nav-current"); if(cur) cur.textContent=TITLES[name]||"Pakistan Law Search";
+    document.title = name==="home" ? BASE_TITLE : (TITLES[name]+" — Pakistan Law Search");
+    window.scrollTo(0,0);
+  }
+  window.goPage=function(name){ if(routeFromHash()===name){ showPage(name); } else { location.hash="#/"+name; } };
+  /* Previous / Next page bar at the foot of every page */
+  ORDER.forEach(function(name,i){
+    var els=document.querySelectorAll('.page[data-page="'+name+'"]'); if(!els.length) return;
+    var last=els[els.length-1];
+    var nav=document.createElement("nav"); nav.className="page-nav"; nav.setAttribute("aria-label","Page navigation");
+    var html="";
+    if(i>0) html+='<a href="#/'+ORDER[i-1]+'">← '+TITLES[ORDER[i-1]]+'</a>';
+    if(i<ORDER.length-1) html+='<a class="next" href="#/'+ORDER[i+1]+'">'+TITLES[ORDER[i+1]]+' →</a>';
+    nav.innerHTML=html; last.appendChild(nav);
+  });
+  window.addEventListener("hashchange",function(){ showPage(routeFromHash()); });
+  showPage(routeFromHash());
 })();
 </script>
 </body>
