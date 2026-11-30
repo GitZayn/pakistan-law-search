@@ -2,9 +2,17 @@
 // Server-side check of the official sources (no CORS in server-to-server
 // fetches). Returns JSON the front page understands:
 //   { ok, checkedAt, latestAmendmentFound, updateAvailable, newItems, sources }
-// On any fetch failure it returns HTTP 503 so the page falls back honestly
-// to its built-in snapshot instead of claiming "up to date".
 // Known snapshot baked into the page: 27th Amendment, in force 13 Nov 2025.
+//
+// WHY THE FALLBACK EXISTS (verified 30 Nov 2026): pakistancode.gov.pk and
+// na.gov.pk close direct server connections with an empty reply (curl 52 /
+// "fetch failed") from datacenter IPs — DNS resolves, the sites are up, but
+// the handshake is dropped. The public reader https://r.jina.ai/ fetches the
+// same pages fine (HTTP 200, ~4s, real Pakistan Code content), so the check
+// tries direct first (2 attempts) and falls back to Jina's reader. Jina
+// returns the page as markdown text, which the amendment-number scan below
+// reads the same way. On total failure we return HTTP 503 so the page falls
+// back honestly to its built-in snapshot instead of claiming "up to date".
 const KNOWN_LATEST = 27;
 
 const SOURCES = [
@@ -12,13 +20,15 @@ const SOURCES = [
   { name: "National Assembly Acts", url: "https://na.gov.pk/" },
 ];
 
-async function fetchText(url, ms) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchOnce(url, ms) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
   try {
     const r = await fetch(url, {
       signal: ctrl.signal,
-      headers: { "User-Agent": "PakistanLawSearch-update-check/1.0 (+https://pakistan-law-search.vercel.app)" },
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PakistanLawSearch-update-check/1.0" },
       redirect: "follow",
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -26,6 +36,27 @@ async function fetchText(url, ms) {
   } finally {
     clearTimeout(t);
   }
+}
+
+// Try direct (twice), then the Jina reader fallback. Returns { text, via }.
+async function fetchSource(source) {
+  const attempts = [
+    { label: "direct", url: source.url },
+    { label: "direct-retry", url: source.url },
+    { label: "jina-reader", url: "https://r.jina.ai/" + source.url },
+  ];
+  const errors = [];
+  for (const a of attempts) {
+    try {
+      const text = await fetchOnce(a.url, 15000);
+      if (text && text.length > 200) return { text, via: a.label };
+      throw new Error("empty body");
+    } catch (e) {
+      errors.push(`${a.label}: ${e.message}`);
+      await sleep(1000);
+    }
+  }
+  throw new Error(errors.join(" | "));
 }
 
 function findAmendmentNumbers(text) {
@@ -48,10 +79,12 @@ module.exports = async (req, res) => {
   let latestFound = KNOWN_LATEST;
   let reached = 0;
   const errors = [];
+  const via = {};
 
   for (const s of SOURCES) {
     try {
-      const text = await fetchText(s.url, 10000);
+      const { text, via: v } = await fetchSource(s);
+      via[s.name] = v;
       reached++;
       for (const n of findAmendmentNumbers(text)) {
         if (n > latestFound) latestFound = n;
@@ -73,7 +106,7 @@ module.exports = async (req, res) => {
       latestAmendmentFound: KNOWN_LATEST,
       updateAvailable: false,
       newItems: [],
-      error: "Could not reach the official sources: " + errors.join("; "),
+      error: "Could not reach the official sources via any route: " + errors.join("; "),
     });
   }
 
@@ -84,6 +117,7 @@ module.exports = async (req, res) => {
     updateAvailable: latestFound > KNOWN_LATEST,
     newItems,
     sources: SOURCES.map((s) => s.url),
+    fetchedVia: via,
     note:
       latestFound > KNOWN_LATEST
         ? "A newer amendment is mentioned on an official source. The page snapshot still needs a human to read the official text and update the Constitution data — this check only detects, it does not rewrite the law."
