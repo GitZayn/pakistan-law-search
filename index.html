@@ -132,6 +132,46 @@ footer{margin-top:34px;background:var(--surface);border-top:1px solid var(--line
 footer .disclaimer{margin:0 0 14px}
 .small{font-size:.85rem;color:var(--muted)}
 .empty{padding:22px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+/* citizen-friendly features */
+.fs-controls{display:flex;gap:6px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.fs-controls span{font-size:.85rem;color:#cfe7d7;font-weight:700}
+.fs-controls button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 13px;cursor:pointer;font-weight:800;min-height:2.25rem}
+.sit-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.sit-filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.sit-filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+@media (prefers-color-scheme: dark){.sit-filters button.on{background:var(--green-soft);color:var(--ink)}}
+.sit-card h3{font-size:1.12rem}
+.plain-box{background:var(--gold-soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.93rem;color:var(--ink)}
+.plain-box b{color:var(--green)}
+html[lang="ur"] .plain-box,html[lang="sd"] .plain-box{font-size:1rem}
+.steps-list{margin:6px 0 6px 18px;padding:0;color:var(--muted);font-size:.9rem}
+html[dir="rtl"] .steps-list{margin:6px 18px 6px 0}
+.steps-list li{margin:3px 0}
+.mini-label{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green2);margin-top:10px}
+.lawchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.lawchips button{background:var(--green-soft);color:var(--green);border:0;border-radius:999px;padding:6px 11px;cursor:pointer;font-size:.8rem;font-weight:700}
+@media (prefers-color-scheme: dark){.lawchips button{color:var(--ink)}}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.guide h3{margin:0 0 6px;font-size:1.12rem}
+.guide ol{margin:8px 0 8px 20px;padding:0;color:var(--muted);font-size:.93rem}
+html[dir="rtl"] .guide ol{margin:8px 20px 8px 0}
+.guide ol li{margin:5px 0}
+.guide ol li b{color:var(--ink)}
+.gloss-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.gloss-tools input{flex:1 1 240px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;min-height:2.75rem}
+.gloss-card h3{font-size:1rem}
+.gloss-card .term-ur{font-family:"Noto Nastaliq Urdu",serif;font-size:1.02rem;color:var(--green2)}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.help-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center;box-shadow:var(--shadow)}
+.help-card .num{font-size:1.7rem;font-weight:800;color:var(--green);font-family:"Source Serif 4",serif;display:block;margin:4px 0}
+.help-card a.num{text-decoration:none}
+.help-card p{margin:2px 0;color:var(--muted);font-size:.88rem}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details.faq summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:1rem;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
+.right-card h3{font-size:1.02rem}
+.right-card .artno{font-size:.78rem;font-weight:800;color:var(--green2);letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -173,12 +213,18 @@ footer .disclaimer{margin:0 0 14px}
       <span><b data-i18n="statAmendB">Up to 27th</b> <span data-i18n="statAmend">Amendment — Constitution as amended</span></span>
       <span><span data-i18n="statSources">Sources:</span> <b>pakistancode.gov.pk</b> · <b>na.gov.pk</b></span>
     </div>
+    <div class="fs-controls" role="group" aria-label="Text size">
+      <span data-i18n="textSize">Text size:</span>
+      <button type="button" id="fsDown" aria-label="Smaller text">A−</button>
+      <button type="button" id="fsReset" aria-label="Normal text">A</button>
+      <button type="button" id="fsUp" aria-label="Bigger text">A+</button>
+    </div>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 How auto-update works</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
+    <a href="#situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#rights" data-i18n="navRights">🛡️ My rights</a><a href="#guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#glossary" data-i18n="navGloss">📖 Legal words</a><a href="#help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#faq" data-i18n="navFaq">❓ Common questions</a><a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 How auto-update works</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
   </div>
 </nav>
 
@@ -193,6 +239,57 @@ footer .disclaimer{margin:0 0 14px}
     <p class="urdu" lang="ur" dir="rtl"><strong>دستبرداری:</strong> یہ ویب سائٹ صرف عمومی معلومات اور تعلیم کے لیے ہے، یہ قانونی مشورہ نہیں ہے۔ عدالت، کاروبار یا ذاتی قانونی فیصلوں کے لیے اس پر انحصار نہ کریں۔ اپنے معاملے کے لیے ہمیشہ کسی مستند وکیل سے مشورہ کریں۔ اگر اس ویب سائٹ اور سرکاری متن میں کوئی فرق ہو تو گزٹ آف پاکستان اور پاکستان کوڈ (pakistancode.gov.pk) پر شائع شدہ سرکاری متن ہی درست اور مستند ہوگا۔ ویب سائٹ کے مالکان اس معلومات میں کسی غلطی، کمی، پرانے متن، یا اس پر عمل کرنے سے ہونے والے کسی نقصان کے ذمہ دار نہیں ہیں۔</p>
     <p class="sindhi" lang="sd" dir="rtl"><strong>دستبرداري:</strong> هي ويب سائيٽ رڳو عام معلومات ۽ تعليم لاءِ آهي، هي قانوني صلاح ناهي. عدالت، ڪاروبار يا ذاتي قانوني فيصلن لاءِ ان تي ڀروسو نه ڪريو. پنهنجي معاملي لاءِ هميشه ڪنهن مستند وڪيل (ايڊووڪيٽ) کان صلاح وٺو، جيڪو بار ڪائونسل ۾ داخل هجي. جيڪڏهن هن ويب سائيٽ ۽ سرڪاري متن ۾ ڪو فرق هجي ته گزٽ آف پاڪستان ۽ پاڪستان ڪوڊ (pakistancode.gov.pk) تي شايع ٿيل سرڪاري متن ئي درست ۽ مستند هوندو. ويب سائيٽ جا مالڪ هن معلومات ۾ ڪنهن غلطي، گهٽتائي، پراڻي متن، يا ان تي عمل ڪرڻ سان ٿيندڙ ڪنهن نقصان جا ذميوار ناهن.</p>
   </div>
+
+  <section id="situations">
+    <h2 class="sec" data-i18n="secSit">Everyday problems — what does the law say?</h2>
+    <p class="sub" data-i18n="sitSub">Start from your problem, not from the law book. Pick the situation closest to yours: each card explains it in simple words, shows the first steps people usually take, and names the laws and articles behind it — tap a law chip to search it above. This is general information, not advice for your own case (see Disclaimer).</p>
+    <div class="sit-filters" id="sitFilters" role="group" aria-label="Filter situations"></div>
+    <div class="grid" id="sitGrid"></div>
+  </section>
+
+  <section id="rights">
+    <h2 class="sec" data-i18n="secRights">Know your rights — in simple words</h2>
+    <p class="sub" data-i18n="rightsSub">These are your fundamental rights in the Constitution of Pakistan (Part II). Every citizen has them. Tap any card's button to read the full article.</p>
+    <div class="grid" id="rightsGrid"></div>
+  </section>
+
+  <section id="guides">
+    <h2 class="sec" data-i18n="secGuides">Step-by-step guides</h2>
+    <p class="sub" data-i18n="guidesSub">The four tasks ordinary people ask about most — broken into simple steps. Offices and exact fees can differ by city and province, so confirm at the office or with a lawyer before you go.</p>
+    <div class="stack" id="guidesStack"></div>
+  </section>
+
+  <section id="glossary">
+    <h2 class="sec" data-i18n="secGloss">Legal words in simple words</h2>
+    <p class="sub" data-i18n="glossSub">Court and police paperwork uses hard words. Type any word here — FIR, bail, summons, decree — and read what it actually means, in English and Urdu.</p>
+    <div class="gloss-tools">
+      <input id="glossQ" type="search" data-i18n-ph="glossPh" placeholder="Type a legal word — e.g. bail, FIR, summons, khula…" aria-label="Search legal words glossary" autocomplete="off">
+    </div>
+    <div class="grid" id="glossGrid"></div>
+  </section>
+
+  <section id="help">
+    <h2 class="sec" data-i18n="secHelp">Help &amp; helplines</h2>
+    <p class="sub" data-i18n="helpSub">In an emergency, call first and read later. These are Pakistan's official, well-known helplines — tap a number to call it.</p>
+    <div class="help-grid">
+      <div class="help-card"><strong data-i18n="helpPolice">Police emergency</strong><a class="num" href="tel:15">15</a><p data-i18n="helpPoliceD">Crime in progress, theft, danger to life or property.</p></div>
+      <div class="help-card"><strong data-i18n="helpRescue">Rescue &amp; ambulance</strong><a class="num" href="tel:1122">1122</a><p data-i18n="helpRescueD">Accidents, medical emergency, fire and rescue (most areas).</p></div>
+      <div class="help-card"><strong data-i18n="helpEdhi">Edhi ambulance</strong><a class="num" href="tel:115">115</a><p data-i18n="helpEdhiD">Free ambulance service across Pakistan.</p></div>
+      <div class="help-card"><strong data-i18n="helpCyber">Cybercrime (FIA)</strong><a class="num" href="tel:1991">1991</a><p data-i18n="helpCyberD">Online fraud, hacking, blackmail or harassment on social media.</p></div>
+      <div class="help-card"><strong data-i18n="helpHR">Human rights helpline</strong><a class="num" href="tel:1099">1099</a><p data-i18n="helpHRD">Ministry of Human Rights — abuse, violence and rights violations.</p></div>
+      <div class="help-card"><strong data-i18n="helpNadra">NADRA helpline</strong><a class="num" href="tel:1777">1777</a><p data-i18n="helpNadraD">CNIC, family registration and succession facilitation questions.</p></div>
+    </div>
+    <div class="stack two" style="margin-top:12px">
+      <div class="note"><h3 data-i18n="lawyerTitle">How to find a real lawyer</h3><p data-i18n-html="lawyerBody">Only trust an <strong>advocate</strong> enrolled with a Bar Council — ask to see their Bar Council licence card before paying anything. Lawyer directories are kept by the <strong>Pakistan Bar Council</strong> and your provincial Bar Council (Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad). District Bar Associations at your local courts (kacheri) can also point you to lawyers who handle your kind of case. Agree the fee in writing before work starts.</p></div>
+      <div class="note"><h3 data-i18n="freeAidTitle">Free and low-cost legal help</h3><p data-i18n-html="freeAidBody">If you cannot afford a lawyer: ask the <strong>District Legal Aid Committee</strong> at your district courts, the legal aid desk of your provincial Bar Council, or the <strong>Legal Aid Society / legal aid NGOs</strong> working in your city. Women facing violence can also contact the human rights helpline <strong>1099</strong> and their provincial women's protection authority. Bring your CNIC and any papers you have — first advice is often free.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec" data-i18n="secFaq">Common questions, straight answers</h2>
+    <p class="sub" data-i18n="faqSub">The questions people ask before they ever reach a court — answered in plain language. General information only; your own case may differ.</p>
+    <div id="faqList"></div>
+  </section>
 
   <section id="search">
     <h2 class="sec" data-i18n="secSearch">Search results</h2>
@@ -1160,7 +1257,18 @@ en:{
  thAmend:"Amendment", thDate:"Date in force", thWhat:"What it changed", thStatus:"Status", latestTitle:"Latest laws detected (National Assembly, 2026)", watchTitle:"Amendment watch: the proposed 28th",
  resultDefault:"Showing the most-used rights, articles and laws. Type a keyword above — every article, law and amendment on this page is searched, including text added by the auto-update check.",
  tagConst:"Constitution", tagLaw:"Law", tagAmend:"Amendment", openFull:"📖 Open full text of this law ↗", verifyCode:"Verify on Pakistan Code ↗", verifyFull:"Verify on Pakistan Code (official site) ↗", officialSearch:"Official text — search this title on Pakistan Code ↗", officialConst:"Official text — Constitution PDF (Pakistan Code) ↗", naActs:"NA Acts ↗",
- allSubjects:"All subjects", allJur:"All — Federation & provinces", noLaws:"No laws match these filters.", expandHint:" — tap to expand / collapse"
+ allSubjects:"All subjects", allJur:"All — Federation & provinces", noLaws:"No laws match these filters.", expandHint:" — tap to expand / collapse",
+ navSit:"🧭 Everyday problems", navRights:"🛡️ My rights", navGuides:"📋 Step-by-step guides", navGloss:"📖 Legal words", navHelp:"📞 Help & helplines", navFaq:"❓ Common questions", textSize:"Text size:",
+ secSit:"Everyday problems — what does the law say?", sitSub:"Start from your problem, not from the law book. Pick the situation closest to yours: each card explains it in simple words, shows the first steps people usually take, and names the laws and articles behind it — tap a law chip to search it above. This is general information, not advice for your own case (see Disclaimer).",
+ secRights:"Know your rights — in simple words", rightsSub:"These are your fundamental rights in the Constitution of Pakistan (Part II). Every citizen has them. Tap any card's button to read the full article.",
+ secGuides:"Step-by-step guides", guidesSub:"The four tasks ordinary people ask about most — broken into simple steps. Offices and exact fees can differ by city and province, so confirm at the office or with a lawyer before you go.",
+ secGloss:"Legal words in simple words", glossSub:"Court and police paperwork uses hard words. Type any word here — FIR, bail, summons, decree — and read what it actually means, in English and Urdu.", glossPh:"Type a legal word — e.g. bail, FIR, summons, khula…",
+ secHelp:"Help & helplines", helpSub:"In an emergency, call first and read later. These are Pakistan's official, well-known helplines — tap a number to call it.",
+ helpPolice:"Police emergency", helpPoliceD:"Crime in progress, theft, danger to life or property.", helpRescue:"Rescue & ambulance", helpRescueD:"Accidents, medical emergency, fire and rescue (most areas).", helpEdhi:"Edhi ambulance", helpEdhiD:"Free ambulance service across Pakistan.", helpCyber:"Cybercrime (FIA)", helpCyberD:"Online fraud, hacking, blackmail or harassment on social media.", helpHR:"Human rights helpline", helpHRD:"Ministry of Human Rights — abuse, violence and rights violations.", helpNadra:"NADRA helpline", helpNadraD:"CNIC, family registration and succession facilitation questions.",
+ lawyerTitle:"How to find a real lawyer", lawyerBody:"Only trust an <strong>advocate</strong> enrolled with a Bar Council — ask to see their Bar Council licence card before paying anything. Lawyer directories are kept by the <strong>Pakistan Bar Council</strong> and your provincial Bar Council (Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad). District Bar Associations at your local courts (kacheri) can also point you to lawyers who handle your kind of case. Agree the fee in writing before work starts.",
+ freeAidTitle:"Free and low-cost legal help", freeAidBody:"If you cannot afford a lawyer: ask the <strong>District Legal Aid Committee</strong> at your district courts, the legal aid desk of your provincial Bar Council, or the <strong>Legal Aid Society / legal aid NGOs</strong> working in your city. Women facing violence can also contact the human rights helpline <strong>1099</strong> and their provincial women's protection authority. Bring your CNIC and any papers you have — first advice is often free.",
+ secFaq:"Common questions, straight answers", faqSub:"The questions people ask before they ever reach a court — answered in plain language. General information only; your own case may differ.",
+ plainLabel:"In simple words:", firstSteps:"First steps people usually take:", relatedLaws:"Related law — tap to search:", readArticle:"Read this article", sitAll:"All problems", sitPolice:"Police & court", sitFamily:"Family", sitMoney:"Money & work", sitProperty:"Home & property", sitOnline:"Online & phone", guideNote:"General information only — offices, fees and timelines differ by city and case. Confirm before you rely on it.", noGloss:"No word matches. Try a shorter spelling — e.g. “bail”, “writ”, “decree”."
 },
 ur:{
  autoCheck:"ہر وزٹ پر خودکار اپڈیٹ چیک ہوتا ہے", constVersionLabel:"آئین کا ورژن:", lastCheckedLabel:"آخری چیک:", checkNow:"↻ ابھی اپڈیٹ چیک کریں",
@@ -1184,7 +1292,18 @@ ur:{
  thAmend:"ترمیم", thDate:"نافذ ہونے کی تاریخ", thWhat:"کیا تبدیلی آئی", thStatus:"حیثیت", latestTitle:"تازہ ترین قوانین (قومی اسمبلی، 2026)", watchTitle:"ترمیم پر نظر: مجوزہ 28ویں ترمیم",
  resultDefault:"سب سے زیادہ استعمال ہونے والے حقوق، آرٹیکلز اور قوانین دکھائے جا رہے ہیں۔ اوپر کوئی لفظ لکھیں — اس صفحے کا ہر آرٹیکل، قانون اور ترمیم تلاش ہوگی۔",
  tagConst:"آئین", tagLaw:"قانون", tagAmend:"ترمیم", openFull:"📖 اس قانون کا مکمل متن کھولیں ↗", verifyCode:"پاکستان کوڈ پر تصدیق کریں ↗", verifyFull:"پاکستان کوڈ (سرکاری سائٹ) پر تصدیق کریں ↗", officialSearch:"سرکاری متن — پاکستان کوڈ پر یہ عنوان تلاش کریں ↗", officialConst:"سرکاری متن — آئین PDF (پاکستان کوڈ) ↗", naActs:"قومی اسمبلی ایکٹس ↗",
- allSubjects:"تمام موضوعات", allJur:"سب — وفاق و صوبے", noLaws:"ان فلٹرز سے کوئی قانون نہیں ملا۔", expandHint:" — کھولنے / بند کرنے کے لیے ٹیپ کریں"
+ allSubjects:"تمام موضوعات", allJur:"سب — وفاق و صوبے", noLaws:"ان فلٹرز سے کوئی قانون نہیں ملا۔", expandHint:" — کھولنے / بند کرنے کے لیے ٹیپ کریں",
+ navSit:"🧭 روزمرہ مسائل", navRights:"🛡️ میرے حقوق", navGuides:"📋 مرحلہ وار رہنمائی", navGloss:"📖 قانونی الفاظ", navHelp:"📞 مدد و ہیلپ لائنز", navFaq:"❓ عام سوالات", textSize:"حروف کا سائز:",
+ secSit:"روزمرہ مسائل — قانون کیا کہتا ہے؟", sitSub:"قانون کی کتاب سے نہیں، اپنے مسئلے سے شروع کریں۔ جو صورتحال آپ کے مسئلے سے سب سے قریب ہے وہ چنیں: ہر کارڈ میں مسئلہ آسان الفاظ میں سمجھایا گیا ہے، پہلے اقدامات دیے گئے ہیں، اور متعلقہ قوانین و آرٹیکلز کے نام ہیں — کسی قانون کے بٹن پر ٹیپ کریں تو وہ اوپر تلاش ہو جائے گا۔ یہ عمومی معلومات ہے، آپ کے اپنے کیس کا مشورہ نہیں (دستبرداری دیکھیں)۔",
+ secRights:"اپنے حقوق جانیں — آسان الفاظ میں", rightsSub:"یہ آئینِ پاکستان (حصہ دوم) میں آپ کے بنیادی حقوق ہیں۔ یہ ہر شہری کو حاصل ہیں۔ کسی بھی کارڈ کے بٹن سے مکمل آرٹیکل پڑھیں۔",
+ secGuides:"مرحلہ وار رہنمائی", guidesSub:"وہ چار کام جن کے بارے میں عام لوگ سب سے زیادہ پوچھتے ہیں — آسان مراحل میں۔ دفاتر اور اصل فیس شہر اور صوبے کے حساب سے مختلف ہو سکتی ہے، اس لیے جانے سے پہلے دفتر یا وکیل سے تصدیق کر لیں۔",
+ secGloss:"قانونی الفاظ، آسان الفاظ میں", glossSub:"عدالت اور پولیس کے کاغذات میں مشکل الفاظ ہوتے ہیں۔ یہاں کوئی بھی لفظ لکھیں — FIR، ضمانت، سمن، ڈگری — اور اس کا اصل مطلب انگریزی اور اردو میں پڑھیں۔", glossPh:"کوئی قانونی لفظ لکھیں — مثلاً ضمانت، FIR، سمن، خلع…",
+ secHelp:"مدد و ہیلپ لائنز", helpSub:"ایمرجنسی میں پہلے کال کریں، پڑھنا بعد میں۔ یہ پاکستان کی سرکاری اور معروف ہیلپ لائنز ہیں — نمبر پر ٹیپ کریں تو کال مل جائے گی۔",
+ helpPolice:"پولیس ایمرجنسی", helpPoliceD:"جرم ہو رہا ہو، چوری، جان یا مال کو خطرہ۔", helpRescue:"ریسکیو و ایمبولینس", helpRescueD:"حادثہ، طبی ایمرجنسی، آگ اور ریسکیو (بیشتر علاقوں میں)۔", helpEdhi:"ایدھی ایمبولینس", helpEdhiD:"پورے پاکستان میں مفت ایمبولینس سروس۔", helpCyber:"سائبر کرائم (FIA)", helpCyberD:"آن لائن فراڈ، ہیکنگ، بلیک میل یا سوشل میڈیا پر ہراسانی۔", helpHR:"انسانی حقوق ہیلپ لائن", helpHRD:"وزارتِ انسانی حقوق — زیادتی، تشدد اور حقوق کی خلاف ورزی۔", helpNadra:"نادرا ہیلپ لائن", helpNadraD:"شناختی کارڈ، فیملی رجسٹریشن اور وراثتی سرٹیفکیٹ کے سوالات۔",
+ lawyerTitle:"اصل وکیل کیسے تلاش کریں", lawyerBody:"صرف اسی <strong>ایڈووکیٹ</strong> پر بھروسا کریں جو بار کونسل میں اندراج شدہ ہو — پیسے دینے سے پہلے اس کا بار کونسل لائسنس کارڈ ضرور دیکھیں۔ وکلاء کی فہرستیں <strong>پاکستان بار کونسل</strong> اور آپ کی صوبائی بار کونسل (پنجاب، سندھ، خیبر پختونخوا، بلوچستان، اسلام آباد) کے پاس ہوتی ہیں۔ آپ کی مقامی عدالت (کچہری) کی ڈسٹرکٹ بار ایسوسی ایشن بھی آپ کے کیس جیسے معاملات کے وکلاء بتا سکتی ہے۔ کام شروع ہونے سے پہلے فیس تحریری طور پر طے کریں۔",
+ freeAidTitle:"مفت اور کم خرچ قانونی مدد", freeAidBody:"اگر آپ وکیل کی فیس نہیں دے سکتے تو: اپنے ضلعی عدالتوں کی <strong>ڈسٹرکٹ لیگل ایڈ کمیٹی</strong>، اپنی صوبائی بار کونسل کے لیگل ایڈ ڈیسک، یا اپنے شہر میں کام کرنے والی <strong>لیگل ایڈ سوسائٹی / لیگل ایڈ این جی اوز</strong> سے رابطہ کریں۔ تشدد کا شکار خواتین انسانی حقوق ہیلپ لائن <strong>1099</strong> اور اپنی صوبائی ویمن پروٹیکشن اتھارٹی سے بھی رابطہ کر سکتی ہیں۔ اپنا شناختی کارڈ اور جو کاغذات ہوں ساتھ لے جائیں — پہلا مشورہ اکثر مفت ہوتا ہے۔",
+ secFaq:"عام سوالات، سیدھے جوابات", faqSub:"وہ سوالات جو لوگ عدالت پہنچنے سے پہلے پوچھتے ہیں — آسان زبان میں جواب۔ یہ عمومی معلومات ہے؛ آپ کا اپنا کیس مختلف ہو سکتا ہے۔",
+ plainLabel:"آسان الفاظ میں:", firstSteps:"پہلے اقدامات جو لوگ عام طور پر کرتے ہیں:", relatedLaws:"متعلقہ قانون — تلاش کے لیے ٹیپ کریں:", readArticle:"یہ آرٹیکل پڑھیں", sitAll:"تمام مسائل", sitPolice:"پولیس و عدالت", sitFamily:"خاندان", sitMoney:"پیسہ و روزگار", sitProperty:"گھر و جائیداد", sitOnline:"آن لائن و فون", guideNote:"یہ صرف عمومی معلومات ہے — دفاتر، فیس اور مدت شہر اور کیس کے حساب سے مختلف ہوتی ہے۔ عمل سے پہلے تصدیق کر لیں۔", noGloss:"کوئی لفظ نہیں ملا۔ مختصر ہجے آزمائیں — مثلاً “bail”، “writ”، “decree”۔"
 },
 sd:{
  autoCheck:"هر وزٽ تي خودڪار اپڊيٽ چيڪ ٿيندو آهي", constVersionLabel:"آئين جو ورزن:", lastCheckedLabel:"آخري چيڪ:", checkNow:"↻ هاڻي اپڊيٽ چيڪ ڪريو",
@@ -1208,7 +1327,18 @@ sd:{
  thAmend:"ترميم", thDate:"لاڳو ٿيڻ جي تاريخ", thWhat:"ڪهڙي تبديلي آئي", thStatus:"حيثيت", latestTitle:"تازا قانون (قومي اسيمبلي، 2026)", watchTitle:"ترميم تي نظر: تجويز ڪيل 28هين ترميم",
  resultDefault:"سڀ کان وڌيڪ استعمال ٿيندڙ حق، آرٽيڪل ۽ قانون ڏيکاريا پيا وڃن. مٿي ڪو لفظ لکو — هن صفحي جو هر آرٽيڪل، قانون ۽ ترميم ڳولبي.",
  tagConst:"آئين", tagLaw:"قانون", tagAmend:"ترميم", openFull:"📖 هن قانون جو مڪمل متن کوليو ↗", verifyCode:"پاڪستان ڪوڊ تي تصديق ڪريو ↗", verifyFull:"پاڪستان ڪوڊ (سرڪاري سائيٽ) تي تصديق ڪريو ↗", officialSearch:"سرڪاري متن — پاڪستان ڪوڊ تي هي عنوان ڳوليو ↗", officialConst:"سرڪاري متن — آئين PDF (پاڪستان ڪوڊ) ↗", naActs:"قومي اسيمبلي ايڪٽس ↗",
- allSubjects:"سڀ موضوع", allJur:"سڀ — وفاق ۽ صوبا", noLaws:"انهن فلٽرن سان ڪو قانون نه مليو.", expandHint:" — کولڻ / بند ڪرڻ لاءِ ٽيپ ڪريو"
+ allSubjects:"سڀ موضوع", allJur:"سڀ — وفاق ۽ صوبا", noLaws:"انهن فلٽرن سان ڪو قانون نه مليو.", expandHint:" — کولڻ / بند ڪرڻ لاءِ ٽيپ ڪريو",
+ navSit:"🧭 روزمره مسئلا", navRights:"🛡️ منهنجا حق", navGuides:"📋 مرحلوار رهنمائي", navGloss:"📖 قانوني لفظ", navHelp:"📞 مدد ۽ هيلپ لائينون", navFaq:"❓ عام سوال", textSize:"اکرن جو سائز:",
+ secSit:"روزمره مسئلا — قانون ڇا ٿو چوي؟", sitSub:"قانون جي ڪتاب کان نه، پنهنجي مسئلي کان شروع ڪريو. جيڪا صورتحال توهان جي مسئلي جي سڀ کان ويجهي آهي اها چونڊيو: هر ڪارڊ ۾ مسئلو آسان لفظن ۾ سمجهايل آهي، پهريان قدم ڏنل آهن، ۽ لاڳاپيل قانونن ۽ آرٽيڪلن جا نالا آهن — ڪنهن قانون جي بٽڻ تي ٽيپ ڪريو ته اهو مٿي ڳولجي ويندو. هي عام معلومات آهي، توهان جي پنهنجي ڪيس جي صلاح ناهي (دستبرداري ڏسو).",
+ secRights:"پنهنجا حق ڄاڻو — آسان لفظن ۾", rightsSub:"هي پاڪستان جي آئين (حصو ٻيو) ۾ توهان جا بنيادي حق آهن. هي هر شهري کي حاصل آهن. ڪنهن به ڪارڊ جي بٽڻ سان مڪمل آرٽيڪل پڙهو.",
+ secGuides:"مرحلوار رهنمائي", guidesSub:"اهي چار ڪم جن بابت عام ماڻهو سڀ کان وڌيڪ پڇن ٿا — آسان مرحلن ۾. آفيسون ۽ اصل فيس شهر ۽ صوبي موجب مختلف ٿي سگهي ٿي، تنهن ڪري وڃڻ کان اڳ آفيس يا وڪيل کان تصديق ڪريو.",
+ secGloss:"قانوني لفظ، آسان لفظن ۾", glossSub:"عدالت ۽ پوليس جي ڪاغذن ۾ مشڪل لفظ هوندا آهن. هتي ڪو به لفظ لکو — FIR، ضمانت، سمن، ڊگري — ۽ ان جو اصل مطلب انگريزي ۽ اردو ۾ پڙهو.", glossPh:"ڪو قانوني لفظ لکو — مثال ضمانت، FIR، سمن، خلع…",
+ secHelp:"مدد ۽ هيلپ لائينون", helpSub:"ايمرجنسي ۾ پهريان ڪال ڪريو، پڙهڻ پوءِ. هي پاڪستان جون سرڪاري ۽ مشهور هيلپ لائينون آهن — نمبر تي ٽيپ ڪريو ته ڪال ملي ويندي.",
+ helpPolice:"پوليس ايمرجنسي", helpPoliceD:"ڏوهه ٿي رهيو هجي، چوري، جان يا مال کي خطرو.", helpRescue:"ريسڪيو ۽ ايمبولينس", helpRescueD:"حادثو، طبي ايمرجنسي، باهه ۽ ريسڪيو (اڪثر علائقن ۾).", helpEdhi:"ايڌي ايمبولينس", helpEdhiD:"سڄي پاڪستان ۾ مفت ايمبولينس سروس.", helpCyber:"سائبر ڪرائم (FIA)", helpCyberD:"آن لائن فراڊ، هيڪنگ، بليڪ ميل يا سوشل ميڊيا تي هراساني.", helpHR:"انساني حقن جي هيلپ لائن", helpHRD:"انساني حقن واري وزارت — زيادتي، تشدد ۽ حقن جي ڀڃڪڙي.", helpNadra:"نادرا هيلپ لائن", helpNadraD:"سڃاڻپ ڪارڊ، فيملي رجسٽريشن ۽ وراثت سرٽيفڪيٽ جا سوال.",
+ lawyerTitle:"اصل وڪيل ڪيئن ڳولجي", lawyerBody:"رڳو انهي <strong>ايڊووڪيٽ</strong> تي ڀروسو ڪريو جيڪو بار ڪائونسل ۾ داخل هجي — پئسا ڏيڻ کان اڳ ان جو بار ڪائونسل لائسنس ڪارڊ ضرور ڏسو. وڪيلن جون فهرستون <strong>پاڪستان بار ڪائونسل</strong> ۽ توهان جي صوبائي بار ڪائونسل (پنجاب، سنڌ، خيبر پختونخوا، بلوچستان، اسلام آباد) وٽ هونديون آهن. توهان جي مقامي عدالت (ڪچهري) جي ڊسٽرڪٽ بار ايسوسيئيشن به توهان جي ڪيس جهڙن معاملن جا وڪيل ٻڌائي سگهي ٿي. ڪم شروع ٿيڻ کان اڳ فيس لکت ۾ طئي ڪريو.",
+ freeAidTitle:"مفت ۽ گهٽ خرچ قانوني مدد", freeAidBody:"جيڪڏهن توهان وڪيل جي فيس نٿا ڏئي سگهو ته: پنهنجي ضلعي عدالتن جي <strong>ڊسٽرڪٽ ليگل ايڊ ڪميٽي</strong>، پنهنجي صوبائي بار ڪائونسل جي ليگل ايڊ ڊيسڪ، يا پنهنجي شهر ۾ ڪم ڪندڙ <strong>ليگل ايڊ سوسائٽي / ليگل ايڊ اين جي اوز</strong> سان رابطو ڪريو. تشدد جو شڪار عورتون انساني حقن جي هيلپ لائن <strong>1099</strong> ۽ پنهنجي صوبائي وومين پروٽيڪشن اٿارٽي سان به رابطو ڪري سگهن ٿيون. پنهنجو سڃاڻپ ڪارڊ ۽ جيڪي ڪاغذ هجن گڏ کڻي وڃو — پهرين صلاح اڪثر مفت هوندي آهي.",
+ secFaq:"عام سوال، سڌا جواب", faqSub:"اهي سوال جيڪي ماڻهو عدالت پهچڻ کان اڳ پڇن ٿا — آسان زبان ۾ جواب. هي عام معلومات آهي؛ توهان جو پنهنجو ڪيس مختلف ٿي سگهي ٿو.",
+ plainLabel:"آسان لفظن ۾:", firstSteps:"پهريان قدم جيڪي ماڻهو عام طور تي کڻن ٿا:", relatedLaws:"لاڳاپيل قانون — ڳولا لاءِ ٽيپ ڪريو:", readArticle:"هي آرٽيڪل پڙهو", sitAll:"سڀ مسئلا", sitPolice:"پوليس ۽ عدالت", sitFamily:"خاندان", sitMoney:"پئسو ۽ روزگار", sitProperty:"گهر ۽ ملڪيت", sitOnline:"آن لائن ۽ فون", guideNote:"هي رڳو عام معلومات آهي — آفيسون، فيس ۽ مدت شهر ۽ ڪيس موجب مختلف هوندي آهي. عمل کان اڳ تصديق ڪريو.", noGloss:"ڪو لفظ نه مليو. ننڍا هجي آزمايو — مثال “bail”، “writ”، “decree”."
 }
 };
 function t(k){ return (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k; }
@@ -1228,6 +1358,7 @@ function setLang(lang){
   try{ if(typeof renderParts==="function") renderParts(); }catch(e){}
   try{ if(typeof renderAmendments==="function") renderAmendments(); }catch(e){}
   try{ if(typeof renderLaws==="function") renderLaws(); }catch(e){}
+  try{ if(typeof renderCitizen==="function") renderCitizen(); }catch(e){}
   try{ if(typeof LAWS!=="undefined"){ var byJur2={}; LAWS.forEach(function(l){ var j=l[5]||"Federal"; byJur2[j]=(byJur2[j]||0)+1; }); var bd=document.getElementById("lawBreakdown"); if(bd) bd.textContent=Object.keys(byJur2).sort().map(function(j){ return byJur2[j]+" "+j; }).join(" · "); } }catch(e){}
   try{ /* re-apply subject/jur options labels */
     var cs=document.getElementById("lawCat"); if(cs && cs.options.length) cs.options[0].textContent=t("allSubjects");
@@ -1374,6 +1505,240 @@ document.getElementById("checkNow").addEventListener("click",function(){ runChec
 runCheck(false); /* on every visit */
 setInterval(function(){ runCheck(false); }, 24*60*60*1000); /* daily refresh while open */
 document.addEventListener("visibilitychange",function(){ if(!document.hidden && Date.now()-lastRun>60*60*1000) runCheck(false); });
+</script>
+
+<script>
+/* ============ CITIZEN-FRIENDLY FEATURES ============ */
+function pick(o){ if(!o) return ""; return o[currentLang] || o.ur || o.en || ""; }
+function goSearch(q){ var el=document.getElementById("q"); el.value=q; if(typeof query!=="undefined") query=q; if(typeof render==="function") render(); document.getElementById("search").scrollIntoView({behavior:"smooth"}); }
+
+/* ---------- Everyday situations ---------- */
+var SIT_CATS=[["all","sitAll"],["police","sitPolice"],["family","sitFamily"],["money","sitMoney"],["property","sitProperty"],["online","sitOnline"]];
+var sitCat="all";
+var SITUATIONS=[
+{cat:"police",icon:"🚓",
+ t:{en:"Police won't register my FIR",ur:"پولیس میری FIR نہیں لکھ رہی",sd:"پوليس منهنجي FIR نٿي لکي"},
+ p:{en:"An FIR (First Information Report) is your written report of a crime at the police station. The police are supposed to record it, give it a number, and give you a free copy. Refusing or delaying an FIR for a cognizable offence (a serious offence police can act on without a court's order) is not lawful.",
+    ur:"FIR (فرسٹ انفارمیشن رپورٹ) تھانے میں جرم کی آپ کی تحریری رپورٹ ہے۔ پولیس کا فرض ہے کہ اسے لکھے، اس کا نمبر دے اور آپ کو مفت کاپی دے۔ قابلِ دست اندازی جرم (سنگین جرم جس پر پولیس عدالت کے حکم کے بغیر کارروائی کر سکتی ہے) کی FIR لکھنے سے انکار یا تاخیر قانوناً درست نہیں۔",
+    sd:"FIR (فرسٽ انفارميشن رپورٽ) ٿاڻي ۾ ڏوهه جي توهان جي لکيل رپورٽ آهي. پوليس جو فرض آهي ته اها لکي، ان جو نمبر ڏي ۽ توهان کي مفت ڪاپي ڏي. سنگين ڏوهه جي FIR لکڻ کان انڪار يا دير قانوني طور درست ناهي."},
+ laws:["Code of Criminal Procedure","Pakistan Penal Code"],
+ steps:{en:["Write your complaint in simple words: what happened, when, where, and who was involved. Keep a copy or photo of it.","Take it to the police station of the area where the crime happened and ask for the FIR number and a free copy.","If the station refuses, send the complaint to the SP/DPO office and keep the receipt.","If still nothing happens, people commonly apply to the Justice of Peace (Sessions Judge) under sections 22-A/22-B CrPC, who can order the police to register the case."],
+        ur:["اپنی درخواست سادہ الفاظ میں لکھیں: کیا ہوا، کب، کہاں، اور کون شامل تھا۔ اس کی ایک کاپی یا تصویر اپنے پاس رکھیں۔","اسے اس علاقے کے تھانے لے جائیں جہاں جرم ہوا، اور FIR نمبر اور مفت کاپی مانگیں۔","اگر تھانہ انکار کرے تو درخواست SP/DPO دفتر بھیجیں اور رسید اپنے پاس رکھیں۔","پھر بھی کچھ نہ ہو تو عام طور پر لوگ جسٹس آف پیس (سیشن جج) کو دفعہ 22-A/22-B CrPC کے تحت درخواست دیتے ہیں، جو پولیس کو مقدمہ درج کرنے کا حکم دے سکتا ہے۔"]}},
+{cat:"police",icon:"⛓️",
+ t:{en:"I or a family member has been arrested",ur:"مجھے یا میرے گھر والے کو گرفتار کر لیا گیا ہے",sd:"مون کي يا منهنجي گهر واري کي گرفتار ڪيو ويو آهي"},
+ p:{en:"An arrested person has constitutional rights: to be told why they were arrested, to meet and hire a lawyer, and to be taken before a magistrate within 24 hours (not counting travel time). Nobody can be kept in custody beyond that without a court's order.",
+    ur:"گرفتار شخص کو آئینی حقوق حاصل ہیں: اسے بتایا جائے کہ گرفتاری کیوں ہوئی، وہ وکیل سے مل سکتا ہے اور وکیل کر سکتا ہے، اور اسے 24 گھنٹوں کے اندر (سفر کے وقت کے علاوہ) مجسٹریٹ کے سامنے پیش کیا جائے۔ اس کے بعد عدالت کے حکم کے بغیر کسی کو حراست میں نہیں رکھا جا سکتا۔",
+    sd:"گرفتار ماڻهو کي آئيني حق حاصل آهن: کيس ٻڌايو وڃي ته گرفتاري ڇو ٿي، هو وڪيل سان ملي سگهي ٿو ۽ وڪيل ڪري سگهي ٿو، ۽ کيس 24 ڪلاڪن اندر (سفر جي وقت کان سواءِ) ماجسٽريٽ آڏو پيش ڪيو وڃي. ان کان پوءِ عدالت جي حڪم کان سواءِ ڪنهن کي حراست ۾ نٿو رکي سگهجي."},
+ laws:["Article 10","bail","Code of Criminal Procedure"],
+ steps:{en:["Stay calm and note the police station name, the arresting officers and the time of arrest.","Ask politely for the reason of arrest and the FIR number, and inform family immediately.","Contact a criminal lawyer at once — the arrested person has the right to consult one.","Make sure the person is produced before a magistrate within 24 hours; the lawyer can apply for bail there if the offence is bailable."],
+        ur:["پرسکون رہیں اور تھانے کا نام، گرفتار کرنے والے اہلکار اور گرفتاری کا وقت نوٹ کر لیں۔","نرمی سے گرفتاری کی وجہ اور FIR نمبر پوچھیں اور گھر والوں کو فوراً اطلاع دیں۔","فوری طور پر کسی فوجداری وکیل سے رابطہ کریں — گرفتار شخص کو وکیل سے مشورے کا حق ہے۔","یقینی بنائیں کہ شخص 24 گھنٹوں میں مجسٹریٹ کے سامنے پیش ہو؛ اگر جرم قابلِ ضمانت ہے تو وکیل وہیں ضمانت کی درخواست دے سکتا ہے۔"]}},
+{cat:"police",icon:"🔓",
+ t:{en:"How bail (zamanat) works",ur:"ضمانت (زمانت) کیسے ملتی ہے؟",sd:"ضمانت ڪيئن ملي ٿي؟"},
+ p:{en:"Bail means the court lets an accused person stay free while the case continues, usually against a surety or bond. For 'bailable' offences bail is a right when the person is ready to give surety. For 'non-bailable' offences the court decides, looking at the evidence, the seriousness of the charge and whether the person may run away or affect witnesses.",
+    ur:"ضمانت کا مطلب ہے کہ عدالت ملزم کو کیس چلنے کے دوران آزاد رہنے دیتی ہے، عام طور پر کسی ضامن یا بانڈ کے بدلے۔ 'قابلِ ضمانت' جرائم میں جب شخص ضامن دینے کو تیار ہو تو ضمانت اس کا حق ہے۔ 'ناقابلِ ضمانت' جرائم میں فیصلہ عدالت کرتی ہے — شواہد، الزام کی سنگینی، اور یہ دیکھ کر کہ شخص بھاگ سکتا ہے یا گواہوں پر اثر ڈال سکتا ہے یا نہیں۔",
+    sd:"ضمانت جو مطلب آهي ته عدالت ملزم کي ڪيس هلڻ دوران آزاد رهڻ ڏي ٿي، عام طور تي ڪنهن ضامن يا بانڊ جي بدلي. 'قابلِ ضمانت' ڏوهن ۾ جڏهن ماڻهو ضامن ڏيڻ لاءِ تيار هجي ته ضمانت ان جو حق آهي. 'ناقابلِ ضمانت' ڏوهن ۾ فيصلو عدالت ڪري ٿي."},
+ laws:["bail","Code of Criminal Procedure"],
+ steps:{en:["Find out the exact offence (PPC section) and whether it is bailable — a lawyer or the court staff can confirm from the FIR.","For a bailable offence, arrange a surety (a person with ID and usually property papers) and apply at the court/police as directed.","For a non-bailable offence, a lawyer files a bail petition; the court hears both sides before deciding.","If bail is refused by the lower court, it can be applied for again in the higher court (Sessions / High Court)."],
+        ur:["اصل جرم (PPC کی دفعہ) معلوم کریں اور یہ کہ وہ قابلِ ضمانت ہے یا نہیں — وکیل یا عدالتی عملہ FIR سے تصدیق کر سکتا ہے۔","قابلِ ضمانت جرم میں ضامن کا بندوبست کریں (شناختی کارڈ اور عام طور پر جائیداد کے کاغذات والا شخص) اور ہدایت کے مطابق عدالت/تھانے میں درخواست دیں۔","ناقابلِ ضمانت جرم میں وکیل ضمانت کی درخواست دائر کرتا ہے؛ عدالت دونوں فریقوں کو سن کر فیصلہ کرتی ہے۔","اگر نچلی عدالت ضمانت مسترد کر دے تو اوپر کی عدالت (سیشن / ہائی کورٹ) میں دوبارہ درخواست دی جا سکتی ہے۔"]}},
+{cat:"money",icon:"💼",
+ t:{en:"My employer is not paying my salary",ur:"مالک میری تنخواہ نہیں دے رہا",sd:"مالڪ منهنجي پگهار نٿو ڏي"},
+ p:{en:"Workers have legal protection for wages: salary must be paid on time, and unpaid wages can be claimed through the labour authorities and labour courts. Laws differ a little by province since labour became a provincial subject, but every province has a Payment of Wages law and labour courts.",
+    ur:"مزدوروں کو اجرت کے لیے قانونی تحفظ حاصل ہے: تنخواہ وقت پر ملنی چاہیے، اور رکی ہوئی تنخواہ محکمہ محنت اور لیبر عدالتوں کے ذریعے طلب کی جا سکتی ہے۔ محنت صوبائی معاملہ بننے کے بعد قوانین میں صوبوں کے حساب سے تھوڑا فرق ہے، لیکن ہر صوبے میں اجرت کی ادائیگی کا قانون اور لیبر عدالتیں موجود ہیں۔",
+    sd:"مزدورن کي اجرت لاءِ قانوني تحفظ حاصل آهي: پگهار وقت تي ملڻ گهرجي، ۽ رڪيل پگهار محڪمه محنت ۽ ليبر عدالتن ذريعي گهري سگهجي ٿي. هر صوبي ۾ اجرت جي ادائگي جو قانون ۽ ليبر عدالتون موجود آهن."},
+ laws:["Payment of Wages","minimum wages","Industrial Relations"],
+ steps:{en:["Collect proof: appointment letter, salary slips, bank records, attendance and any messages about your pay.","Ask the employer in writing (letter or message you can keep) to pay the dues by a clear date.","If unpaid, complain to your district Labour Department / labour inspector — this route is free.","A labour lawyer can file your claim in the Labour Court if the amount is not recovered."],
+        ur:["ثبوت اکٹھا کریں: تقرری خط، تنخواہ کی پرچیاں، بینک ریکارڈ، حاضری اور تنخواہ سے متعلق پیغامات۔","مالک کو تحریری طور پر (خط یا ایسا پیغام جو آپ محفوظ رکھ سکیں) واضح تاریخ تک بقایا جات ادا کرنے کو کہیں۔","ادائیگی نہ ہو تو اپنے ضلع کے محکمہ محنت / لیبر انسپکٹر کو شکایت کریں — یہ راستہ مفت ہے۔","رقم پھر بھی نہ ملے تو لیبر وکیل لیبر عدالت میں آپ کا دعویٰ دائر کر سکتا ہے۔"]}},
+{cat:"money",icon:"🛒",
+ t:{en:"I was cheated — faulty product or a shop that won't refund",ur:"میرے ساتھ دھوکا ہوا — خراب چیز یا دکان واپس نہیں لے رہی",sd:"مون سان ڌوڪو ٿيو — خراب شيءِ يا دڪان واپس نٿو وٺي"},
+ p:{en:"Consumer protection laws exist in every province and in Islamabad. They cover faulty goods, fake products, overcharging and poor services. You can complain to the Consumer Court / district consumer authority — the process is designed to be simple and cheap for ordinary buyers.",
+    ur:"صارفین کے تحفظ کے قوانین ہر صوبے اور اسلام آباد میں موجود ہیں۔ ان میں خراب سامان، جعلی مصنوعات، زیادہ قیمت وصولی اور ناقص سروس شامل ہیں۔ آپ کنزیومر عدالت / ضلعی کنزیومر اتھارٹی کو شکایت کر سکتے ہیں — یہ طریقہ عام خریدار کے لیے آسان اور سستا رکھا گیا ہے۔",
+    sd:"صارفن جي تحفظ جا قانون هر صوبي ۽ اسلام آباد ۾ موجود آهن. انهن ۾ خراب سامان، جعلي شيون، وڌيڪ قيمت ۽ ناقص سروس شامل آهن. توهان ڪنزيومر عدالت / ضلعي ڪنزيومر اٿارٽي کي شڪايت ڪري سگهو ٿا."},
+ laws:["Consumer Protection","Sale of Goods"],
+ steps:{en:["Keep the receipt, warranty card, packaging and photos of the fault — do not throw anything away.","First complain to the seller in writing and keep a copy; many disputes settle here.","If refused, send a legal notice through a lawyer or complain directly to the district Consumer Court / consumer protection authority.","Attend the hearing with your documents; consumer courts can order refund, replacement and compensation."],
+        ur:["رسید، وارنٹی کارڈ، پیکنگ اور خرابی کی تصاویر سنبھال کر رکھیں — کچھ ضائع نہ کریں۔","پہلے فروخت کنندہ کو تحریری شکایت کریں اور کاپی اپنے پاس رکھیں؛ بہت سے تنازعات یہیں حل ہو جاتے ہیں۔","انکار پر وکیل کے ذریعے قانونی نوٹس بھیجیں یا براہ راست ضلعی کنزیومر عدالت / کنزیومر پروٹیکشن اتھارٹی کو شکایت کریں۔","اپنے کاغذات کے ساتھ سماعت میں حاضر ہوں؛ کنزیومر عدالت رقم کی واپسی، تبدیلی اور معاوضے کا حکم دے سکتی ہے۔"]}},
+{cat:"family",icon:"👨‍👩‍👧",
+ t:{en:"Divorce, khula, maintenance and child custody — the basics",ur:"طلاق، خلع، نان نفقہ اور بچوں کی حوالگی — بنیادی باتیں",sd:"طلاق، خلع، خرچ ۽ ٻارن جي حوالي — بنيادي ڳالهيون"},
+ p:{en:"Family cases are heard by Family Courts, which are separate from criminal courts and are meant to be quicker and simpler. A husband's talaq must be sent in writing to the Union Council and becomes effective after the notice period and a certificate. A wife who cannot continue the marriage can seek khula from the Family Court. Children’s maintenance (kharcha) and custody are decided by the Family Court keeping the child's welfare first.",
+    ur:"خاندانی مقدمات فیملی عدالتوں میں سنے جاتے ہیں، جو فوجداری عدالتوں سے الگ ہیں اور نسبتاً تیز اور سادہ رکھی گئی ہیں۔ شوہر کی طلاق تحریری طور پر یونین کونسل کو بھیجنا ضروری ہے اور نوٹس کی مدت اور سرٹیفکیٹ کے بعد مؤثر ہوتی ہے۔ جو بیوی شادی جاری نہیں رکھ سکتی وہ فیملی عدالت سے خلع لے سکتی ہے۔ بچوں کے خرچے (نان نفقہ) اور حوالگی کا فیصلہ فیملی عدالت بچے کی بہتری کو سامنے رکھ کر کرتی ہے۔",
+    sd:"خانداني مقدمات فيملي عدالتن ۾ ٻڌا ويندا آهن، جيڪي فوجداري عدالتن کان الڳ آهن. مڙس جي طلاق لکت ۾ يونين ڪائونسل کي موڪلڻ ضروري آهي. جيڪا زال شادي جاري نٿي رکي سگهي اها فيملي عدالت کان خلع وٺي سگهي ٿي. ٻارن جي خرچ ۽ حوالي جو فيصلو فيملي عدالت ٻار جي بهتري کي سامهون رکي ڪري ٿي."},
+ laws:["Family Courts","khula","maintenance","custody"],
+ steps:{en:["Gather your nikahnama, CNICs and children's documents (B-forms/birth certificates) before meeting a family lawyer.","For talaq: written notice goes to the Chairman Union Council; reconciliation is attempted; after 90 days a Certificate of Effectiveness of Divorce is issued.","For khula or dissolution: the wife files a suit in the Family Court of her area.","Maintenance and custody can be filed together with the main case; courts can order interim (temporary) maintenance quickly."],
+        ur:["فیملی وکیل سے ملنے سے پہلے اپنا نکاح نامہ، شناختی کارڈ اور بچوں کے کاغذات (ب فارم/پیدائش سرٹیفکیٹ) تیار رکھیں۔","طلاق کے لیے: تحریری نوٹس چیئرمین یونین کونسل کو جاتا ہے؛ مصالحت کی کوشش ہوتی ہے؛ 90 دن بعد طلاق کے مؤثر ہونے کا سرٹیفکیٹ جاری ہوتا ہے۔","خلع یا شادی ختم کرنے کے لیے: بیوی اپنے علاقے کی فیملی عدالت میں دعویٰ دائر کرتی ہے۔","نان نفقہ اور حوالگی کا دعویٰ اصل کیس کے ساتھ ہی دائر ہو سکتا ہے؛ عدالت عارضی (انٹرم) خرچے کا حکم جلدی دے سکتی ہے۔"]}},
+{cat:"family",icon:"📜",
+ t:{en:"After a death in the family — inheritance and succession certificate",ur:"گھر میں وفات کے بعد — وراثت اور وراثتی سرٹیفکیٹ",sd:"گهر ۾ وفات کان پوءِ — وراثت ۽ وراثت سرٽيفڪيٽ"},
+ p:{en:"When a person dies, their property passes to their legal heirs (wirasat). To transfer bank money, vehicles or property into heirs' names you usually need a Succession Certificate / Letter of Administration. NADRA's Succession Facilitation Unit now issues these for many cases, and courts issue them where NADRA cannot (for example disputed cases).",
+    ur:"جب کوئی شخص وفات پا جائے تو اس کی جائیداد اس کے قانونی وارثوں کو منتقل ہوتی ہے۔ بینک کی رقم، گاڑی یا جائیداد وارثوں کے نام منتقل کرنے کے لیے عام طور پر وراثتی سرٹیفکیٹ / لیٹر آف ایڈمنسٹریشن درکار ہوتا ہے۔ نادرا کا سکسیشن فیسیلیٹیشن یونٹ اب بہت سے معاملات میں یہ جاری کرتا ہے، اور جہاں نادرا نہیں کر سکتا (مثلاً متنازعہ معاملات) وہاں عدالت جاری کرتی ہے۔",
+    sd:"جڏهن ڪو ماڻهو وفات ڪري وڃي ته ان جي ملڪيت ان جي قانوني وارثن ڏانهن منتقل ٿئي ٿي. بينڪ جي رقم، گاڏي يا ملڪيت وارثن جي نالي ڪرڻ لاءِ عام طور تي وراثت سرٽيفڪيٽ گهربل هوندو آهي. نادرا جو سکسيشن يونٽ هاڻي ڪيترن معاملن ۾ اهو جاري ڪري ٿو."},
+ laws:["Succession","inheritance","Letters of Administration"],
+ steps:{en:["Get the death certificate from the Union Council / cantonment board and NADRA cancellation of the deceased's CNIC.","Apply at NADRA's Succession Facilitation Unit with all heirs' CNICs and the deceased's asset documents.","If all heirs agree and biometrics verify, NADRA issues the Letter of Administration / Succession Certificate.","Where there is a dispute, missing heir or property complications, apply through a lawyer in the district court instead."],
+        ur:["یونین کونسل / کنٹونمنٹ بورڈ سے ڈیتھ سرٹیفکیٹ لیں اور متوفی کے شناختی کارڈ کی نادرا سے منسوخی کروائیں۔","تمام وارثوں کے شناختی کارڈ اور متوفی کے اثاثوں کے کاغذات کے ساتھ نادرا کے سکسیشن فیسیلیٹیشن یونٹ میں درخواست دیں۔","اگر تمام وارث متفق ہوں اور بایومیٹرک تصدیق ہو جائے تو نادرا لیٹر آف ایڈمنسٹریشن / وراثتی سرٹیفکیٹ جاری کرتا ہے۔","جہاں تنازعہ ہو، کوئی وارث غائب ہو یا جائیداد پیچیدہ ہو، وہاں وکیل کے ذریعے ضلعی عدالت سے رجوع کریں۔"]}},
+{cat:"property",icon:"🏠",
+ t:{en:"Landlord and tenant problems — rent, eviction and deposit",ur:"مالک مکان اور کرایہ دار کے مسائل — کرایہ، بے دخلی اور زرضمانت",sd:"مالڪ ۽ ڪرائيدار جا مسئلا — مسواڙ، بي دخلي ۽ زرِ ضمانت"},
+ p:{en:"Rent laws are provincial. A landlord generally cannot throw a tenant out by force or cut water/electricity — eviction needs an order from the Rent Controller / rent tribunal. A tenant who pays rent on time and follows the agreement is protected, and a landlord can seek eviction on legal grounds like non-payment or personal need through the tribunal.",
+    ur:"کرایے کے قوانین صوبائی ہیں۔ مالک مکان عام طور پر کرایہ دار کو زبردستی نہیں نکال سکتا اور نہ پانی/بجلی کاٹ سکتا ہے — بے دخلی کے لیے رینٹ کنٹرولر / رینٹ ٹریبونل کا حکم ضروری ہے۔ جو کرایہ دار وقت پر کرایہ دیتا ہے اور معاہدے کی پاسداری کرتا ہے وہ محفوظ ہے، اور مالک کرایہ نہ ملنے یا ذاتی ضرورت جیسے قانونی اسباب پر ٹریبونل سے بے دخلی مانگ سکتا ہے۔",
+    sd:"مسواڙ جا قانون صوبائي آهن. مالڪ عام طور تي ڪرائيدار کي زبردستي نٿو ڪڍي سگهي ۽ نه پاڻي/بجلي ڪٽي سگهي ٿو — بي دخلي لاءِ رينٽ ڪنٽرولر / رينٽ ٽربيونل جو حڪم ضروري آهي."},
+ laws:["rent","Rented Premises","landlord tenant"],
+ steps:{en:["Always have a written rent agreement and get it registered/attested as your province requires; pay rent against a receipt or bank transfer.","If a dispute starts, send your position in writing (notice) and keep copies — do not stop paying rent into your own hands; courts may ask you to deposit rent with the tribunal.","File your case before the Rent Controller / rent tribunal of your district — landlord for eviction, tenant against illegal eviction or utility cutting.","Never use force, locks or threats: illegal eviction itself can become a criminal complaint."],
+        ur:["ہمیشہ تحریری کرایہ نامہ بنائیں اور اپنے صوبے کے قانون کے مطابق اسے رجسٹر/تصدیق کروائیں؛ کرایہ رسید یا بینک ٹرانسفر کے ذریعے دیں۔","تنازعہ شروع ہو تو اپنا موقف تحریری نوٹس میں بھیجیں اور کاپیاں رکھیں — کرایہ اپنے پاس روکنا شروع نہ کریں؛ عدالت آپ سے کرایہ ٹریبونل میں جمع کرانے کو کہہ سکتی ہے۔","اپنے ضلع کے رینٹ کنٹرولر / رینٹ ٹریبونل میں کیس دائر کریں — مالک بے دخلی کے لیے، کرایہ دار غیر قانونی بے دخلی یا سہولتیں کاٹنے کے خلاف۔","کبھی زور، تالا یا دھمکی استعمال نہ کریں: غیر قانونی بے دخلی خود ایک فوجداری شکایت بن سکتی ہے۔"]}},
+{cat:"property",icon:"🧱",
+ t:{en:"Someone has grabbed my land or property (qabza)",ur:"کسی نے میری زمین یا جائیداد پر قبضہ کر لیا ہے",sd:"ڪنهن منهنجي زمين يا ملڪيت تي قبضو ڪري ورتو آهي"},
+ p:{en:"Illegal occupation of property (qabza) is both a civil wrong and, under laws like the Illegal Dispossession Act 2005, a criminal offence. Ownership is proved through revenue records (fard, registry, mutation/inteqal). Speed matters — the longer an occupation continues, the harder recovery becomes.",
+    ur:"جائیداد پر ناجائز قبضہ دیوانی غلطی بھی ہے اور غیر قانونی بے دخلی ایکٹ 2005 جیسے قوانین کے تحت فوجداری جرم بھی۔ ملکیت ریونیو ریکارڈ (فرد، رجسٹری، انتقال) سے ثابت ہوتی ہے۔ وقت اہم ہے — قبضہ جتنا پرانا ہوگا، واپسی اتنی مشکل ہوگی۔",
+    sd:"ملڪيت تي ناجائز قبضو ديواني غلطي به آهي ۽ غير قانوني بي دخلي ايڪٽ 2005 جهڙن قانونن تحت فوجداري ڏوهه به. ملڪيت ريونيو رڪارڊ (فرد، رجسٽري، انتقال) سان ثابت ٿئي ٿي. وقت اهم آهي."},
+ laws:["Illegal Dispossession","Transfer of Property","land revenue"],
+ steps:{en:["Get fresh ownership proof from the revenue office / land record authority (fard-e-malkiat, registry, mutation).","Report the occupation to the police immediately and keep the application copy; also inform the district administration.","A property lawyer can file a complaint under the Illegal Dispossession Act and/or a civil suit for possession with an urgent stay order (hukm-e-imtina).","Do not try to retake the property by force — that can create a criminal case against you."],
+        ur:["ریونیو دفتر / لینڈ ریکارڈ اتھارٹی سے تازہ ملکیت کا ثبوت لیں (فردِ ملکیت، رجسٹری، انتقال)۔","قبضے کی اطلاع فوراً پولیس کو دیں اور درخواست کی کاپی رکھیں؛ ضلعی انتظامیہ کو بھی آگاہ کریں۔","جائیداد کا وکیل غیر قانونی بے دخلی ایکٹ کے تحت شکایت اور/یا قبضے کی واپسی کا دیوانی دعویٰ فوری حکمِ امتناع کے ساتھ دائر کر سکتا ہے۔","جائیداد زبردستی واپس لینے کی کوشش نہ کریں — اس سے آپ کے خلاف فوجداری مقدمہ بن سکتا ہے۔"]}},
+{cat:"online",icon:"📱",
+ t:{en:"Online fraud, blackmail or harassment on social media",ur:"آن لائن فراڈ، بلیک میل یا سوشل میڈیا پر ہراسانی",sd:"آن لائن فراڊ، بليڪ ميل يا سوشل ميڊيا تي هراساني"},
+ p:{en:"Cybercrime is covered by PECA (Prevention of Electronic Crimes Act). Online fraud, hacking, fake accounts, blackmail and sharing someone's private photos without consent are offences. The FIA's Cybercrime Wing takes complaints, and the helpline is 1991.",
+    ur:"سائبر کرائم PECA (پریونشن آف الیکٹرانک کرائمز ایکٹ) کے تحت آتا ہے۔ آن لائن فراڈ، ہیکنگ، جعلی اکاؤنٹس، بلیک میل اور کسی کی نجی تصاویر بغیر اجازت پھیلانا جرم ہے۔ FIA کا سائبر کرائم ونگ شکایات لیتا ہے، اور ہیلپ لائن 1991 ہے۔",
+    sd:"سائبر ڪرائم PECA جي تحت اچي ٿو. آن لائن فراڊ، هيڪنگ، جعلي اڪائونٽ، بليڪ ميل ۽ ڪنهن جون نجي تصويرون بغير اجازت پکيڙڻ ڏوهه آهي. FIA جو سائبر ڪرائم ونگ شڪايتون وٺي ٿو، ۽ هيلپ لائن 1991 آهي."},
+ laws:["cybercrime","PECA","defamation"],
+ steps:{en:["Save evidence first: screenshots with dates, links, phone numbers, transaction receipts. Do not delete the chat.","Block the blackmailer but keep the evidence; never pay — payment usually increases demands.","Complain to FIA Cybercrime (helpline 1991 or your nearest FIA cybercrime reporting centre) with your CNIC and evidence.","Also report the fake account/content inside the app (Facebook, WhatsApp, etc.) so it can be removed."],
+        ur:["پہلے ثبوت محفوظ کریں: تاریخ کے ساتھ اسکرین شاٹس، لنکس، فون نمبر، لین دین کی رسیدیں۔ چیٹ حذف نہ کریں۔","بلیک میلر کو بلاک کریں لیکن ثبوت رکھیں؛ کبھی رقم نہ دیں — ادائیگی سے مطالبے عام طور پر بڑھ جاتے ہیں۔","FIA سائبر کرائم کو شکایت کریں (ہیلپ لائن 1991 یا قریبی FIA سائبر کرائم رپورٹنگ سینٹر) — شناختی کارڈ اور ثبوت ساتھ رکھیں۔","جعلی اکاؤنٹ/مواد کی رپورٹ اسی ایپ (فیس بک، واٹس ایپ وغیرہ) میں بھی کریں تاکہ وہ ہٹایا جا سکے۔"]}},
+{cat:"family",icon:"🛡️",
+ t:{en:"Violence or harassment at home or at work",ur:"گھر یا کام کی جگہ پر تشدد یا ہراسانی",sd:"گهر يا ڪم جي جڳهه تي تشدد يا هراساني"},
+ p:{en:"Domestic violence is an offence under provincial domestic violence laws, and courts can issue protection orders quickly. Harassment at the workplace is covered by the Protection Against Harassment of Women at the Workplace Act 2010 — every workplace must have an inquiry committee, and complaints can also go to the Ombudsperson (Muhtasib). In immediate danger, always call the police on 15 first.",
+    ur:"گھریلو تشدد صوبائی گھریلو تشدد قوانین کے تحت جرم ہے، اور عدالتیں فوری حفاظتی حکم (پروٹیکشن آرڈر) جاری کر سکتی ہیں۔ کام کی جگہ پر ہراسانی 'کام کی جگہ پر خواتین کو ہراسانی سے تحفظ ایکٹ 2010' کے تحت آتی ہے — ہر ادارے میں انکوائری کمیٹی ہونا لازم ہے، اور شکایت محتسب (اومبڈزپرسن) کو بھی کی جا سکتی ہے۔ فوری خطرے میں ہمیشہ پہلے پولیس کو 15 پر کال کریں۔",
+    sd:"گهريلو تشدد صوبائي قانونن تحت ڏوهه آهي، ۽ عدالتون فوري حفاظتي حڪم جاري ڪري سگهن ٿيون. ڪم جي جڳهه تي هراساني 2010 واري ايڪٽ جي تحت اچي ٿي. فوري خطري ۾ هميشه پهريان پوليس کي 15 تي ڪال ڪريو."},
+ laws:["Domestic Violence","harassment workplace","Protection of Women"],
+ steps:{en:["If you are in danger now, call 15 (police) or 1122 and get to a safe place first — papers and cases come later.","Get a medical report (medico-legal) from a government hospital if there are injuries — it is key evidence.","For domestic violence, a lawyer or legal aid NGO can file for a protection/residence order in court; the human rights helpline is 1099.","For workplace harassment, complain in writing to your organisation's inquiry committee, or directly to the provincial/federal Ombudsperson if there is no committee."],
+        ur:["اگر آپ اس وقت خطرے میں ہیں تو 15 (پولیس) یا 1122 پر کال کریں اور پہلے محفوظ جگہ پہنچیں — کاغذات اور کیس بعد میں۔","چوٹیں ہوں تو سرکاری اسپتال سے طبی رپورٹ (میڈیکو لیگل) بنوائیں — یہ اہم ثبوت ہے۔","گھریلو تشدد کے لیے وکیل یا لیگل ایڈ این جی او عدالت میں حفاظتی/رہائش کے حکم کی درخواست دے سکتی ہے؛ انسانی حقوق ہیلپ لائن 1099 ہے۔","کام کی جگہ کی ہراسانی کے لیے اپنے ادارے کی انکوائری کمیٹی کو تحریری شکایت کریں، یا کمیٹی نہ ہو تو براہ راست صوبائی/وفاقی محتسب کو شکایت کریں۔"]}},
+{cat:"online",icon:"🚗",
+ t:{en:"Traffic challan, impounded vehicle or licence problems",ur:"ٹریفک چالان، بند گاڑی یا لائسنس کے مسائل",sd:"ٽريفڪ چالان، بند گاڏي يا لائسنس جا مسئلا"},
+ p:{en:"Traffic offences are fined through challans under the Motor Vehicles Ordinance and provincial traffic laws. A challan is not a conviction by itself — you can pay it, or contest it before the traffic magistrate if you believe it is wrong. Driving without a valid licence, registration or fitness can lead to the vehicle being impounded.",
+    ur:"ٹریفک خلاف ورزیوں پر موٹر وہیکلز آرڈیننس اور صوبائی ٹریفک قوانین کے تحت چالان ہوتا ہے۔ چالان بذاتِ خود سزا نہیں — آپ اسے ادا کر سکتے ہیں، یا اگر غلط سمجھتے ہیں تو ٹریفک مجسٹریٹ کے سامنے اسے چیلنج کر سکتے ہیں۔ درست لائسنس، رجسٹریشن یا فٹنس کے بغیر گاڑی چلانے پر گاڑی بند (امپاؤنڈ) ہو سکتی ہے۔",
+    sd:"ٽريفڪ خلاف ورزين تي موٽر وهيڪلز آرڊيننس ۽ صوبائي قانونن تحت چالان ٿئي ٿو. چالان پاڻ سزا ناهي — توهان اهو ادا ڪري سگهو ٿا، يا غلط سمجهو ته ٽريفڪ ماجسٽريٽ آڏو چئلينج ڪري سگهو ٿا."},
+ laws:["Motor Vehicles","traffic challan","driving licence"],
+ steps:{en:["Read the challan slip carefully: offence section, amount, and the date/place to pay or appear.","If it is correct, pay within the given time (bank/online e-challan where available) and keep the paid receipt.","If it is wrong, appear before the traffic magistrate on the given date with your licence, registration book and any proof (photos, receipts).","For an impounded vehicle, take your original documents to the named police station/court and clear the challan first — release follows the court's order."],
+        ur:["چالان پرچی غور سے پڑھیں: جرم کی دفعہ، رقم، اور ادائیگی یا پیشی کی تاریخ/جگہ۔","اگر چالان درست ہے تو دیے گئے وقت میں ادا کریں (جہاں دستیاب ہو بینک/آن لائن ای چالان) اور ادا شدہ رسید رکھیں۔","اگر غلط ہے تو دی گئی تاریخ پر ٹریفک مجسٹریٹ کے سامنے پیش ہوں — لائسنس، رجسٹریشن بک اور ثبوت (تصاویر، رسیدیں) ساتھ رکھیں۔","بند گاڑی کے لیے اصل کاغذات لے کر متعلقہ تھانے/عدالت جائیں اور پہلے چالان نمٹائیں — رہائی عدالت کے حکم سے ہوتی ہے۔"]}}
+];
+
+/* ---------- Know your rights ---------- */
+var RIGHTS=[
+["9","Life and liberty","No one can take your life or freedom except through a law and a legal process.","زندگی اور آزادی","قانون اور قانونی طریقے کے سوا کوئی آپ کی زندگی یا آزادی نہیں چھین سکتا۔","Article 9"],
+["10","If you are arrested","You must be told the reason, you may hire a lawyer, and you must be taken to a magistrate within 24 hours.","گرفتاری کی صورت میں","آپ کو وجہ بتائی جائے، آپ وکیل کر سکتے ہیں، اور 24 گھنٹوں میں آپ کو مجسٹریٹ کے سامنے پیش کیا جائے۔","Article 10"],
+["10A","Fair trial","In any case against you, you have the right to a fair trial and due process.","منصفانہ ٹرائل","آپ کے خلاف کسی بھی مقدمے میں آپ کو منصفانہ ٹرائل اور قانونی طریقے کا حق ہے۔","Article 10A"],
+["14","Dignity and your home","Your dignity and the privacy of your home are protected. Torture to force a confession is forbidden.","عزت اور گھر کی نجی زندگی","آپ کی عزت اور گھر کی نجی زندگی محفوظ ہے۔ اقرار جرم کرانے کے لیے تشدد ممنوع ہے۔","Article 14"],
+["19","Freedom of speech","You may speak and write freely, and the press is free — within the limits the Constitution itself sets (for example, incitement to crime is not protected).","اظہارِ رائے کی آزادی","آپ آزادانہ بول اور لکھ سکتے ہیں اور پریس آزاد ہے — انہی حدود کے اندر جو آئین خود مقرر کرتا ہے (مثلاً جرم پر اکسانا محفوظ نہیں)۔","Article 19"],
+["19A","Right to information","You can ask government offices for information on matters of public importance.","معلومات کا حق","آپ عوامی اہمیت کے معاملات میں سرکاری دفاتر سے معلومات مانگ سکتے ہیں۔","Article 19A"],
+["25","Equality","All citizens are equal before the law — no discrimination only because of sex; special protection for women and children is allowed.","برابری","تمام شہری قانون کے سامنے برابر ہیں — صرف جنس کی بنیاد پر امتیاز نہیں؛ خواتین اور بچوں کے لیے خصوصی تحفظ جائز ہے۔","Article 25"],
+["25A","Free education for children","The State must provide free and compulsory education to every child aged 5 to 16.","بچوں کی مفت تعلیم","ریاست کو 5 سے 16 سال کے ہر بچے کو مفت اور لازمی تعلیم دینا ہے۔","Article 25A"],
+["9A","Clean environment","Every person has the right to a clean, healthy and sustainable environment (added by the 26th Amendment).","صاف ماحول","ہر شخص کو صاف، صحت مند اور پائیدار ماحول کا حق ہے (26ویں ترمیم سے شامل)۔","Article 9A"]
+];
+
+/* ---------- Step-by-step guides ---------- */
+var GUIDES=[
+{t:{en:"How to register an FIR (police report)",ur:"FIR (پولیس رپورٹ) کیسے درج کروائیں",sd:"FIR (پوليس رپورٽ) ڪيئن داخل ڪرائجي"},
+ steps:{en:["<b>Write the complaint.</b> On plain paper: your name/CNIC, what happened, date, time, place, names/descriptions of the accused, and witnesses. Sign it and keep a photocopy or phone photo.","<b>Go to the right police station.</b> The station in whose area the crime happened. Hand the complaint to the duty officer (moharar) and ask for the FIR number.","<b>Get your free copy.</b> The first copy of the FIR is free by law — note the FIR number, date and section(s) written on it.","<b>If they delay or refuse:</b> send the complaint by post/courier to the SP/DPO and keep the receipt; then, if needed, apply to the Justice of Peace (Sessions Court) under CrPC 22-A/22-B, or take a lawyer's help."],
+        ur:["<b>درخواست لکھیں۔</b> سادہ کاغذ پر: اپنا نام/شناختی کارڈ، کیا ہوا، تاریخ، وقت، جگہ، ملزمان کے نام/حلیے اور گواہ۔ دستخط کریں اور فوٹو کاپی یا فون سے تصویر رکھیں۔","<b>درست تھانے جائیں۔</b> وہ تھانہ جس کے علاقے میں جرم ہوا۔ درخواست ڈیوٹی افسر (محرر) کو دیں اور FIR نمبر مانگیں۔","<b>مفت کاپی لیں۔</b> FIR کی پہلی کاپی قانوناً مفت ہے — FIR نمبر، تاریخ اور لکھی گئی دفعات نوٹ کر لیں۔","<b>اگر تاخیر یا انکار ہو:</b> درخواست ڈاک/کوریئر سے SP/DPO کو بھیجیں اور رسید رکھیں؛ پھر ضرورت پڑے تو جسٹس آف پیس (سیشن کورٹ) کو CrPC 22-A/22-B کے تحت درخواست دیں، یا وکیل کی مدد لیں۔"]}},
+{t:{en:"How to get a succession certificate (wirasat) from NADRA",ur:"نادرا سے وراثتی سرٹیفکیٹ کیسے حاصل کریں",sd:"نادرا کان وراثت سرٽيفڪيٽ ڪيئن حاصل ڪجي"},
+ steps:{en:["<b>Death certificate first.</b> Get it from the Union Council/cantonment board where the death occurred, and have the deceased's CNIC cancelled at NADRA.","<b>Collect documents.</b> Deceased's CNIC and death certificate, all legal heirs' CNICs, and documents of the assets (bank letter, vehicle book, property papers).","<b>Visit NADRA's Succession Facilitation Unit</b> (in major Registration Centres). All heirs give biometrics; if any heir is abroad or cannot come, NADRA guides on the power-of-attorney route.","<b>Receive the Letter of Administration / Succession Certificate</b> and use it at the bank, excise office or land record office to transfer assets. Disputed cases go to court instead."],
+        ur:["<b>پہلے ڈیتھ سرٹیفکیٹ۔</b> جہاں وفات ہوئی وہاں کی یونین کونسل/کنٹونمنٹ بورڈ سے لیں، اور متوفی کے شناختی کارڈ کی نادرا سے منسوخی کروائیں۔","<b>کاغذات اکٹھے کریں۔</b> متوفی کا شناختی کارڈ اور ڈیتھ سرٹیفکیٹ، تمام قانونی وارثوں کے شناختی کارڈ، اور اثاثوں کے کاغذات (بینک خط، گاڑی کی کتاب، جائیداد کے کاغذات)۔","<b>نادرا کے سکسیشن فیسیلیٹیشن یونٹ جائیں</b> (بڑے رجسٹریشن مراکز میں)۔ تمام وارث بایومیٹرک دیتے ہیں؛ کوئی وارث بیرون ملک ہو یا نہ آ سکے تو نادرا مختار نامے کے راستے کی رہنمائی کرتا ہے۔","<b>لیٹر آف ایڈمنسٹریشن / وراثتی سرٹیفکیٹ حاصل کریں</b> اور اسے بینک، ایکسائز دفتر یا لینڈ ریکارڈ دفتر میں اثاثے منتقل کرنے کے لیے استعمال کریں۔ متنازعہ معاملات عدالت جاتے ہیں۔"]}},
+{t:{en:"How to complain about a faulty product or cheating seller",ur:"خراب چیز یا دھوکا دینے والے فروخت کنندہ کی شکایت کیسے کریں",sd:"خراب شيءِ يا ڌوڪو ڏيندڙ وڪڻندڙ جي شڪايت ڪيئن ڪجي"},
+ steps:{en:["<b>Keep everything:</b> receipt/bill, warranty card, the product and its box, and photos or a short video of the fault.","<b>Complain to the seller in writing</b> (even a WhatsApp message you can screenshot) asking for repair, replacement or refund within a set time.","<b>Send a legal notice</b> through a lawyer if the seller ignores you — many shops settle at this stage.","<b>File in the Consumer Court</b> of your district (or the district consumer protection authority): attach your documents; these courts are meant to be quick and low-cost for buyers."],
+        ur:["<b>سب کچھ سنبھالیں:</b> رسید/بل، وارنٹی کارڈ، چیز اور اس کا ڈبہ، اور خرابی کی تصاویر یا مختصر ویڈیو۔","<b>فروخت کنندہ کو تحریری شکایت کریں</b> (واٹس ایپ پیغام بھی، جس کا اسکرین شاٹ رکھ سکیں) اور مقررہ وقت میں مرمت، تبدیلی یا رقم واپسی مانگیں۔","<b>قانونی نوٹس بھیجیں</b> — وکیل کے ذریعے، اگر فروخت کنندہ نظر انداز کرے؛ بہت سی دکانیں اسی مرحلے پر معاملہ نمٹا دیتی ہیں۔","<b>اپنے ضلع کی کنزیومر عدالت میں درخواست دیں</b> (یا ضلعی کنزیومر پروٹیکشن اتھارٹی کو): اپنے کاغذات لگائیں؛ یہ عدالتیں خریدار کے لیے تیز اور کم خرچ رکھی گئی ہیں۔"]}},
+{t:{en:"How to report cybercrime to the FIA",ur:"FIA کو سائبر کرائم کی رپورٹ کیسے کریں",sd:"FIA کي سائبر ڪرائم جي رپورٽ ڪيئن ڪجي"},
+ steps:{en:["<b>Preserve evidence before anything else:</b> screenshots showing the account name, number, date and time; chat exports; payment receipts. Do not delete or edit anything.","<b>Stop further loss:</b> block the fraudster, inform your bank immediately if money was sent, and change passwords of affected accounts.","<b>File the complaint:</b> call the FIA Cybercrime helpline <b>1991</b>, or visit the nearest FIA Cybercrime reporting centre with your CNIC and printed evidence.","<b>Keep your complaint number</b> and follow up with it. Also report the account inside the social media app itself."],
+        ur:["<b>سب سے پہلے ثبوت محفوظ کریں:</b> اکاؤنٹ کا نام، نمبر، تاریخ اور وقت دکھاتے اسکرین شاٹس؛ چیٹ ایکسپورٹ؛ ادائیگی کی رسیدیں۔ کچھ حذف یا تبدیل نہ کریں۔","<b>مزید نقصان روکیں:</b> فراڈیے کو بلاک کریں، رقم بھیجی ہو تو فوراً اپنے بینک کو اطلاع دیں، اور متاثرہ اکاؤنٹس کے پاس ورڈ بدل دیں۔","<b>شکایت درج کریں:</b> FIA سائبر کرائم ہیلپ لائن <b>1991</b> پر کال کریں، یا شناختی کارڈ اور چھپے ہوئے ثبوت کے ساتھ قریبی FIA سائبر کرائم رپورٹنگ سینٹر جائیں۔","<b>اپنا شکایت نمبر سنبھالیں</b> اور اسی سے پیروی کریں۔ سوشل میڈیا ایپ کے اندر بھی اکاؤنٹ کی رپورٹ کریں۔"]}}
+];
+
+/* ---------- Glossary ---------- */
+var GLOSSARY=[
+["FIR","ایف آئی آر — ابتدائی اطلاع رپورٹ","The first written report of a crime recorded at a police station. It starts the police investigation.","تھانے میں جرم کی پہلی تحریری رپورٹ۔ اسی سے پولیس کی تفتیش شروع ہوتی ہے۔"],
+["Bail (Zamanat)","ضمانت","Court's permission for an accused person to remain free while the case is decided, usually against a surety or bond.","عدالت کی اجازت کہ ملزم کیس کے فیصلے تک آزاد رہے، عام طور پر ضامن یا بانڈ کے بدلے۔"],
+["Bailable / Non-bailable","قابلِ ضمانت / ناقابلِ ضمانت","In bailable offences bail is a right; in non-bailable offences the court decides whether to grant it.","قابلِ ضمانت جرم میں ضمانت حق ہے؛ ناقابلِ ضمانت میں فیصلہ عدالت کرتی ہے۔"],
+["Remand","ریمانڈ","Court's order sending an accused back into police or jail custody for a set number of days during investigation.","عدالت کا حکم کہ ملزم کو تفتیش کے دوران مقررہ دنوں کے لیے پولیس یا جیل کی حراست میں رکھا جائے۔"],
+["Challan (police report)","چالان","The police investigation report sent to court after investigation — it is also the word for a traffic fine ticket.","تفتیش کے بعد پولیس کی رپورٹ جو عدالت بھیجی جاتی ہے — یہی لفظ ٹریفک جرمانے کی پرچی کے لیے بھی استعمال ہوتا ہے۔"],
+["Summons","سمن","A court order telling a person to appear in court on a fixed date.","عدالت کا حکم کہ کوئی شخص مقررہ تاریخ پر عدالت میں حاضر ہو۔"],
+["Warrant","وارنٹ","A court order authorising police to arrest a person or search a place.","عدالت کا حکم جو پولیس کو کسی شخص کی گرفتاری یا جگہ کی تلاشی کی اجازت دیتا ہے۔"],
+["Affidavit","حلف نامہ / بیانِ حلفی","A written statement sworn on oath before an authorised officer, treated as the person's sworn word.","حلف اٹھا کر دیا گیا تحریری بیان جو مجاز افسر کے سامنے کیا جاتا ہے۔"],
+["Plaintiff / Complainant","مدعی","The person who starts a civil case (plaintiff) or files a criminal complaint (complainant).","وہ شخص جو دیوانی مقدمہ شروع کرے (مدعی) یا فوجداری شکایت کرے (مستغیث)۔"],
+["Defendant / Accused","مدعا علیہ / ملزم","The person against whom a civil case is filed (defendant) or who is charged with a crime (accused).","جس کے خلاف دیوانی مقدمہ ہو (مدعا علیہ) یا جس پر جرم کا الزام ہو (ملزم)۔"],
+["Acquittal","بریت / بری الذمہ","The court's decision that the accused is not guilty and is released from the charge.","عدالت کا فیصلہ کہ ملزم بے گناہ ہے اور الزام سے بری ہے۔"],
+["Conviction","سزا یابی","The court's decision that the accused is guilty, followed by a sentence (punishment).","عدالت کا فیصلہ کہ ملزم مجرم ہے، جس کے بعد سزا سنائی جاتی ہے۔"],
+["Appeal","اپیل","Asking a higher court to change the decision of a lower court.","نچلی عدالت کے فیصلے کو بدلنے کے لیے اونچی عدالت سے درخواست۔"],
+["Injunction / Stay order","حکمِ امتناع","A court order stopping someone from doing something (for example, selling disputed land) until the case is decided.","عدالت کا حکم جو کیس کے فیصلے تک کسی کو کوئی کام کرنے سے روکے (مثلاً متنازعہ زمین کی فروخت)۔"],
+["Decree","ڈگری","The final formal order of a civil court deciding the case (for example, in a property or family suit).","دیوانی عدالت کا حتمی رسمی حکم جو کیس کا فیصلہ کرے (مثلاً جائیداد یا خاندانی مقدمے میں)۔"],
+["Writ petition","رٹ پٹیشن / آئینی درخواست","A case filed directly in a High Court (Article 199) or the constitutional courts to enforce fundamental rights or challenge an illegal act of an authority.","بنیادی حقوق کے نفاذ یا کسی اتھارٹی کے غیر قانونی عمل کے خلاف براہ راست ہائی کورٹ (آرٹیکل 199) یا آئینی عدالتوں میں دائر مقدمہ۔"],
+["Power of Attorney","مختار نامہ","A legal document letting another person act on your behalf (for example, to appear in court or handle property).","قانونی دستاویز جس سے کوئی دوسرا شخص آپ کی طرف سے کام کر سکے (مثلاً عدالت میں پیشی یا جائیداد کا معاملہ)۔"],
+["Succession Certificate","وراثتی سرٹیفکیٹ","Certificate naming the legal heirs of a deceased person, used to claim their bank money, shares and movable property.","متوفی کے قانونی وارثوں کا سرٹیفکیٹ، جس سے ان کی بینک رقم، حصص اور منقولہ جائیداد حاصل کی جاتی ہے۔"],
+["Khula","خلع","Dissolution of marriage obtained by a wife through the Family Court when she cannot continue the marriage.","بیوی کا فیملی عدالت کے ذریعے شادی ختم کروانا جب وہ شادی جاری نہ رکھ سکے۔"],
+["Talaq","طلاق","Ending of marriage by the husband, which must be sent as written notice to the Union Council to become legally effective.","شوہر کا شادی ختم کرنا، جس کا تحریری نوٹس یونین کونسل کو بھیجنا قانونی طور پر مؤثر ہونے کے لیے ضروری ہے۔"],
+["Dower (Haq Mehr)","حق مہر","The amount fixed in the nikahnama that the husband owes the wife — payable on demand or as the nikahnama states.","نکاح نامے میں مقرر رقم جو شوہر بیوی کا مقروض ہوتا ہے — طلب پر یا نکاح نامے کی شرط کے مطابق واجب الادا۔"],
+["Maintenance (Nan Nafqa)","نان نفقہ / خرچہ","Money a husband/father must provide for the wife and children's food, housing and needs, as the court fixes.","رقم جو شوہر/باپ کو بیوی اور بچوں کے کھانے، رہائش اور ضروریات کے لیے دینا ہوتی ہے، جتنی عدالت مقرر کرے۔"],
+["Mutation (Inteqal)","انتقال","The entry in land revenue records transferring land from one name to another after sale, gift or inheritance.","محکمہ مال کے ریکارڈ میں وہ اندراج جس سے زمین فروخت، تحفے یا وراثت کے بعد ایک نام سے دوسرے نام منتقل ہو۔"],
+["Limitation period","معیاد / مدتِ معیاد","The legal time limit within which a case or appeal must be filed; late cases can be dismissed for delay alone.","وہ قانونی مدت جس کے اندر مقدمہ یا اپیل دائر کرنا ہو؛ تاخیر سے دائر کیس صرف اسی بنیاد پر خارج ہو سکتا ہے۔"]
+];
+
+/* ---------- FAQ ---------- */
+var FAQS=[
+{q:{en:"Do I need a lawyer for every legal problem?",ur:"کیا ہر قانونی مسئلے کے لیے وکیل ضروری ہے؟",sd:"ڇا هر قانوني مسئلي لاءِ وڪيل ضروري آهي؟"},
+ a:{en:"Not for every problem. Complaints to police, consumer authorities, NADRA and ombudsman offices are designed so citizens can file them themselves, and the guides above show how. But for court cases — bail, property, family disputes, appeals — a lawyer's help is strongly recommended, because procedure and deadlines matter and a missed date can damage your case.",ur:"ہر مسئلے کے لیے نہیں۔ پولیس، کنزیومر اتھارٹی، نادرا اور محتسب کے دفاتر کی شکایات اس طرح بنائی گئی ہیں کہ شہری خود دائر کر سکیں، اور اوپر دی گئی رہنمائی میں طریقہ موجود ہے۔ لیکن عدالتی مقدمات — ضمانت، جائیداد، خاندانی تنازعات، اپیلیں — کے لیے وکیل کی مدد کی سختی سے تجویز ہے، کیونکہ طریقہ کار اور تاریخیں اہم ہوتی ہیں اور ایک چھوٹی ہوئی تاریخ آپ کے کیس کو نقصان پہنچا سکتی ہے۔"}},
+{q:{en:"The police refuse to register my FIR. What can I do?",ur:"پولیس میری FIR درج نہیں کر رہی۔ میں کیا کروں؟",sd:"پوليس منهنجي FIR داخل نٿي ڪري. مان ڇا ڪريان؟"},
+ a:{en:"Send your written complaint to the SP/DPO office by post or in person and keep proof. If that fails, you can apply to the Justice of Peace (Sessions Judge) under sections 22-A and 22-B of the CrPC, who has the power to direct the police to register the case. A lawyer can file this application for you; legal aid desks can also guide you free.",ur:"اپنی تحریری درخواست SP/DPO دفتر کو ڈاک سے یا خود جا کر دیں اور ثبوت اپنے پاس رکھیں۔ اگر پھر بھی نہ ہو تو آپ جسٹس آف پیس (سیشن جج) کو CrPC کی دفعات 22-A اور 22-B کے تحت درخواست دے سکتے ہیں، جن کے پاس پولیس کو مقدمہ درج کرنے کی ہدایت کا اختیار ہے۔ وکیل یہ درخواست آپ کی طرف سے دائر کر سکتا ہے؛ لیگل ایڈ ڈیسک بھی مفت رہنمائی کرتے ہیں۔"}},
+{q:{en:"How much does a court case cost?",ur:"عدالتی مقدمے پر کتنا خرچ آتا ہے؟",sd:"عدالتي مقدمي تي ڪيترو خرچ اچي ٿو؟"},
+ a:{en:"There is no single figure. Court fees are fixed by schedules and are often modest; the bigger cost is usually the lawyer's fee, which depends on the city, the court and the type of case. Always agree the fee and what it covers in writing before starting, and ask the lawyer for receipts of court fees paid in your name.",ur:"کوئی ایک رقم نہیں ہے۔ عدالتی فیس شیڈول کے مطابق مقرر ہوتی ہے اور اکثر معمولی ہوتی ہے؛ بڑا خرچ عام طور پر وکیل کی فیس ہوتی ہے، جو شہر، عدالت اور کیس کی نوعیت پر منحصر ہے۔ شروع کرنے سے پہلے ہمیشہ فیس اور اس میں شامل کام تحریری طور پر طے کریں، اور وکیل سے اپنے نام پر ادا شدہ عدالتی فیس کی رسیدیں مانگیں۔"}},
+{q:{en:"How long will my case take?",ur:"میرا مقدمہ کتنی دیر چلے گا؟",sd:"منهنجو مقدمو ڪيتري دير هلندو؟"},
+ a:{en:"It depends on the court, the type of case and how both sides proceed. Family courts and consumer courts are designed to be faster; urgent matters like bail, protection orders and stay orders are heard in days. Beware of anyone who promises an exact date — no honest lawyer can guarantee a timeline.",ur:"یہ عدالت، کیس کی نوعیت اور دونوں فریقوں کے رویے پر منحصر ہے۔ فیملی عدالتیں اور کنزیومر عدالتیں نسبتاً تیز رکھی گئی ہیں؛ ضمانت، حفاظتی حکم اور حکمِ امتناع جیسے فوری معاملات دنوں میں سنے جاتے ہیں۔ جو کوئی آپ کو پکی تاریخ کا وعدہ کرے اس سے ہوشیار رہیں — کوئی ایماندار وکیل مدت کی ضمانت نہیں دے سکتا۔"}},
+{q:{en:"Can I fight my own case without a lawyer?",ur:"کیا میں اپنا مقدمہ وکیل کے بغیر خود لڑ سکتا ہوں؟",sd:"ڇا مان پنهنجو مقدمو وڪيل کان سواءِ پاڻ وڙهي سگهان ٿو؟"},
+ a:{en:"In most courts, yes — a person may appear and argue their own case ('in person'). In practice it is risky in contested cases because of technical procedure, evidence rules and deadlines. A common middle path: take one paid consultation to understand your position, use free legal aid where available, and hire a lawyer for the hearings that matter most.",ur:"بیشتر عدالتوں میں ہاں — کوئی شخص خود حاضر ہو کر اپنا مقدمہ لڑ سکتا ہے۔ لیکن عملی طور پر متنازعہ مقدمات میں یہ خطرناک ہے کیونکہ تکنیکی طریقہ کار، شواہد کے قواعد اور تاریخیں ہوتی ہیں۔ ایک درمیانی راستہ عام ہے: اپنی پوزیشن سمجھنے کے لیے ایک ادا شدہ مشورہ لیں، جہاں دستیاب ہو مفت لیگل ایڈ استعمال کریں، اور اہم پیشیوں کے لیے وکیل کریں۔"}},
+{q:{en:"What should I do first if I receive a court notice (summons)?",ur:"اگر مجھے عدالت کا نوٹس (سمن) ملے تو سب سے پہلے کیا کروں؟",sd:"جيڪڏهن مون کي عدالت جو نوٽيس (سمن) ملي ته سڀ کان پهريان ڇا ڪريان؟"},
+ a:{en:"Do not ignore it. Note the court, case number and the date written on it, and keep the envelope. Take the papers to a lawyer well before that date. If you do not appear, the court can decide the case without hearing you (ex-parte). If the date is very close, go to the court yourself on that date and ask for time to engage a lawyer.",ur:"اسے نظر انداز نہ کریں۔ اس پر لکھی عدالت، کیس نمبر اور تاریخ نوٹ کریں اور لفافہ بھی رکھیں۔ اس تاریخ سے کافی پہلے کاغذات وکیل کو دکھائیں۔ اگر آپ حاضر نہ ہوئے تو عدالت آپ کو سنے بغیر فیصلہ کر سکتی ہے (یک طرفہ)۔ اگر تاریخ بہت قریب ہے تو خود اس دن عدالت جائیں اور وکیل کرنے کے لیے وقت مانگیں۔"}}
+];
+
+/* ---------- Renderers ---------- */
+function renderCitizen(){
+  // situations filter buttons
+  var fb=document.getElementById("sitFilters");
+  fb.innerHTML=SIT_CATS.map(function(c){ return '<button type="button" data-scat="'+c[0]+'" class="'+(sitCat===c[0]?"on":"")+'">'+esc(t(c[1]))+'</button>'; }).join("");
+  fb.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ sitCat=b.getAttribute("data-scat"); renderCitizen(); }); });
+  // situations
+  var list=SITUATIONS.filter(function(s){ return sitCat==="all"||s.cat===sitCat; });
+  document.getElementById("sitGrid").innerHTML=list.map(function(s){
+    var chips=s.laws.map(function(l){ return '<button type="button" data-search="'+esc(l)+'">'+esc(l)+'</button>'; }).join("");
+    var steps=pick(s.steps)||[];
+    return '<article class="card sit-card"><span class="tag">'+esc(s.icon)+' '+esc(t(s.cat==="police"?"sitPolice":s.cat==="family"?"sitFamily":s.cat==="money"?"sitMoney":s.cat==="property"?"sitProperty":"sitOnline"))+'</span>'
+      +'<h3>'+esc(s.t[currentLang]||s.t.en)+'</h3>'
+      +'<div class="plain-box"><b>'+esc(t("plainLabel"))+'</b> '+esc(pick(s.p))+'</div>'
+      +'<p class="mini-label">'+esc(t("firstSteps"))+'</p><ol class="steps-list">'+steps.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'
+      +'<p class="mini-label">'+esc(t("relatedLaws"))+'</p><div class="lawchips">'+chips+'</div></article>';
+  }).join("");
+  document.querySelectorAll("#sitGrid [data-search]").forEach(function(b){ b.addEventListener("click",function(){ goSearch(b.getAttribute("data-search")); }); });
+  // rights
+  document.getElementById("rightsGrid").innerHTML=RIGHTS.map(function(r){
+    var title=(currentLang==="en")?r[1]:r[3];
+    var body=(currentLang==="en")?r[2]:r[4];
+    return '<article class="card right-card"><span class="artno">'+esc(r[5])+' · Constitution of Pakistan</span><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="links"><button type="button" data-art="'+esc(r[0])+'" style="background:var(--green);color:#fff;border:0;border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:700">'+esc(t("readArticle"))+' — '+esc(r[5])+'</button></p></article>';
+  }).join("");
+  document.querySelectorAll("#rightsGrid [data-art]").forEach(function(b){ b.addEventListener("click",function(){ goSearch("Article "+b.getAttribute("data-art")); }); });
+  // guides
+  document.getElementById("guidesStack").innerHTML=GUIDES.map(function(g){
+    var steps=pick(g.steps)||[];
+    return '<div class="guide"><h3>'+esc(pick(g.t))+'</h3><ol>'+steps.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol><p class="small">'+esc(t("guideNote"))+'</p></div>';
+  }).join("");
+  // faq
+  document.getElementById("faqList").innerHTML=FAQS.map(function(f){
+    return '<details class="faq"><summary>'+esc(pick(f.q))+'</summary><div class="faq-a">'+esc(pick(f.a))+'</div></details>';
+  }).join("");
+  renderGlossary();
+}
+function renderGlossary(){
+  var q=(document.getElementById("glossQ").value||"").trim().toLowerCase();
+  var list=GLOSSARY.filter(function(g){ return !q || g[0].toLowerCase().indexOf(q)>-1 || g[1].indexOf(q)>-1 || g[2].toLowerCase().indexOf(q)>-1 || g[3].indexOf(q)>-1; });
+  document.getElementById("glossGrid").innerHTML=list.length? list.map(function(g){
+    var def=(currentLang==="en")?g[2]:g[3];
+    return '<article class="card gloss-card"><h3>'+esc(g[0])+'</h3><p class="term-ur" lang="ur" dir="rtl">'+esc(g[1])+'</p><p>'+esc(def)+'</p></article>';
+  }).join("") : '<div class="empty" style="grid-column:1/-1">'+esc(t("noGloss"))+'</div>';
+}
+document.getElementById("glossQ").addEventListener("input",renderGlossary);
+/* text size controls (in-session only) */
+var fsLevel=0;
+function applyFs(){ document.documentElement.style.fontSize=(100+fsLevel*10)+"%"; }
+document.getElementById("fsUp").addEventListener("click",function(){ if(fsLevel<3) fsLevel++; applyFs(); });
+document.getElementById("fsDown").addEventListener("click",function(){ if(fsLevel>-1) fsLevel--; applyFs(); });
+document.getElementById("fsReset").addEventListener("click",function(){ fsLevel=0; applyFs(); });
+renderCitizen();
 </script>
 </body>
 </html>
