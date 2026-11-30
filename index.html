@@ -52,8 +52,21 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .hero .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:.9rem;color:#cfe7d7}
 .hero .stats b{color:#fff;font-size:1.05rem}
 /* nav */
-nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;align-items:center;position:relative}
+.menu-toggle{display:none;background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:.95rem;min-height:2.6rem;align-items:center;gap:8px}
+.menu-toggle .mt-label{font-family:"Public Sans",sans-serif}
+.nav-current{display:none;font-weight:700;font-size:.9rem;color:var(--muted);margin-left:8px}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){
+  nav.tabs .wrap{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}
+  .menu-toggle{display:inline-flex}
+  .nav-current{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-links{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.22);padding:8px;max-height:min(62vh,480px);overflow-y:auto;-webkit-overflow-scrolling:touch;flex-direction:column;align-items:stretch;gap:2px;z-index:40}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 12px;font-size:1rem;border-radius:9px;white-space:normal}
+  .nav-links a:active,.nav-links a:hover{background:var(--surface2)}
+}
 @media(max-width:640px){
   table,thead,tbody,tr,td{display:block;width:100%}
   thead{display:none}
@@ -200,6 +213,75 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
 .right-card h3{font-size:1.02rem}
 .right-card .artno{font-size:.78rem;font-weight:800;color:var(--green2);letter-spacing:.03em}
+/* ===== SINDH IS ONE — main point ===== */
+.hero-unity{margin:0 0 16px;background:#7a1410;background:linear-gradient(135deg,#7a1410 0%,#8c1d18 55%,#5c0f0c 100%);border:2px solid #ffd968;border-radius:14px;padding:14px 16px;color:#fff}
+.hero-unity .hu-kicker{font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffd968;margin:0 0 4px}
+.hero-unity .hu-title{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.45rem,4.5vw,2.15rem);line-height:1.08;margin:0}
+.hero-unity .hu-title em{color:#ffd968;font-style:normal}
+.hero-unity p{margin:7px 0 0;color:#ffe9e6;font-size:.98rem;max-width:52rem}
+.hero-unity .hu-slogans{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.hero-unity .hu-slogans span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.86rem}
+.hero-unity a.hu-link{display:inline-block;margin-top:11px;background:#ffd968;color:#14211a;text-decoration:none;font-weight:800;border-radius:9px;padding:9px 15px}
+.unity{border:3px solid #8c1d18;background:var(--surface);border-radius:18px;padding:22px 20px 10px;box-shadow:var(--shadow);margin:4px 0 14px;overflow:hidden}
+.unity .u-kicker{display:inline-block;background:#8c1d18;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 13px;margin-bottom:10px}
+.unity h2{font-size:clamp(1.7rem,4.6vw,2.6rem);margin:0 0 6px;line-height:1.05}
+.unity h2 em{color:#8c1d18;font-style:normal}
+@media (prefers-color-scheme: dark){.unity h2 em{color:#ff9d94}}
+.unity .u-lede{font-size:1.05rem;max-width:58rem;margin:0 0 8px}
+.unity .u-lede strong{background:#ffd968;color:#14211a;padding:0 4px;border-radius:3px}
+.u-slogans{display:grid;gap:8px;margin:14px 0}
+@media(min-width:760px){.u-slogans{grid-template-columns:1fr 1fr 1fr}}
+.u-slogan{border-radius:12px;padding:12px 14px;text-align:center;font-weight:800}
+.u-slogan.en{background:#8c1d18;color:#fff;font-family:"Source Serif 4",serif;font-size:1.12rem}
+.u-slogan.ur{background:var(--gold-soft);border:2px solid var(--gold);font-family:"Noto Nastaliq Urdu",serif;line-height:2;font-size:1.05rem}
+.u-slogan.sd{background:var(--green-soft);border:2px solid var(--green2);font-family:"Noto Naskh Arabic",serif;line-height:1.9;font-size:1.08rem}
+.u-grid{display:grid;gap:12px;margin:14px 0}
+@media(min-width:820px){.u-grid{grid-template-columns:1fr 1fr 1fr}}
+.u-card{border:2px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.u-card .u-no{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#8c1d18;color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:7px}
+.u-card h3{margin:0 0 6px;font-size:1.07rem}
+.u-card p{margin:4px 0;font-size:.93rem;color:var(--muted)}
+.u-card p strong{color:var(--ink)}
+.u-quote{border-radius:12px;background:var(--surface2);padding:15px 17px;margin:12px 0;font-size:1rem}
+.u-quote strong{color:#8c1d18}
+@media (prefers-color-scheme: dark){.u-quote strong{color:#ff9d94}}
+.u-facts{display:grid;gap:10px;margin:12px 0}
+@media(min-width:760px){.u-facts{grid-template-columns:repeat(4,1fr)}}
+.u-fact{text-align:center;border:1px dashed var(--line);border-radius:12px;padding:11px 8px}
+.u-fact b{display:block;font-family:"Source Serif 4",serif;font-size:1.3rem;color:var(--green)}
+.u-fact span{font-size:.83rem;color:var(--muted)}
+/* mobile polish */
+@media(max-width:640px){
+  .hero{padding:24px 0 22px}
+  .hero h1{font-size:1.85rem}
+  .searchbox{flex-direction:column}
+  .searchbox input,.searchbox button{width:100%;flex:none}
+  .grid{grid-template-columns:1fr}
+  .help-grid{grid-template-columns:1fr 1fr}
+  .spotlight,.unity{padding:16px 14px 6px;border-radius:14px}
+  .hl-grid,.u-grid{grid-template-columns:1fr}
+  .statusbar .wrap{gap:5px 10px;font-size:.79rem;padding-top:7px;padding-bottom:7px}
+  .statusbar .pill{padding:2px 8px}
+  #checkNow{margin-left:auto;width:auto;padding:6px 10px;font-size:.82rem;min-height:2rem}
+  .filters,.sit-filters{gap:6px}
+  section{padding:20px 0 4px}
+  .disclaimer{padding:13px 14px}
+  /* law filter dropdowns stack full-width on phones */
+  #laws .filters{flex-direction:column;align-items:stretch}
+  #laws .filters label{display:flex;flex-direction:column;gap:5px;font-size:.92rem}
+  #laws .filters label select{margin-left:0 !important;width:100%;min-height:2.75rem;font-size:1rem}
+  html[dir="rtl"] #laws .filters label select{margin-right:0 !important}
+  .gloss-tools input{width:100%}
+}
+@media(max-width:380px){.help-grid{grid-template-columns:1fr}}
+/* anchor headings never hidden under the slim sticky header */
+section[id],div[id="disclaimer"],footer{scroll-margin-top:72px}
+@media(max-width:760px){section[id],div[id="disclaimer"]{scroll-margin-top:64px}}
+/* dates stay LTR and ungarbled inside RTL (Urdu/Sindhi) pages */
+.ltr-date{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+/* amendments table: scroll inside its own box, never the whole page */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.table-scroll table{min-width:560px}
 </style>
 </head>
 <body>
@@ -207,8 +289,8 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
 <div class="statusbar" role="status" aria-live="polite">
   <div class="wrap">
     <span class="pill"><span class="dot" id="checkDot"></span><span id="checkState" data-i18n="autoCheck">Auto-update check runs on every visit</span></span>
-    <span><span data-i18n="constVersionLabel">Constitution version:</span> <b id="constVersion">As amended up to the 27th Amendment — in force 13 Nov 2025</b></span>
-    <span><span data-i18n="lastCheckedLabel">Last checked:</span> <b id="lastChecked">checking now…</b></span>
+    <span><span data-i18n="constVersionLabel">Constitution version:</span> <b id="constVersion" dir="ltr" style="unicode-bidi:isolate">As amended up to the 27th Amendment — in force 13 Nov 2025</b></span>
+    <span><span data-i18n="lastCheckedLabel">Last checked:</span> <bdi class="ltr-date"><b id="lastChecked">checking now…</b></bdi></span>
     <button id="checkNow" type="button" data-i18n="checkNow">↻ Check for updates now</button>
   </div>
 </div>
@@ -222,6 +304,17 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
       <button type="button" data-lang="sd" class="lang-btn" lang="sd">سنڌي (Sindhi)</button>
     </div>
     <h1 data-i18n="heroTitle">Pakistan Law Search</h1>
+    <div class="hero-unity" role="note" aria-label="Main point: Sindh is one">
+      <p class="hu-kicker">★ The main point of this website</p>
+      <p class="hu-title">Sindh is <em>One</em>. Karachi is <em>Sindh</em>.<br>Sindh will stay <em>united</em> — no new province in Sindh.</p>
+      <p>Karachi cannot be separated from Sindh, and Sindh cannot be cut into pieces. One land, one history, one culture, one people — from Karachi's coast to Kashmore, from Thar to the Indus. Below is the full case, in history, in law, and in the Constitution itself.</p>
+      <div class="hu-slogans" aria-label="Unity slogans">
+        <span>Sindh is One — Sindh will remain One</span>
+        <span lang="ur" dir="rtl">سندھ ایک ہے — کراچی سندھ کا ہے</span>
+        <span lang="sd" dir="rtl">سنڌ هڪ آهي — ڪراچي سنڌ آهي</span>
+      </div>
+      <a class="hu-link" href="#sindh-unity">Read why Sindh must stay one ↓</a>
+    </div>
     <p class="lede" data-i18n-html="heroLede">Search the Constitution of the Islamic Republic of Pakistan and <strong>all of Pakistan's laws</strong> by keyword — article number, right, offence, or topic. The complete catalogue below covers federal laws plus Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad (ICT), Gilgit-Baltistan and Azad Jammu &amp; Kashmir. Constitution articles open the official Constitution PDF on the Pakistan Code — the authoritative source — and each law card opens that law's own full text (a free reading edition, available for most laws).</p>
     <form class="searchbox" id="searchForm">
       <input id="q" type="search" placeholder="Try: arrest, bail, inheritance, Article 25, defamation, rent…" data-i18n-ph="searchPh" aria-label="Search laws and Constitution by keyword" autocomplete="off">
@@ -234,6 +327,7 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
       <button type="button" data-q="inheritance" data-i18n="chipInherit">Inheritance</button>
       <button type="button" data-q="cybercrime" data-i18n="chipCyber">Cybercrime / PECA</button>
       <button type="button" data-q="Federal Constitutional Court" data-i18n="chipFCC">Federal Constitutional Court</button>
+      <button type="button" data-q="Sindh is one Karachi">❤️ Sindh is One — Karachi is Sindh</button>
       <button type="button" data-q="new province" data-i18n="chipProvince">★ New province?</button>
     </div>
     <div class="stats">
@@ -253,11 +347,84 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#province" data-i18n="navProvince">★ New province?</a><a href="#situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#rights" data-i18n="navRights">🛡️ My rights</a><a href="#guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#glossary" data-i18n="navGloss">📖 Legal words</a><a href="#help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#faq" data-i18n="navFaq">❓ Common questions</a><a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 How auto-update works</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks"><span id="menuIcon" aria-hidden="true">☰</span><span class="mt-label" data-i18n="menuLabel">Sections</span></button>
+    <span class="nav-current" aria-hidden="true">Pakistan Law Search</span>
+    <div class="nav-links" id="navLinks">
+    <a href="#sindh-unity" data-i18n="navSindh">❤️ Sindh is One</a><a href="#province" data-i18n="navProvince">★ New province?</a><a href="#situations" data-i18n="navSit">🧭 Everyday problems</a><a href="#rights" data-i18n="navRights">🛡️ My rights</a><a href="#guides" data-i18n="navGuides">📋 Step-by-step guides</a><a href="#glossary" data-i18n="navGloss">📖 Legal words</a><a href="#help" data-i18n="navHelp">📞 Help &amp; helplines</a><a href="#faq" data-i18n="navFaq">❓ Common questions</a><a href="#search" data-i18n="navSearch">🔍 Search results</a><a href="#constitution" data-i18n="navConst">📜 Constitution (complete)</a><a href="#laws" data-i18n="navLaws">⚖️ All Laws A–Z</a><a href="#amendments" data-i18n="navAmend">🗂️ Updates &amp; Amendments</a><a href="#autoupdate" data-i18n="navAuto">🔄 How auto-update works</a><a href="#disclaimer" data-i18n="navDisc">⚠️ Disclaimer</a>
+    </div>
   </div>
 </nav>
 
 <main class="wrap">
+
+  <!-- MAIN POINT — SINDH IS ONE: Karachi is Sindh, no separation, no new province in Sindh -->
+  <section id="sindh-unity" aria-label="Main point: Sindh is one and united">
+    <div class="unity">
+      <span class="u-kicker">★ The main point of this website</span>
+      <h2>Sindh is <em>One</em> — Karachi is Sindh,<br>and Sindh will stay <em>united</em></h2>
+      <p class="u-lede">Do not separate Karachi from Sindh. Do not cut Sindh into pieces. <strong>There should be no new province in Sindh</strong> — not because of any one party or slogan, but because of history, geography, culture, economy, and the Constitution itself. Sindh is one land and one people, and it will remain one. Here is why, point by point:</p>
+
+      <div class="u-slogans">
+        <div class="u-slogan en">SINDH IS ONE — IT WILL REMAIN ONE</div>
+        <div class="u-slogan ur" lang="ur" dir="rtl">سندھ ایک ہے، کراچی سندھ کا ہے — سندھ تقسیم نہیں ہوگا</div>
+        <div class="u-slogan sd" lang="sd" dir="rtl">سنڌ هڪ آهي، ڪراچي سنڌ آهي — سنڌ ورهائبي نه</div>
+      </div>
+
+      <div class="u-grid">
+        <div class="u-card">
+          <span class="u-no">1</span>
+          <h3>One land, one history — 5,000 years old</h3>
+          <p>Sindh is one of the oldest living civilisations on earth — <strong>Mohenjo-daro and the Indus Valley</strong> are Sindh's soil. From the Arabian Sea coast at Karachi to Kashmore in the north, one river — the <strong>Indus</strong> — has watered one land and made one people for thousands of years. You cannot draw a line through a civilisation.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-no">2</span>
+          <h3>Karachi was born of Sindh — it IS Sindh</h3>
+          <p>Karachi grew on Sindh's coast as <strong>Sindh's own port</strong> — from the fishing settlement of Kolachi to the capital of Sindh. Karachi is <strong>Sindh's capital and its largest city</strong>. Separating Karachi from Sindh is like separating the heart from the body: the city loses its land, and the land loses its sea. Karachi is not separate from Sindh — <strong>Karachi is Sindh</strong>.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-no">3</span>
+          <h3>One culture, one language, one soul</h3>
+          <p>The <strong>Sindhi language</strong>, the poetry of <strong>Shah Abdul Latif Bhittai</strong>, Sachal Sarmast and the Sufi tradition of tolerance bind Karachi to Hyderabad, Sukkur, Larkana, Mirpurkhas and Thar in one culture. Ajrak and Sindhi topi are worn with pride in Karachi as in every town of Sindh. The Constitution itself, in <strong>Article 28</strong>, protects this language, script and culture — of one Sindh.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-no">4</span>
+          <h3>One economy — Karachi and Sindh need each other</h3>
+          <p>Karachi's port, trade and industry run on the <strong>labour, cotton, wheat, rice and goods of all Sindh</strong> — and the farmer, trader and worker of interior Sindh reach the world through Karachi. Divide them and both are harmed: new borders, new bureaucracy, and new fights over <strong>water, revenue and the NFC share</strong>. Unity is Sindh's economic strength; division is loss for everyone who lives here.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-no">5</span>
+          <h3>The Constitution protects one Sindh</h3>
+          <p><strong>Article 1</strong> names Sindh as <strong>one province</strong> of Pakistan. And <strong>Article 239(4)</strong> gives Sindh a veto over its own map: no bill changing Sindh's limits can even go to the President unless the <strong>Sindh Assembly itself passes it by two-thirds</strong>. On top of that, <strong>Article 33</strong> orders the State to discourage provincial prejudices. The Constitution was written to keep provinces whole — not to cut them up.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-no">6</span>
+          <h3>All of Sindh's people are one people</h3>
+          <p>Everyone who lives in Sindh belongs to Sindh — Sindhi-speaking, Urdu-speaking, Baloch, Pashtun, Punjabi, Saraiki, Gujarati and all others who have made this land their home. <strong>Article 25</strong>: all citizens are equal. Sindh's problems — water, jobs, city services, governance — are real, but their answer is <strong>better government for one Sindh</strong>, not cutting the land. Division divides people; unity protects everyone.</p>
+        </div>
+      </div>
+
+      <div class="u-facts" aria-label="Facts about Sindh">
+        <div class="u-fact"><b>1</b><span>province — Sindh, whole and undivided in Article 1</span></div>
+        <div class="u-fact"><b>Karachi</b><span>capital of Sindh — its port, heart and largest city</span></div>
+        <div class="u-fact"><b>2/3</b><span>of the Sindh Assembly must agree before Sindh's map can change — Art. 239(4)</span></div>
+        <div class="u-fact"><b>0</b><span>new provinces in Sindh — none created, none in force, none needed</span></div>
+      </div>
+
+      <div class="u-quote">
+        <strong>The answer to bad governance is good governance — not division.</strong> If Karachi's streets, water and transport need fixing, fix them as Sindh's capital, with Sindh's resources and Sindh's people together. A city is not healed by cutting it off from its own land, and a province is not strengthened by tearing it apart. <strong>Sindh was one, Sindh is one, and Sindh will remain one — united.</strong>
+      </div>
+
+      <p class="urdu" lang="ur" dir="rtl"><strong>مرکزی نکتہ:</strong> سندھ ایک ہے اور ایک ہی رہے گا۔ کراچی کو سندھ سے الگ نہ کرو — کراچی سندھ کا دارالحکومت، اس کی بندرگاہ اور اس کا دل ہے۔ سندھ میں کوئی نیا صوبہ نہیں بننا چاہیے: یہ ایک زمین، ایک تاریخ، ایک ثقافت اور ایک عوام ہے۔ آئین بھی یہی کہتا ہے — آرٹیکل 1 میں سندھ ایک صوبہ ہے، اور آرٹیکل 239(4) کے تحت سندھ اسمبلی کی دو تہائی اکثریت کے بغیر سندھ کی حد بدل ہی نہیں سکتی۔ مسائل کا حل سندھ کو کاٹنا نہیں، ایک سندھ کی بہتر حکومت ہے۔</p>
+      <p class="sindhi" lang="sd" dir="rtl"><strong>مرڪزي نڪتو:</strong> سنڌ هڪ آهي ۽ هڪ ئي رهندي. ڪراچي کي سنڌ کان الڳ نه ڪريو — ڪراچي سنڌ جي گادي، ان جو بندر ۽ ان جو دل آهي. سنڌ ۾ ڪو نئون صوبو نه ٺهڻ گهرجي: هي هڪ زمين، هڪ تاريخ، هڪ ثقافت ۽ هڪ قوم آهي. آئين به اهو ئي چوي ٿو — آرٽيڪل 1 ۾ سنڌ هڪ صوبو آهي، ۽ آرٽيڪل 239(4) موجب سنڌ اسيمبلي جي ٻه ڀاڱي ٽي اڪثريت کان سواءِ سنڌ جي حد بدلجي ئي نٿي سگهي. مسئلن جو حل سنڌ کي ڪٽڻ ناهي، هڪ سنڌ جي بهتر حڪومت آهي.</p>
+
+      <div class="hl-actions">
+        <a href="#province">The law behind it — Article 239 &amp; the three locks ↓</a>
+        <button type="button" onclick="goSearch('Article 1')">Search Article 1 — Sindh, one province</button>
+        <button type="button" onclick="goSearch('Sindh')">Search everything about Sindh</button>
+      </div>
+      <p class="small" style="margin:0 0 12px">This section states this website's position, in simple words, with the constitutional facts it rests on. General information only — not legal advice. The official Gazette / Pakistan Code text prevails (see Disclaimer).</p>
+    </div>
+  </section>
 
   <!-- DISCLAIMER — prominent, before any results -->
   <div class="disclaimer" id="disclaimer">
@@ -272,9 +439,9 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
   <!-- HIGHLIGHTED TOPIC — New province: demand, creation & a province's defence -->
   <section id="province" aria-label="Highlighted topic: new provinces">
     <div class="spotlight">
-      <span class="hl-kicker">★ Highlighted topic — asked again and again</span>
-      <h2>New province? Who can <em>demand</em> it — and who can actually <em>make</em> it?</h2>
-      <p class="hl-lede">Two different questions are often mixed up. <strong>Anyone can demand a new province</strong> — that is politics, and every citizen has that right equally. But <strong>no demand, march, or referendum by itself can create one</strong> — only a constitutional amendment can, and the Constitution puts <strong>three locks</strong> on it. The third lock belongs to the province itself — which is why a province like Sindh is <strong>not defenceless over its own land and boundaries</strong>.</p>
+      <span class="hl-kicker">★ Highlighted topic — the law behind Sindh's unity</span>
+      <h2>No new province in Sindh — the law that keeps Sindh <em>one</em></h2>
+      <p class="hl-lede">This is the legal backbone of the point above: <strong>Karachi cannot be separated from Sindh by a demand, a march, or a headline.</strong> Anyone may <em>demand</em> a new province — that is politics, and every citizen has that right equally. But <strong>no demand or referendum by itself can create one</strong> — only a constitutional amendment can, and the Constitution puts <strong>three locks</strong> on it. The third lock belongs to Sindh itself — which is why <strong>Sindh is not defenceless over its own land, its own capital, and its own boundaries</strong>.</p>
 
       <div class="hl-grid">
         <div class="hl-card hl-yes">
@@ -293,7 +460,7 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
           <span class="verdict">🛡️ Sindh CAN defend its land</span>
           <h3>Article 239(4) — the province's own veto</h3>
           <p>A bill that would alter a province's limits <strong>“shall not be presented to the President for assent unless it has been passed by the Provincial Assembly of that Province by the votes of not less than two-thirds of its total membership.”</strong></p>
-          <p>So Sindh cannot be split unless the <strong>Sindh Assembly itself</strong> agrees by two-thirds. The same shield protects Punjab, KP and Balochistan. Property itself is also protected by <strong>Articles 23 &amp; 24</strong> — no one can be deprived of property except under a law that provides compensation.</p>
+          <p>So Sindh cannot be split — and <strong>Karachi cannot be separated from Sindh</strong> — unless the <strong>Sindh Assembly itself</strong> agrees by two-thirds. The same shield protects Punjab, KP and Balochistan. Property itself is also protected by <strong>Articles 23 &amp; 24</strong> — no one can be deprived of property except under a law that provides compensation.</p>
         </div>
       </div>
 
@@ -418,7 +585,7 @@ details.faq .faq-a{padding:0 16px 14px;color:var(--muted);font-size:.93rem}
   <section id="amendments">
     <h2 class="sec" data-i18n="secAmend">Updates &amp; Amendments</h2>
     <p class="sub" data-i18n-html="amendSub">Every constitutional amendment in order, with its date and what it changed. The auto-update check (top bar) compares this list against pakistancode.gov.pk and the National Assembly Acts list on every visit and every 24 hours while the page stays open — if a newer amendment is detected, a red banner appears at the top, this log gains the new entry, the affected Articles are flagged, and the search index is rebuilt to include it.</p>
-    <div style="overflow-x:auto">
+    <div class="table-scroll">
     <table aria-label="Constitutional amendments in order">
       <thead><tr><th data-i18n="thAmend">Amendment</th><th data-i18n="thDate">Date in force</th><th data-i18n="thWhat">What it changed</th><th data-i18n="thStatus">Status</th></tr></thead>
       <tbody id="amendBody"></tbody>
@@ -1326,7 +1493,7 @@ en:{
  searchPh:"Try: arrest, bail, inheritance, Article 25, defamation, rent…", searchBtn:"Search",
  chipRights:"Fundamental rights", chipBail:"Bail", chip10A:"Article 10A — fair trial", chipInherit:"Inheritance", chipCyber:"Cybercrime / PECA", chipFCC:"Federal Constitutional Court", chipProvince:"★ New province?",
  statArticles:"constitutional articles indexed", statLaws:"laws indexed — federal + all provinces & territories", statAmendB:"Up to 27th", statAmend:"Amendment — Constitution as amended", statSources:"Sources:",
- navProvince:"★ New province?", navSearch:"🔍 Search results", navConst:"📜 Constitution (complete)", navLaws:"⚖️ All Laws A–Z", navAmend:"🗂️ Updates & Amendments", navAuto:"🔄 How auto-update works", navDisc:"⚠️ Disclaimer",
+ navProvince:"★ New province?", navSindh:"❤️ Sindh is One", menuLabel:"Sections", navSearch:"🔍 Search results", navConst:"📜 Constitution (complete)", navLaws:"⚖️ All Laws A–Z", navAmend:"🗂️ Updates & Amendments", navAuto:"🔄 How auto-update works", navDisc:"⚠️ Disclaimer",
  discTitle:"⚠️ Disclaimer — Please read before using this site",
  discP1:"<strong>This website is for general information and education only. It is NOT legal advice.</strong> Do not rely on it for court proceedings, business, or personal legal decisions. Laws change, and summaries here can contain errors or become outdated. <strong>Always consult a qualified lawyer (advocate) enrolled with a Bar Council for advice about your own case.</strong>",
  discP2:"<strong>The official text prevails:</strong> if there is any difference between anything on this site and the official text, the text published in the <strong>Gazette of Pakistan</strong> and on the official <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">Pakistan Code (pakistancode.gov.pk)</a> is the correct and authoritative version.",
@@ -1361,7 +1528,7 @@ ur:{
  searchPh:"مثال: گرفتاری، ضمانت، وراثت، آرٹیکل 25، ہتک عزت، کرایہ…", searchBtn:"تلاش کریں",
  chipRights:"بنیادی حقوق", chipBail:"ضمانت", chip10A:"آرٹیکل 10A — منصفانہ ٹرائل", chipInherit:"وراثت", chipCyber:"سائبر کرائم / PECA", chipFCC:"وفاقی آئینی عدالت", chipProvince:"★ نیا صوبہ؟", navProvince:"★ نیا صوبہ؟",
  statArticles:"آئینی آرٹیکلز انڈیکس شدہ", statLaws:"قوانین انڈیکس شدہ — وفاق + تمام صوبے و علاقے", statAmendB:"27ویں تک", statAmend:"ترمیم — آئین بمع ترمیم", statSources:"ماخذ:",
- navSearch:"🔍 تلاش کے نتائج", navConst:"📜 آئین (مکمل)", navLaws:"⚖️ تمام قوانین A–Z", navAmend:"🗂️ اپڈیٹس و ترامیم", navAuto:"🔄 خودکار اپڈیٹ کیسے کام کرتا ہے", navDisc:"⚠️ دستبرداری",
+ navSindh:"❤️ سندھ ایک ہے", menuLabel:"حصے", navSearch:"🔍 تلاش کے نتائج", navConst:"📜 آئین (مکمل)", navLaws:"⚖️ تمام قوانین A–Z", navAmend:"🗂️ اپڈیٹس و ترامیم", navAuto:"🔄 خودکار اپڈیٹ کیسے کام کرتا ہے", navDisc:"⚠️ دستبرداری",
  discTitle:"⚠️ دستبرداری — اس سائٹ کو استعمال کرنے سے پہلے ضرور پڑھیں",
  discP1:"<strong>یہ ویب سائٹ صرف عمومی معلومات اور تعلیم کے لیے ہے۔ یہ قانونی مشورہ نہیں ہے۔</strong> عدالت، کاروبار یا ذاتی قانونی فیصلوں کے لیے اس پر انحصار نہ کریں۔ قوانین بدلتے رہتے ہیں اور یہاں دیے گئے خلاصوں میں غلطی ہو سکتی ہے یا وہ پرانے ہو سکتے ہیں۔ <strong>اپنے معاملے کے لیے ہمیشہ کسی مستند وکیل (ایڈووکیٹ) سے مشورہ کریں جو بار کونسل میں اندراج شدہ ہو۔</strong>",
  discP2:"<strong>سرکاری متن ہی حتمی ہے:</strong> اگر اس سائٹ اور سرکاری متن میں کوئی فرق ہو تو <strong>گزٹ آف پاکستان</strong> اور سرکاری <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاکستان کوڈ (pakistancode.gov.pk)</a> پر شائع شدہ متن ہی درست اور مستند ہوگا۔",
@@ -1396,7 +1563,7 @@ sd:{
  searchPh:"مثال: گرفتاري، ضمانت، وراثت، آرٽيڪل 25، بدنامي، مسواڙ…", searchBtn:"ڳوليو",
  chipRights:"بنيادي حق", chipBail:"ضمانت", chip10A:"آرٽيڪل 10A — منصفاڻو ٽرائل", chipInherit:"وراثت", chipCyber:"سائبر ڪرائم / PECA", chipFCC:"وفاقي آئيني عدالت", chipProvince:"★ نئون صوبو؟", navProvince:"★ نئون صوبو؟",
  statArticles:"آئيني آرٽيڪل انڊيڪس ٿيل", statLaws:"قانون انڊيڪس ٿيل — وفاق + سڀ صوبا ۽ علائقا", statAmendB:"27هين تائين", statAmend:"ترميم — آئين ترميم سميت", statSources:"ذريعا:",
- navSearch:"🔍 ڳولا جا نتيجا", navConst:"📜 آئين (مڪمل)", navLaws:"⚖️ سڀ قانون A–Z", navAmend:"🗂️ اپڊيٽس ۽ ترميمون", navAuto:"🔄 خودڪار اپڊيٽ ڪيئن ڪم ڪري ٿو", navDisc:"⚠️ دستبرداري",
+ navSindh:"❤️ سنڌ هڪ آهي", menuLabel:"حصا", navSearch:"🔍 ڳولا جا نتيجا", navConst:"📜 آئين (مڪمل)", navLaws:"⚖️ سڀ قانون A–Z", navAmend:"🗂️ اپڊيٽس ۽ ترميمون", navAuto:"🔄 خودڪار اپڊيٽ ڪيئن ڪم ڪري ٿو", navDisc:"⚠️ دستبرداري",
  discTitle:"⚠️ دستبرداري — هي سائيٽ استعمال ڪرڻ کان اڳ ضرور پڙهو",
  discP1:"<strong>هي ويب سائيٽ رڳو عام معلومات ۽ تعليم لاءِ آهي. هي قانوني صلاح ناهي.</strong> عدالت، ڪاروبار يا ذاتي قانوني فيصلن لاءِ ان تي ڀروسو نه ڪريو. قانون بدلجندا رهندا آهن ۽ هتي ڏنل خلاصن ۾ غلطي ٿي سگهي ٿي يا اهي پراڻا ٿي سگهن ٿا. <strong>پنهنجي معاملي لاءِ هميشه ڪنهن مستند وڪيل (ايڊووڪيٽ) کان صلاح وٙٺو جيڪو بار ڪائونسل ۾ داخل هجي.</strong>",
  discP2:"<strong>سرڪاري متن ئي حتمي آهي:</strong> جيڪڏهن هن سائيٽ ۽ سرڪاري متن ۾ ڪو فرق هجي ته <strong>گزٽ آف پاڪستان</strong> ۽ سرڪاري <a href=\"https://www.pakistancode.gov.pk/\" target=\"_blank\" rel=\"noopener\">پاڪستان ڪوڊ (pakistancode.gov.pk)</a> تي شايع ٿيل متن ئي درست ۽ مستند هوندو.",
@@ -1461,6 +1628,7 @@ var INDEX=[];
 PARTS.forEach(function(p){ p[2].forEach(function(a){ INDEX.push({type:"article", title:"Article "+a[0]+" — "+a[1], body:(a[2]||"")+" "+(a[3]||""), part:p[0], keys:(a[0]+" "+a[1]).toLowerCase()}); }); });
 LAWS.forEach(function(l){ INDEX.push({type:"law", title:l[0], body:l[4], part:l[1]+" · "+l[2]+" · "+(l[5]||"Federal"), keys:(l[0]+" "+l[3]+" "+(l[5]||"")).toLowerCase(), url:l[6]||""}); });
 AMENDMENTS.forEach(function(m){ INDEX.push({type:"amendment", title:"Constitution ("+m[0]+" Amendment) — "+m[1], body:m[2], part:"Amendment log", keys:("amendment "+m[0]+" "+m[2]).toLowerCase()}); });
+INDEX.push({type:"article", spot:true, spotUnity:true, title:"❤️ MAIN POINT: Sindh is One — Karachi is Sindh, Sindh will stay united, no new province in Sindh", body:"Sindh is one land, one history, one culture and one people — from Karachi's coast to Kashmore. Karachi is Sindh's capital, port and largest city and cannot be separated from Sindh. Article 1 names Sindh as one province; Article 239(4) means Sindh's limits cannot change unless the Sindh Assembly itself votes two-thirds for it; Article 33 discourages provincial prejudices; Article 28 protects Sindhi language and culture; Article 25 makes all citizens equal. Sindh's problems need better governance for one united Sindh, not division and not a new province in Sindh.", part:"Main point — Sindh is One", keys:"sindh sindhi karachi separate separation divide division split united unity one sindh new province muhajir capital port indus mohenjo-daro ajrak latif province veto 239 article 1"});
 INDEX.push({type:"article", spot:true, title:"★ Highlighted: New province — who can demand it, who can make it, and how a province defends its boundaries", body:"Any citizen can demand a new province — immigrants included, with the same equal rights as every other citizen (Articles 25, 16, 17, 19). But a demand alone cannot create one: Article 1 lists only four provinces (Balochistan, Khyber Pakhtunkhwa, Punjab, Sindh), and creating a new one needs a constitutional amendment under Article 239 — two-thirds of the National Assembly, two-thirds of the Senate, AND, under Article 239(4), two-thirds of the affected Provincial Assembly itself. Without that provincial vote the bill cannot even go to the President — that is Sindh's (and every province's) veto and its defence of its land and boundaries. A referendum under Article 48(6) cannot replace those votes. The proposed 28th Amendment is a proposal only, NOT in force.", part:"Highlighted topic — new province", keys:"new province provinces immigrant immigrants muhajir demand sindh sindhi defend land boundary boundaries veto referendum create province 239(4) article 239 article 1 article 48"});
 document.getElementById("statLaws").textContent = LAWS.length;
 var filter="all", query="";
@@ -1471,14 +1639,16 @@ function render(){
     if(!q) return it.type!=="amendment";
     return (it.title.toLowerCase().indexOf(q)>-1 || it.body.toLowerCase().indexOf(q)>-1 || it.keys.indexOf(q)>-1 || it.part.toLowerCase().indexOf(q)>-1);
   });
-  if(q && /province|immigrant|sindh|referendum/.test(q)){ hits.sort(function(a,b){ return (b.spot?1:0)-(a.spot?1:0); }); }
+  if(q && /province|immigrant|sindh|karachi|referendum|separat|divide|division|split|unit/.test(q)){ hits.sort(function(a,b){ return ((b.spotUnity?2:b.spot?1:0))-((a.spotUnity?2:a.spot?1:0)); }); }
   if(!q) hits=hits.slice(0,9);
   document.getElementById("resultMeta").textContent = q ? (hits.length+" result(s) for \u201C"+query+"\u201D — official text on Pakistan Code prevails (see Disclaimer).") : t("resultDefault");
   if(!hits.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">No match on this page for that keyword. Try a shorter word (e.g. \u201Crent\u201D, \u201Cbail\u201D, \u201Ccustody\u201D) — or search the full official database of 995+ laws on <a href="'+CODE+'" target="_blank" rel="noopener">pakistancode.gov.pk</a>.</div>'; return; }
   box.innerHTML=hits.slice(0,60).map(function(it){
     var tag = it.type==="article" ? '<span class="tag">'+t("tagConst")+'</span>' : it.type==="law" ? '<span class="tag law">'+t("tagLaw")+'</span>' : '<span class="tag law">'+t("tagAmend")+'</span>';
     var offLink;
-    if(it.spot){
+    if(it.spotUnity){
+      offLink = '<a href="#sindh-unity">❤️ Read the main point: Sindh is One ↓</a>';
+    } else if(it.spot){
       offLink = '<a href="#province">★ Read the highlighted explainer on this page ↓</a>';
     } else if(it.type==="law"){
       offLink = it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+t("openFull")+'</a> · <a href="'+CODE+'" target="_blank" rel="noopener">'+t("verifyCode")+'</a>' : '<a href="'+CODE+'" target="_blank" rel="noopener">'+t("officialSearch")+'</a>';
@@ -1831,6 +2001,21 @@ document.getElementById("fsUp").addEventListener("click",function(){ if(fsLevel<
 document.getElementById("fsDown").addEventListener("click",function(){ if(fsLevel>-1) fsLevel--; applyFs(); });
 document.getElementById("fsReset").addEventListener("click",function(){ fsLevel=0; applyFs(); });
 renderCitizen();
+</script>
+<script>
+/* ============ MOBILE HAMBURGER MENU — closed by default, never pinned over the page ============ */
+(function(){
+  var btn=document.getElementById("menuToggle"), panel=document.getElementById("navLinks"), icon=document.getElementById("menuIcon");
+  if(!btn||!panel) return;
+  function closeMenu(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); if(icon) icon.textContent="☰"; }
+  function openMenu(){ panel.classList.add("open"); btn.setAttribute("aria-expanded","true"); if(icon) icon.textContent="✕"; }
+  btn.addEventListener("click",function(e){ e.stopPropagation(); if(panel.classList.contains("open")) closeMenu(); else openMenu(); });
+  panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",closeMenu); });
+  document.addEventListener("click",function(e){ if(panel.classList.contains("open") && !panel.contains(e.target) && e.target!==btn && !btn.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeMenu(); });
+  window.addEventListener("resize",function(){ if(window.innerWidth>760) closeMenu(); });
+  closeMenu();
+})();
 </script>
 </body>
 </html>
